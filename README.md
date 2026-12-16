@@ -40,7 +40,8 @@ projectbrain/
         ├── 20261216000008_ai.sql
         ├── 20261216000009_documents_artifacts.sql
         ├── 20261216000010_portfolio.sql
-        └── 20261216000011_comments_audit.sql
+        ├── 20261216000011_comments_audit.sql
+        └── 20261216000012_security_hardening.sql
 ```
 
 ## Быстрый старт
@@ -128,4 +129,14 @@ npm run web:lint
 - подключение экранов к реальным таблицам Supabase вместо demo-фикстур (сейчас интерактив и guardrails имитируются на клиенте);
 - редакторы документов и полноценные CRUD-экраны проектов/досок;
 - наполнение seed для новых таблиц (интеграции, портфолио, комментарии).
-# pb # pb
+
+## Состояние удалённой БД
+
+Миграции применены к проекту Supabase **`pbrain`** (ref `ayrrupsvzkuzzrrnyhuh`,
+регион `eu-west-1`, PostgreSQL 17) через Supabase MCP `apply_migration`:
+
+- 12 версий миграций в `supabase_migrations.schema_migrations`, истории выровнены по локальным версиям `20261216000001…20261216000012` (можно продолжать `supabase db push`);
+- 19 таблиц в схеме `public`, RLS включён на всех;
+- 68 RLS-политик; схемы `private` (хелперы) и `extensions` (`pgcrypto`, `pg_trgm`, `vector`);
+- триггеры проверены функциональным smoke-тестом: автонумерация задач, синхронизация статуса из колонки, рекурсивные блокеры, запрет циклов в `blocks`;
+- `20261216000012_security_hardening.sql` закрывает замечания advisors: `EXECUTE` на триггерных `SECURITY DEFINER` функциях отозван (0 security-lints).
