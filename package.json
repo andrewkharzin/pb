@@ -1,0 +1,15 @@
+{
+  "name": "projectbrain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Project Brain — graph-based project management with AI (Supabase foundation)",
+  "scripts": {
+    "db:start": "npx supabase start",
+    "db:stop": "npx supabase stop",
+    "db:reset": "npx supabase db reset",
+    "db:status": "npx supabase status",
+    "web:dev": "npm --prefix apps/web run dev",
+    "web:build": "npm --prefix apps/web run build",
+    "web:lint": "npm --prefix apps/web run lint"
+  }
+}

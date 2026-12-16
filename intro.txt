@@ -1,0 +1,1070 @@
+Суперканбан
+Created: 12/12/2026 08:49
+Updated: 12/14/2026 19:11
+Exported: 12/16/2026 16:18
+Link: https://chat.deepseek.com/a/chat/s/e56fed40-44f1-4c81-9407-998a1bc9b88d
+
+Пользователь:
+12/12/2026 08:54
+
+Напиши мне проект сервиса на подобе yougile ( канбан пооектов задачи подзадачи) но более продвинутый . С применением ai. Раздичный графов. Взаимодействие с github или gitlab. Автогеннрации документации кода. Редакторы md. Word. Вобщем суперсовременный канбан по с фишками котоых нет ни укого. И ксати с генерацией своих уникальных страниц портфолио.. стэк проекта хлчу на supabase + react ui или на фронт чтонибудь более продвинутое
+
+Ассистент:
+12/12/2026 08:54
+
+Проект, который вы задумали, — это не просто «канбан с AI», а операционная система для продуктовой команды, где задачи, код, документация и портфолио живут в едином связном графе. Ниже — архитектура и стек, которые позволяют реализовать это на Supabase без превращения в монстра.
+
+🧠 Концепция: «Project Brain» вместо доски
+Вместо плоских колонок — граф работ. Каждая задача, подзадача, коммит, документ и страница портфолио — это узел с типом и связями (blocks, relates_to, generated_from). AI работает не с текстом карточки, а с контекстом всего графа.
+
+🛠 Стек (с акцентом на «продвинутый фронт»)
+Вы просили React UI или что-то более продвинутое. Для такой связности лучше взять Next.js 15 (App Router) с React 19 — это даст серверные экшены для тяжелых AI-операций и стриминг.
+
+Фронтенд:
+
+Состояние и данные: TanStack Query (кэш) + Supabase Realtime для мгновенной синхронизации досок 4, 14.
+Drag & Drop: @dnd-kit (современнее, чем react-beautiful-dnd, поддерживает доступность и сложные сценарии).
+Граф (визуализация связей): React Flow или @xyflow/react — для режима «Карта проекта», где видно, как задачи блокируют друг друга.
+Редакторы:
+Markdown: pd-editor-react (CodeMirror 6, поддержка Mermaid, фронтматтер, хорош для техдоков) 26 или vlab-editor (ProseMirror, чистый MD I/O) 19.
+Word (.docx): @docx-editor.dev/react — рендерит реальную постраничную верстку в браузере и умеет сохранять обратно в .docx без бэкенда 27. Это критично для «редактора Word» без конвертаций на сервере.
+Бэкенд (Supabase):
+
+База: PostgreSQL. Задачи и связи храните в таблицах, а графовые запросы делайте через рекурсивные CTE (Postgres это умеет нативно). Не тащите Neo4j на старте.
+Realtime: Подписка на postgres_changes по таблице tasks с фильтром по project_id 14.
+Edge Functions (Deno): Сюда выносите:
+AI-диспетчер: Принимает действие пользователя (перетащил карточку), проверяет инварианты (нельзя закрыть задачу, если есть открытые блокеры) и запускает AI-генерацию.
+GitHub/GitLab Webhook: При пуше в ветку feature/TASK-123 функция ищет задачу по ключу и добавляет коммиты в контекст задачи.
+Code-to-Doc: Запускает анализ файлов и возвращает Markdown-документ.
+🚀 Фишки, которых нет у других
+1. AI-Диспетчер (не просто «сгенерируй описание») Когда задача переходит в «Done», Edge Function запускает агента, который смотрит на диффы коммитов, привязанных к задаче, и автоматически генерирует changelog или обновляет страницу документации в стиле «что изменилось для пользователя». Это не автодополнение, а рефлексия над кодом.
+
+2. Графовый контекст для AI (RAG по-новому) Вместо векторного поиска по всему проекту, AI получает подграф: задача -> её подзадачи -> связанные коммиты -> документы, на которые ссылается эта задача. Это дает точные ответы без галлюцинаций на основе «соседей» узла.
+
+3. «Живой» репозиторий внутри карточки В задаче есть вкладка «Code Context». Через Supabase Edge Function вы дергаете GitHub API и подтягиваете не только коммиты, но и сниппеты кода, которые были изменены. Прямо в карточке можно посмотреть дифф, не уходя в GitHub.
+
+4. Генератор страниц портфолио (Portfolio Forge) Это ваш киллер-фичер. Пользователь нажимает «Собрать портфолио» на проекте. Система:
+
+Берет завершенные задачи (только те, где есть привязанные коммиты или артефакты).
+Генерирует структуру: «Проблема -> Решение -> Стек -> Результат».
+Для визуала: если в задаче были прикреплены скриншоты (через Supabase Storage), AI подбирает их и расставляет.
+Главное: Используйте подход AgentSite 3 — несколько агентов (Планировщик, Дизайнер, Верстальщик) собирают готовый HTML/CSS/JS или JSON для рендера на отдельном поддомене (username.yourapp.com). Это не шаблон, а сгенерированная страница под конкретный проект.
+5. Двусторонняя синхронизация с Git (без боли) Обычно интеграции только читают. Сделайте Action Items: AI анализирует комментарии в Merge Request и, если видит @ai create subtask: refactor auth, создает подзадачу в канбане и линкует её с MR.
+
+🗄 Схема данных (минимум для старта)
+nodes (id, type: task|doc|commit, project_id, title, content, metadata JSONB, status)
+edges (source_id, target_id, relation: blocks|subtask_of|references)
+integrations (project_id, provider: github|gitlab, repo_url, token_encrypted)
+artifacts (node_id, type: docx|md|portfolio_page, storage_path, generated_by_ai BOOL)
+⚠️ Что учесть
+RLS (Row Level Security) обязателен. AI-функции работают от service_role, но клиенты — только через RLS 2. Иначе граф можно «случайно» сломать.
+Не делайте всё сразу. Начните с канбана + Git-линковки + Markdown-редактора. Граф и портфолио — вторая итерация. Иначе утонете в сложности синхронизации состояний.
+Если хотите, могу расписать конкретный промпт для AI-агента, который генерирует структуру портфолио на основе задач и коммитов.
+
+dafny-replay/SUPABASE.md at main · metareflection/dafny-replay GitHub
+
+agentsite PyPI
+
+C# API Reference Supabase Docs - Its TraceId holds the trace id the request was sent with Supabase
+
+Build a Project Mgmt Tool in Lovable | Prompt Kit | RapidDev - Lovable PromptsProductivityIntermediateLast updated Rapid Developers
+
+vlab-editor NPM
+
+pd-editor-react NPM
+
+@docx-editor.dev/react NPM
+
+Пользователь:
+12/12/2026 12:45
+
+Напиши мне схему базы данных
+
+Ассистент:
+12/12/2026 12:45
+
+Схема базы данных для «Project Brain»
+Ниже — полная SQL-схема для Supabase (PostgreSQL 15+). Она расширяет минимальный набросок из прошлого ответа до рабочего состояния: покрывает канбан, граф, интеграции с Git, редакторы, AI-артефакты и генерацию портфолио.
+
+🧱 Принципы
+Единый узел графа (nodes) для задач, документов, коммитов, MR, страниц портфолио. Это позволяет линковать что угодно с чем угодно.
+Рёбра (edges) — типизированные связи с весом и метаданными (для графовых запросов через рекурсивные CTE).
+Всё, что делает AI, помечается generated_by_ai + ai_run_id — для аудита и отката.
+RLS на всех таблицах, auth.uid() — источник истины для доступа.
+Мягкое удаление (deleted_at) везде, где важна история (задачи, документы, коммиты — для портфолио).
+📦 Расширения
+create extension if not exists "uuid-ossp";
+create extension if not exists "pgcrypto";      -- шифрование токенов
+create extension if not exists "pg_trgm";       -- поиск по тексту
+create extension if not exists "vector";        -- pgvector для эмбеддингов
+create extension if not exists "ltree";         -- опционально: иерархия подзадач
+👤 Профили и команды
+-- Профили (расширение auth.users)
+create table public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text unique not null check (username ~ '^[a-z0-9_-]{3,32}$'),
+  display_name text,
+  avatar_url text,
+  bio text,
+  portfolio_slug text unique,               -- username.yourapp.com
+  portfolio_theme jsonb default '{}',       -- настройки темы портфолио
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+-- Организации (workspaces)
+create table public.organizations (
+  id uuid primary key default uuid_generate_v4(),
+  name text not null,
+  slug text unique not null,
+  owner_id uuid not null references public.profiles(id),
+  plan text default 'free' check (plan in ('free','pro','team','enterprise')),
+  settings jsonb default '{}',
+  created_at timestamptz default now()
+);
+
+-- Участники организации
+create table public.org_members (
+  org_id uuid references public.organizations(id) on delete cascade,
+  user_id uuid references public.profiles(id) on delete cascade,
+  role text not null default 'member' check (role in ('owner','admin','member','viewer')),
+  joined_at timestamptz default now(),
+  primary key (org_id, user_id)
+);
+📁 Проекты и доски
+create table public.projects (
+  id uuid primary key default uuid_generate_v4(),
+  org_id uuid not null references public.organizations(id) on delete cascade,
+  name text not null,
+  key text not null,                        -- префикс задач: PROJ-123
+  description text,
+  is_portfolio_public boolean default false,
+  portfolio_published_at timestamptz,
+  settings jsonb default '{}',
+  created_by uuid references public.profiles(id),
+  created_at timestamptz default now(),
+  deleted_at timestamptz,
+  unique (org_id, key)
+);
+
+create table public.boards (
+  id uuid primary key default uuid_generate_v4(),
+  project_id uuid not null references public.projects(id) on delete cascade,
+  name text not null,
+  view_type text default 'kanban' check (view_type in ('kanban','graph','timeline','table','calendar')),
+  config jsonb default '{}',                -- настройки вьюпорта, фильтры
+  created_at timestamptz default now()
+);
+
+create table public.columns (
+  id uuid primary key default uuid_generate_v4(),
+  board_id uuid not null references public.boards(id) on delete cascade,
+  name text not null,
+  status_key text not null,                 -- 'todo','in_progress','review','done'
+  position numeric not null,                -- float для вставки между
+  wip_limit int,
+  automation_rules jsonb default '[]',      -- триггеры перехода
+  created_at timestamptz default now()
+);
+
+create index on public.columns (board_id, position);
+🧩 Ядро: узлы и рёбра графа
+-- Узел — любой атомарный объект системы
+create table public.nodes (
+  id uuid primary key default uuid_generate_v4(),
+  project_id uuid not null references public.projects(id) on delete cascade,
+  type text not null check (type in (
+    'task','subtask','bug','epic','story',
+    'doc','commit','pull_request','merge_request',
+    'branch','release','portfolio_page','note'
+  )),
+  parent_id uuid references public.nodes(id) on delete set null,  -- для подзадач
+  title text not null,
+  content text,                             -- markdown / raw
+  content_format text default 'markdown' check (content_format in ('markdown','docx','json')),
+  status text,                              -- заполняется для задач
+  column_id uuid references public.columns(id) on delete set null,
+  position numeric,                         -- порядок в колонке
+  priority smallint default 0 check (priority between 0 and 4),
+  assignee_id uuid references public.profiles(id) on delete set null,
+  created_by uuid references public.profiles(id),
+  metadata jsonb default '{}',              -- произвольные атрибуты по типу
+  embedding vector(1536),                   -- для RAG
+  search_tsv tsvector generated always as (
+    to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(content,''))
+  ) stored,
+  generated_by_ai boolean default false,
+  ai_run_id uuid,                           -- ссылка на ai_runs
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  deleted_at timestamptz
+);
+
+create index on public.nodes (project_id, type) where deleted_at is null;
+create index on public.nodes (parent_id) where deleted_at is null;
+create index on public.nodes (column_id, position) where deleted_at is null;
+create index on public.nodes (assignee_id) where deleted_at is null;
+create index on public.nodes using gin (search_tsv);
+create index on public.nodes using gin (metadata jsonb_path_ops);
+create index on public.nodes using ivfflat (embedding vector_cosine_ops) with (lists = 100);
+
+-- Рёбра графа
+create table public.edges (
+  id uuid primary key default uuid_generate_v4(),
+  source_id uuid not null references public.nodes(id) on delete cascade,
+  target_id uuid not null references public.nodes(id) on delete cascade,
+  relation text not null check (relation in (
+    'blocks','blocked_by','subtask_of','relates_to',
+    'implemented_by','documented_in','generated_from',
+    'references','duplicates','caused_by'
+  )),
+  weight numeric default 1,
+  metadata jsonb default '{}',
+  created_at timestamptz default now(),
+  unique (source_id, target_id, relation)
+);
+
+create index on public.edges (source_id, relation);
+create index on public.edges (target_id, relation);
+Замечание: blocks/blocked_by — обратные связи. Можно хранить только blocks и разворачивать в запросах, чтобы не было рассинхронизации. Рекомендую писать только blocks, а blocked_by получать через target_id.
+
+🔗 Привязка к Git (GitHub/GitLab)
+create table public.integrations (
+  id uuid primary key default uuid_generate_v4(),
+  project_id uuid not null references public.projects(id) on delete cascade,
+  provider text not null check (provider in ('github','gitlab','bitbucket')),
+  repo_owner text not null,
+  repo_name text not null,
+  repo_url text not null,
+  access_token_encrypted bytea not null,    -- pgcrypto: pgp_sym_encrypt
+  webhook_secret_encrypted bytea,
+  default_branch text default 'main',
+  sync_enabled boolean default true,
+  last_synced_at timestamptz,
+  metadata jsonb default '{}',
+  created_at timestamptz default now(),
+  unique (project_id, provider, repo_owner, repo_name)
+);
+
+-- Линковка узлов с Git-сущностями (для быстрого поиска)
+create table public.git_links (
+  id uuid primary key default uuid_generate_v4(),
+  node_id uuid not null references public.nodes(id) on delete cascade,
+  integration_id uuid not null references public.integrations(id) on delete cascade,
+  external_type text not null check (external_type in ('commit','pr','mr','issue','branch','file')),
+  external_id text not null,                -- sha коммита / номер PR
+  external_url text,
+  branch text,
+  metadata jsonb default '{}',
+  synced_at timestamptz default now(),
+  unique (integration_id, external_type, external_id, node_id)
+);
+
+create index on public.git_links (node_id);
+create index on public.git_links (integration_id, external_type);
+📝 Документы и версии
+-- Метаданные документа (сам контент в nodes, здесь — версионность)
+create table public.document_revisions (
+  id uuid primary key default uuid_generate_v4(),
+  node_id uuid not null references public.nodes(id) on delete cascade,
+  revision int not null,
+  content text not null,
+  content_format text not null,
+  author_id uuid references public.profiles(id),
+  change_summary text,
+  generated_by_ai boolean default false,
+  ai_run_id uuid,
+  created_at timestamptz default now(),
+  unique (node_id, revision)
+);
+
+create index on public.document_revisions (node_id, revision desc);
+
+-- Файлы (docx, изображения, экспорты портфолио)
+create table public.artifacts (
+  id uuid primary key default uuid_generate_v4(),
+  node_id uuid references public.nodes(id) on delete cascade,
+  project_id uuid not null references public.projects(id) on delete cascade,
+  kind text not null check (kind in ('docx','pdf','image','export','portfolio_bundle')),
+  storage_path text not null,               -- путь в Supabase Storage
+  mime_type text,
+  size_bytes bigint,
+  checksum text,
+  generated_by_ai boolean default false,
+  ai_run_id uuid,
+  created_by uuid references public.profiles(id),
+  created_at timestamptz default now()
+);
+
+create index on public.artifacts (node_id);
+create index on public.artifacts (project_id, kind);
+🤖 AI: прогоны, промпты, контекст
+create table public.ai_runs (
+  id uuid primary key default uuid_generate_v4(),
+  project_id uuid not null references public.projects(id) on delete cascade,
+  kind text not null check (kind in (
+    'generate_task','generate_subtasks','generate_docs',
+    'generate_changelog','generate_portfolio','review_mr',
+    'suggest_blockers','summarize_thread'
+  )),
+  model text not null,                      -- 'gpt-4o','claude-3.7-sonnet', etc
+  input_context jsonb not null,             -- subgraph nodes/edges ids
+  output jsonb,
+  tokens_in int,
+  tokens_out int,
+  cost_usd numeric(10,4),
+  status text default 'pending' check (status in ('pending','running','succeeded','failed','cancelled')),
+  error text,
+  started_by uuid references public.profiles(id),
+  started_at timestamptz default now(),
+  finished_at timestamptz
+);
+
+create index on public.ai_runs (project_id, kind, started_at desc);
+
+-- Сохранённые промпты (библиотека команды)
+create table public.prompt_templates (
+  id uuid primary key default uuid_generate_v4(),
+  org_id uuid not null references public.organizations(id) on delete cascade,
+  name text not null,
+  kind text not null,                       -- соответствует ai_runs.kind
+  template text not null,                   -- Jinja2 / Handlebars
+  variables jsonb default '[]',
+  created_by uuid references public.profiles(id),
+  created_at timestamptz default now()
+);
+🌐 Портфолио
+create table public.portfolio_pages (
+  id uuid primary key default uuid_generate_v4(),
+  profile_id uuid not null references public.profiles(id) on delete cascade,
+  project_id uuid references public.projects(id) on delete set null,
+  slug text not null,                       -- username.yourapp.com/<slug>
+  title text not null,
+  layout jsonb not null,                    -- AST от агента-дизайнера
+  rendered_html text,                       -- кэш отрендеренной страницы
+  status text default 'draft' check (status in ('draft','published','archived')),
+  is_public boolean default false,
+  ai_run_id uuid references public.ai_runs(id),
+  published_at timestamptz,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  unique (profile_id, slug)
+);
+
+-- Блоки контента портфолио (связь с узлами графа)
+create table public.portfolio_blocks (
+  id uuid primary key default uuid_generate_v4(),
+  page_id uuid not null references public.portfolio_pages(id) on delete cascade,
+  node_id uuid references public.nodes(id) on delete set null,  -- источник контента
+  block_type text not null check (block_type in (
+    'hero','project_card','timeline','skills','stats','gallery','text','code_snippet'
+  )),
+  position int not null,
+  props jsonb not null default '{}',
+  visible boolean default true
+);
+
+create index on public.portfolio_blocks (page_id, position);
+💬 Комментарии и активность (опционально, но нужно для команды)
+create table public.comments (
+  id uuid primary key default uuid_generate_v4(),
+  node_id uuid not null references public.nodes(id) on delete cascade,
+  author_id uuid references public.profiles(id),
+  body text not null,
+  mentions uuid[] default '{}',
+  generated_by_ai boolean default false,
+  ai_run_id uuid,
+  created_at timestamptz default now(),
+  edited_at timestamptz,
+  deleted_at timestamptz
+);
+
+create index on public.comments (node_id, created_at);
+
+-- Аудит-лог действий (для Activity Feed и отката)
+create table public.audit_log (
+  id bigserial primary key,
+  org_id uuid not null,
+  project_id uuid,
+  actor_id uuid,
+  action text not null,                     -- 'node.created','node.moved','edge.deleted'
+  entity_type text,
+  entity_id uuid,
+  diff jsonb,
+  created_at timestamptz default now()
+);
+
+create index on public.audit_log (project_id, created_at desc);
+create index on public.audit_log (actor_id, created_at desc);
+🔐 RLS-политики (ключевые)
+alter table public.nodes enable row level security;
+
+-- Чтение: если пользователь — участник org проекта
+create policy "nodes_read" on public.nodes for select
+using (
+  exists (
+    select 1 from public.projects p
+    join public.org_members m on m.org_id = p.org_id
+    where p.id = nodes.project_id and m.user_id = auth.uid()
+  )
+);
+
+-- Запись: участник с ролью не viewer
+create policy "nodes_write" on public.nodes for insert
+with check (
+  exists (
+    select 1 from public.projects p
+    join public.org_members m on m.org_id = p.org_id
+    where p.id = nodes.project_id
+      and m.user_id = auth.uid()
+      and m.role in ('owner','admin','member')
+  )
+);
+Аналогичные политики — для edges, comments, document_revisions, artifacts. Для portfolio_pages добавьте отдельную политику for select using (is_public = true) для анонимного доступа.
+
+🔧 Триггеры
+-- Автообновление updated_at
+create or replace function public.touch_updated_at()
+returns trigger language plpgsql as $$
+begin
+  new.updated_at = now();
+  return new;
+end;
+$$;
+
+create trigger trg_nodes_touch before update on public.nodes
+for each row execute function public.touch_updated_at();
+
+-- Проверка циклов в графе (blocks) — защита от deadlock'ов задач
+create or replace function public.check_edge_cycle()
+returns trigger language plpgsql as $$
+begin
+  if new.relation = 'blocks' and exists (
+    with recursive chain as (
+      select new.target_id as id
+      union
+      select e.target_id from public.edges e
+      join chain c on e.source_id = c.id
+      where e.relation = 'blocks'
+    )
+    select 1 from chain where id = new.source_id
+  ) then
+    raise exception 'Cycle detected in blocks graph';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger trg_edge_cycle before insert on public.edges
+for each row execute function public.check_edge_cycle();
+🔎 Полезные графовые запросы
+Все блокеры задачи (рекурсивно):
+
+with recursive blockers as (
+  select e.source_id, 1 as depth
+  from public.edges e
+  where e.target_id = $1 and e.relation = 'blocks'
+  union
+  select e.source_id, b.depth + 1
+  from public.edges e
+  join blockers b on e.target_id = b.source_id
+  where e.relation = 'blocks'
+)
+select n.* from public.nodes n join blockers b on n.id = b.source_id;
+Подграф для RAG-контекста AI (соседи 1–2 уровня):
+
+with neighbors as (
+  select target_id as id, 1 as depth from public.edges where source_id = $1
+  union
+  select source_id, 1 from public.edges where target_id = $1
+  union
+  select e2.target_id, 2 from public.edges e1
+    join public.edges e2 on e1.target_id = e2.source_id
+    where e1.source_id = $1
+)
+select n.* from public.nodes n join neighbors nb on n.id = nb.id;
+Задачи для портфолио (готовые + с коммитами):
+
+select n.* from public.nodes n
+where n.project_id = $1
+  and n.type = 'task'
+  and n.status = 'done'
+  and n.deleted_at is null
+  and exists (select 1 from public.git_links g where g.node_id = n.id and g.external_type = 'commit')
+order by n.updated_at desc;
+🚦 Что дальше
+Партиционирование audit_log по месяцам — когда вырастет.
+Realtime-каналы: подписка на nodes с фильтром project_id=eq.X и на edges — этого достаточно для мгновенного обновления канбана и графа.
+Vault для токенов — вместо bytea в integrations лучше использовать Supabase Vault (vault.create_secret), тогда access_token_encrypted заменится на token_secret_id uuid.
+Edge Function sync-git — по вебхуку от GitHub/GitLab: ищет PROJ-123 в сообщении коммита/MR, создаёт узел type='commit' и edge relation='implemented_by'.
+Если нужно — могу расписать конкретные Edge Functions (git-webhook, ai-dispatcher, portfolio-forge) с псевдокодом и обработкой ошибок.
+
+Пользователь:
+12/12/2026 14:55
+
+Supabase fit to idea or need some more advanced staff?
+
+Ассистент:
+12/12/2026 14:55
+
+Вывод: Supabase вполне справится с основной частью вашей идеи, но для части, связанной с «AI-оркестрацией», потребуется дополнительный слой. Он не «не подходит», а требует использования его возможностей точно на нужном уровне, а не попыток превратить его в универсальный бэкенд.
+
+✅ Что Supabase сделает очень хорошо
+Хранение и запросы графа данных. Ваша схема nodes + edges + рекурсивные CTE полностью реализуема на нативном PostgreSQL. RLS для мультитенантной изоляции также является сильной стороной Supabase, поведение полностью идентично в облачной и self-hosted версиях 7.
+
+Realtime-синхронизация канбана. Согласно официальным бенчмаркам, Broadcast через WebSocket выдерживает 32 000 одновременных подключений, пропускная способность 224 000 сообщений/сек, медианная задержка 6 мс, p95 — 28 мс 3. Этого более чем достаточно для синхронизации перетаскивания карточек и коллаборации в реальном времени. Если нужна запись из базы данных с триггером, 10 000 вставок/сек дают медианную задержку 46 мс 3.
+
+Векторный поиск (для RAG-контекста AI). pgvector + HNSW — это зрелое решение. Официальная рекомендация — HNSW вместо IVFFlat, потому что HNSW лучше работает с изменяющимися данными и имеет более высокую производительность 2, 8. Для 1 млн векторов настройка m=32, ef_construction=80 даёт на 35% больше QPS, чем значения по умолчанию 8. Ваша функция «AI получает подграф» зависит от этого слоя.
+
+⚠️ Где нужны дополнительные действия
+Edge Functions не подходят для длительных AI-задач. Официальная документация прямо указывает: «тяжёлые длительные задачи следует выносить в background workers», а Edge Functions предназначены для короткоживущих идемпотентных операций и могут иметь cold start 10. Ваши сценарии типа generate_portfolio, generate_docs включают многошаговые LLM-вызовы и длительную обработку — выполнять их напрямую в Edge Function рискованно.
+
+Решение: использовать pgflow. Это движок оркестрации рабочих процессов, специально разработанный для Supabase, работающий на pgmq + pg_cron + Edge Functions, без необходимости разворачивать Redis или Temporal. Он поддерживает DAG-зависимости, автоматические повторы на каждом шаге (критично для нестабильных LLM API), параллельную обработку массивов 5, 11. Всё состояние хранится в PostgreSQL, отладка через SQL-запросы. Это восполняет пробел Supabase в «AI-оркестрации». Обратите внимание, что pgflow сейчас находится в публичной бете, но базовая функциональность считается стабильной 5.
+
+Долгосрочные фоновые задачи. Если pgflow вам не подходит, используйте EdgeRuntime.waitUntil() — он позволяет Edge Function вернуть ответ немедленно, а затем продолжить выполнение фоновой задачи, пока не сработает ограничение по wall-clock/CPU/памяти 4. Подходит для генерации changelog средней длительности или синхронизации Git, но не для задач, требующих выполнения в течение нескольких минут.
+
+❌ Сценарии, которые действительно не подходят
+Запуск произвольных Node.js/Python-сервисов. Edge Functions — это среда выполнения TypeScript (Deno), а не универсальный контейнер 13. Если ваши AI-агенты требуют специфических Python-библиотек (например, локальной модели для инференса) или нуждаются в постоянных резидентных процессах, Supabase здесь не справится — потребуется отдельный контейнерный слой (Coolify/Dokploy + тот же Supabase в качестве уровня данных/аутентификации) 13.
+
+Ожидание «нулевой стоимости» при мультипроектности. Каждый Supabase Project — это независимый экземпляр PostgreSQL, и при большом количестве проектов затраты на вычисления накапливаются. Для self-hosted версии официально поддерживается только один Project, Studio не имеет мультиорганизационного управления, а бэкапы и HA вы берёте на себя 13.
+
+🎯 Итоговая рекомендация
+Ваша потребность	Решение
+Граф данных / канбан / RLS	Нативный Supabase
+Realtime-синхронизация	Нативный Realtime, производительности достаточно
+Векторный RAG	pgvector + HNSW, использовать halfvec для экономии памяти
+Многошаговые AI-пайплайны	pgflow (или самостоятельная сборка pgmq + pg_cron)
+Генерация портфолио/документации	Запускать как workflow через pgflow, а не напрямую в Edge Function
+Локальный Python-инференс / резидентные сервисы	Вынести отдельно, Supabase только для данных и аутентификации
+Таким образом, Supabase — это фундамент, а не весь дом. Добавьте pgflow в качестве «слоя AI-оркестрации», и ваша архитектура будет самодостаточной.
+
+Going to Production | Supabase Docs supabase.org.cn
+
+Benchmarks Supabase Docs Supabase
+
+Background Tasks Supabase Docs Supabase
+
+pgflow Workflow Engine · DocSearch MCP Algolia Docsearch
+
+Self-hosting: What's working (and what's not)? · supabase · Discussion #39820 - handle { GitHub
+
+Going to Production Supabase Docs Supabase
+
+Edge Functions Supabase Docs Supabase
+
+**AI workflows in Supabase GitHub
+
+LinkSense 公开动态应用：Appwrite、Supabase 与独立运行时 GitHub
+
+Пользователь:
+12/12/2026 15:05
+
+Напиши полную схему базы данных
+
+Ассистент:
+12/12/2026 15:05
+
+Полная схема базы данных «Project Brain» для Supabase
+Ниже — консолидированная схема, которая объединяет предыдущий набросок с уточнениями под актуальные возможности Supabase (2026): halfvec вместо vector для эмбеддингов, Vault для секретов вместо самодельного шифрования, pgflow для AI-оркестрации и Broadcast как основной канал Realtime для канбана.
+
+📦 Расширения
+create extension if not exists "uuid-ossp";
+create extension if not exists "pgcrypto";
+create extension if not exists "pg_trgm";
+create extension if not exists "vector";          -- pgvector
+create extension if not exists "supabase_vault";  -- Vault (схема vault)
+-- pgflow ставится отдельно (миграции из @pgflow/core)
+👤 Профили, организации, доступ
+-- Профили (расширение auth.users)
+create table public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  username text unique not null check (username ~ '^[a-z0-9_-]{3,32}$'),
+  display_name text,
+  avatar_url text,
+  bio text,
+  portfolio_slug text unique,
+  portfolio_theme jsonb default '{}',
+  created_at timestamptz default now(),
+  updated_at timestamptz default now()
+);
+
+-- Организации
+create table public.organizations (
+  id uuid primary key default uuid_generate_v4(),
+  name text not null,
+  slug text unique not null,
+  owner_id uuid not null references public.profiles(id),
+  plan text default 'free' check (plan in ('free','pro','team','enterprise')),
+  settings jsonb default '{}',
+  created_at timestamptz default now()
+);
+
+-- Участники организации (источник истины для RLS)
+create table public.org_members (
+  org_id uuid references public.organizations(id) on delete cascade,
+  user_id uuid references public.profiles(id) on delete cascade,
+  role text not null default 'member' check (role in ('owner','admin','member','viewer')),
+  joined_at timestamptz default now(),
+  primary key (org_id, user_id)
+);
+
+create index on public.org_members (user_id);
+📁 Проекты, доски, колонки
+create table public.projects (
+  id uuid primary key default uuid_generate_v4(),
+  org_id uuid not null references public.organizations(id) on delete cascade,
+  name text not null,
+  key text not null,                        -- префикс задач: PROJ
+  description text,
+  is_portfolio_public boolean default false,
+  settings jsonb default '{}',
+  created_by uuid references public.profiles(id),
+  created_at timestamptz default now(),
+  deleted_at timestamptz,
+  unique (org_id, key)
+);
+
+create table public.boards (
+  id uuid primary key default uuid_generate_v4(),
+  project_id uuid not null references public.projects(id) on delete cascade,
+  name text not null,
+  view_type text default 'kanban' check (view_type in ('kanban','graph','timeline','table','calendar')),
+  config jsonb default '{}',
+  created_at timestamptz default now()
+);
+
+create table public.columns (
+  id uuid primary key default uuid_generate_v4(),
+  board_id uuid not null references public.boards(id) on delete cascade,
+  name text not null,
+  status_key text not null,                 -- 'todo','in_progress','review','done'
+  position numeric not null,
+  wip_limit int,
+  automation_rules jsonb default '[]',
+  created_at timestamptz default now()
+);
+
+create index on public.columns (board_id, position);
+🧩 Ядро графа: узлы и рёбра
+-- Узел: задача, документ, коммит, MR, страница портфолио
+create table public.nodes (
+  id uuid primary key default uuid_generate_v4(),
+  project_id uuid not null references public.projects(id) on delete cascade,
+  type text not null check (type in (
+    'task','subtask','bug','epic','story',
+    'doc','commit','pull_request','merge_request',
+    'branch','release','portfolio_page','note'
+  )),
+  parent_id uuid references public.nodes(id) on delete set null,
+  title text not null,
+  content text,
+  content_format text default 'markdown' check (content_format in ('markdown','docx','json')),
+  status text,
+  column_id uuid references public.columns(id) on delete set null,
+  position numeric,
+  priority smallint default 0 check (priority between 0 and 4),
+  assignee_id uuid references public.profiles(id) on delete set null,
+  created_by uuid references public.profiles(id),
+  metadata jsonb default '{}',
+  embedding halfvec(1536),                  -- halfvec: вдвое меньше памяти, потеря recall <1% [citation:2][citation:7]
+  search_tsv tsvector generated always as (
+    to_tsvector('simple', coalesce(title,'') || ' ' || coalesce(content,''))
+  ) stored,
+  generated_by_ai boolean default false,
+  ai_run_id uuid,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  deleted_at timestamptz
+);
+
+create index on public.nodes (project_id, type) where deleted_at is null;
+create index on public.nodes (parent_id) where deleted_at is null;
+create index on public.nodes (column_id, position) where deleted_at is null;
+create index on public.nodes (assignee_id) where deleted_at is null;
+create index on public.nodes using gin (search_tsv);
+create index on public.nodes using gin (metadata jsonb_path_ops);
+-- HNSW с halfvec_cosine_ops — дефолт для RAG на Supabase [citation:2]
+create index nodes_embedding_hnsw_idx
+  on public.nodes
+  using hnsw (embedding halfvec_cosine_ops)
+  with (m = 16, ef_construction = 64);
+
+-- Рёбра графа
+create table public.edges (
+  id uuid primary key default uuid_generate_v4(),
+  source_id uuid not null references public.nodes(id) on delete cascade,
+  target_id uuid not null references public.nodes(id) on delete cascade,
+  relation text not null check (relation in (
+    'blocks','subtask_of','relates_to',
+    'implemented_by','documented_in','generated_from',
+    'references','duplicates','caused_by'
+  )),
+  weight numeric default 1,
+  metadata jsonb default '{}',
+  created_at timestamptz default now(),
+  unique (source_id, target_id, relation)
+);
+
+create index on public.edges (source_id, relation);
+create index on public.edges (target_id, relation);
+Важно: храните только blocks (не дублируйте blocked_by). Обратную связь получайте через target_id — это исключает рассинхронизацию и упрощает проверку циклов.
+
+🔗 Интеграции с Git: Vault вместо самодельного шифрования
+Токены не храните в своей таблице. Используйте Supabase Vault: он шифрует данные на диске (Authenticated Encryption), ключ хранится вне БД, и секреты не попадают в логи при вызове vault.create_secret() 3, 8.
+
+create table public.integrations (
+  id uuid primary key default uuid_generate_v4(),
+  project_id uuid not null references public.projects(id) on delete cascade,
+  provider text not null check (provider in ('github','gitlab','bitbucket')),
+  repo_owner text not null,
+  repo_name text not null,
+  repo_url text not null,
+  access_token_secret_id uuid,               -- ссылка на vault.secrets.id
+  webhook_secret_id uuid,                    -- ссылка на vault.secrets.id
+  default_branch text default 'main',
+  sync_enabled boolean default true,
+  last_synced_at timestamptz,
+  metadata jsonb default '{}',
+  created_at timestamptz default now(),
+  unique (project_id, provider, repo_owner, repo_name)
+);
+
+-- Линковка узлов с Git-сущностями
+create table public.git_links (
+  id uuid primary key default uuid_generate_v4(),
+  node_id uuid not null references public.nodes(id) on delete cascade,
+  integration_id uuid not null references public.integrations(id) on delete cascade,
+  external_type text not null check (external_type in ('commit','pr','mr','issue','branch','file')),
+  external_id text not null,
+  external_url text,
+  branch text,
+  metadata jsonb default '{}',
+  synced_at timestamptz default now(),
+  unique (integration_id, external_type, external_id, node_id)
+);
+
+create index on public.git_links (node_id);
+create index on public.git_links (integration_id, external_type);
+Создание секрета (пример для Edge Function/серверного кода):
+
+select vault.create_secret('ghp_xxxxxxxx', 'github_token_proj_abc', 'GitHub PAT for project abc');
+-- возвращает uuid, который кладёте в integrations.access_token_secret_id
+📝 Документы и артефакты
+-- Версионность документов (контент в nodes, здесь — история)
+create table public.document_revisions (
+  id uuid primary key default uuid_generate_v4(),
+  node_id uuid not null references public.nodes(id) on delete cascade,
+  revision int not null,
+  content text not null,
+  content_format text not null,
+  author_id uuid references public.profiles(id),
+  change_summary text,
+  generated_by_ai boolean default false,
+  ai_run_id uuid,
+  created_at timestamptz default now(),
+  unique (node_id, revision)
+);
+
+create index on public.document_revisions (node_id, revision desc);
+
+-- Файлы: docx, PDF, экспорты портфолио
+create table public.artifacts (
+  id uuid primary key default uuid_generate_v4(),
+  node_id uuid references public.nodes(id) on delete cascade,
+  project_id uuid not null references public.projects(id) on delete cascade,
+  kind text not null check (kind in ('docx','pdf','image','export','portfolio_bundle')),
+  storage_path text not null,                -- путь в Supabase Storage
+  mime_type text,
+  size_bytes bigint,
+  checksum text,
+  generated_by_ai boolean default false,
+  ai_run_id uuid,
+  created_by uuid references public.profiles(id),
+  created_at timestamptz default now()
+);
+
+create index on public.artifacts (node_id);
+create index on public.artifacts (project_id, kind);
+🤖 AI-оркестрация: pgflow + аудит прогонов
+pgflow — PostgreSQL-нативный движок DAG-воркфлоу, созданный для Supabase. Он разделяет статические определения (flows, steps, deps) и состояние выполнения (runs, step_states, step_tasks), используя pgmq и pg_cron 6. Для ваших сценариев (generate_docs, generate_portfolio, generate_changelog) это надёжнее, чем запуск длительных задач внутри Edge Functions.
+
+-- Ваша таблица аудита AI-прогонов (дополняет pgflow.runs, но с бизнес-метриками)
+create table public.ai_runs (
+  id uuid primary key default uuid_generate_v4(),
+  project_id uuid not null references public.projects(id) on delete cascade,
+  pgflow_run_id uuid,                        -- ссылка на pgflow.runs.run_id
+  kind text not null check (kind in (
+    'generate_task','generate_subtasks','generate_docs',
+    'generate_changelog','generate_portfolio','review_mr',
+    'suggest_blockers','summarize_thread'
+  )),
+  model text not null,
+  input_context jsonb not null,              -- subgraph node/edge IDs
+  output jsonb,
+  tokens_in int,
+  tokens_out int,
+  cost_usd numeric(10,4),
+  status text default 'pending' check (status in ('pending','running','succeeded','failed','cancelled')),
+  error text,
+  started_by uuid references public.profiles(id),
+  started_at timestamptz default now(),
+  finished_at timestamptz
+);
+
+create index on public.ai_runs (project_id, kind, started_at desc);
+
+-- Библиотека промптов команды
+create table public.prompt_templates (
+  id uuid primary key default uuid_generate_v4(),
+  org_id uuid not null references public.organizations(id) on delete cascade,
+  name text not null,
+  kind text not null,
+  template text not null,
+  variables jsonb default '[]',
+  created_by uuid references public.profiles(id),
+  created_at timestamptz default now()
+);
+Определения конкретных флоу (generate_portfolio_flow, sync_git_flow) создаются через pgflow.create_flow() и pgflow.add_step() — они живут в схеме pgflow, а не в public.
+
+🌐 Портфолио
+create table public.portfolio_pages (
+  id uuid primary key default uuid_generate_v4(),
+  profile_id uuid not null references public.profiles(id) on delete cascade,
+  project_id uuid references public.projects(id) on delete set null,
+  slug text not null,
+  title text not null,
+  layout jsonb not null,                    -- AST от агента-дизайнера
+  rendered_html text,
+  status text default 'draft' check (status in ('draft','published','archived')),
+  is_public boolean default false,
+  ai_run_id uuid references public.ai_runs(id),
+  published_at timestamptz,
+  created_at timestamptz default now(),
+  updated_at timestamptz default now(),
+  unique (profile_id, slug)
+);
+
+create table public.portfolio_blocks (
+  id uuid primary key default uuid_generate_v4(),
+  page_id uuid not null references public.portfolio_pages(id) on delete cascade,
+  node_id uuid references public.nodes(id) on delete set null,
+  block_type text not null check (block_type in (
+    'hero','project_card','timeline','skills','stats','gallery','text','code_snippet'
+  )),
+  position int not null,
+  props jsonb not null default '{}',
+  visible boolean default true
+);
+
+create index on public.portfolio_blocks (page_id, position);
+💬 Комментарии и аудит
+create table public.comments (
+  id uuid primary key default uuid_generate_v4(),
+  node_id uuid not null references public.nodes(id) on delete cascade,
+  author_id uuid references public.profiles(id),
+  body text not null,
+  mentions uuid[] default '{}',
+  generated_by_ai boolean default false,
+  ai_run_id uuid,
+  created_at timestamptz default now(),
+  edited_at timestamptz,
+  deleted_at timestamptz
+);
+
+create index on public.comments (node_id, created_at);
+
+create table public.audit_log (
+  id bigserial primary key,
+  org_id uuid not null,
+  project_id uuid,
+  actor_id uuid,
+  action text not null,                      -- 'node.created','node.moved','edge.deleted'
+  entity_type text,
+  entity_id uuid,
+  diff jsonb,
+  created_at timestamptz default now()
+);
+
+create index on public.audit_log (project_id, created_at desc);
+create index on public.audit_log (actor_id, created_at desc);
+🔐 RLS: базовые политики
+alter table public.nodes enable row level security;
+
+-- Чтение: участник организации проекта
+create policy "nodes_read" on public.nodes for select
+using (
+  exists (
+    select 1 from public.projects p
+    join public.org_members m on m.org_id = p.org_id
+    where p.id = nodes.project_id and m.user_id = auth.uid()
+  )
+);
+
+-- Запись: не viewer
+create policy "nodes_write" on public.nodes for insert
+with check (
+  exists (
+    select 1 from public.projects p
+    join public.org_members m on m.org_id = p.org_id
+    where p.id = nodes.project_id
+      and m.user_id = auth.uid()
+      and m.role in ('owner','admin','member')
+  )
+);
+Аналогичные политики — для edges, comments, document_revisions, artifacts, integrations. Для portfolio_pages добавьте:
+
+create policy "portfolio_public_read" on public.portfolio_pages
+for select using (is_public = true);
+Realtime: для канбана используйте Broadcast, а не postgres_changes — официальная документация Supabase прямо рекомендует Broadcast для новых приложений из-за ограничений масштабирования postgres_changes (single-threaded, плохо масштабируется) 15. Триггеры на nodes/edges вызывают realtime.broadcast_changes() в канал project:<id>. Если всё же нужен postgres_changes, таблица должна быть в публикации и иметь RLS-политику на SELECT для подписчика 4.
+
+⚙️ Триггеры
+-- Автообновление updated_at
+create or replace function public.touch_updated_at()
+returns trigger language plpgsql as $$
+begin new.updated_at = now(); return new; end;
+$$;
+
+create trigger trg_nodes_touch before update on public.nodes
+for each row execute function public.touch_updated_at();
+
+-- Защита от циклов в графе blocks
+create or replace function public.check_edge_cycle()
+returns trigger language plpgsql as $$
+begin
+  if new.relation = 'blocks' and exists (
+    with recursive chain as (
+      select new.target_id as id
+      union
+      select e.target_id from public.edges e
+      join chain c on e.source_id = c.id
+      where e.relation = 'blocks'
+    )
+    select 1 from chain where id = new.source_id
+  ) then
+    raise exception 'Cycle detected in blocks graph';
+  end if;
+  return new;
+end;
+$$;
+
+create trigger trg_edge_cycle before insert on public.edges
+for each row execute function public.check_edge_cycle();
+🔎 Ключевые запросы
+Блокеры задачи (рекурсивно):
+
+with recursive blockers as (
+  select e.source_id, 1 as depth
+  from public.edges e
+  where e.target_id = $1 and e.relation = 'blocks'
+  union
+  select e.source_id, b.depth + 1
+  from public.edges e join blockers b on e.target_id = b.source_id
+  where e.relation = 'blocks'
+)
+select n.* from public.nodes n join blockers b on n.id = b.source_id;
+Подграф для RAG-контекста (соседи 1–2 уровня):
+
+with neighbors as (
+  select target_id as id from public.edges where source_id = $1
+  union
+  select source_id from public.edges where target_id = $1
+  union
+  select e2.target_id from public.edges e1
+    join public.edges e2 on e1.target_id = e2.source_id
+    where e1.source_id = $1
+)
+select n.* from public.nodes n join neighbors nb on n.id = nb.id
+where n.deleted_at is null;
+Векторный поиск (с RLS через security invoker):
+
+create or replace function public.match_nodes(
+  query_embedding halfvec(1536),
+  match_project_id uuid,
+  match_count int default 10
+)
+returns table (id uuid, title text, similarity float)
+language sql security invoker
+as $$
+  select n.id, n.title, 1 - (n.embedding <=> query_embedding) as similarity
+  from public.nodes n
+  where n.project_id = match_project_id
+    and n.deleted_at is null
+    and n.embedding is not null
+  order by n.embedding <=> query_embedding
+  limit match_count;
+$$;
+🚦 Что осталось за скобками
+Компонент	Где живёт	Почему не в этой схеме
+pgflow	схема pgflow	Управляется миграциями пакета, не редактируется вручную
+Vault	схема vault	Секреты создаются через vault.create_secret(), не прямым INSERT 3
+Storage	Supabase Storage	artifacts.storage_path ссылается на бакет project-artifacts
+Realtime Broadcast	каналы project:<id>	Настраивается триггерами + RLS на realtime.messages 5
+Схема готова к развёртыванию: сначала применяете миграции pgflow, затем этот SQL, затем создаёте флоу через pgflow.create_flow(). Если нужно — могу расписать конкретный флоу generate_portfolio с шагами и обработкой ошибок на уровне pgflow.
+
+Vault Supabase Docs Supabase
+
+Postgres Changes Supabase Docs - Updated Supabase
+
+Realtime Authorization Supabase Docs Supabase
+
+@pgflow/core NPM
+
+Provisioning Postgres role credentials without exposing them in logs Supabase Knowledge Base Supabase
+
+AI Prompt: Supabase Realtime AI Assistant Guide Supabase Docs Supabase
+
+Пользователь:
+12/14/2026 19:10
+
+Нужно еще оеализовать свой git систему версий. Походу github скоро заблокуруют
+
+Ассистент:
+12/14/2026 19:10
+
+Вывод: не стоит писать с нуля собственную систему контроля версий. Правильный подход — развернуть зрелую self-hosted Git-платформу (Gitea/GitLab) и интегрировать её с вашим «Project Brain» через API и вебхуки. Ваша основная ценность — это граф задач и AI-оркестрация, а не повторение 20-летней работы Git.
+
+Почему не стоит писать с нуля
+Git — это не просто «хранилище файлов + история версий». Внутренняя модель объектов (blob/tree/commit), протокол smart-HTTP, packfile-упаковка, разрешение конфликтов слияния, хуки, LFS, подпись SSH — всё это требует огромных усилий на поддержку. Имеющиеся результаты показывают, что даже лёгкие self-hosted решения (например, mugit, ermite) всё равно переиспользуют нативный git для транспорта и слияния 2, 3. Писать с нуля — значит вложить огромные средства в «колёса», которые уже существуют и отлично работают.
+
+Рекомендуемое решение: Gitea (лёгкое) или GitLab (тяжёлое)
+Gitea — лучший выбор для вашего сценария. Один контейнер + SQLite/PostgreSQL, минимальные требования к ресурсам, полный набор функций: репозитории, issues, PR, вебхуки, API. Ваш «Project Brain» может синхронизировать задачи и коммиты через Gitea API, а вебхуки — в реальном времени передавать события push/MR в Edge Functions.
+
+GitLab — если нужны встроенные CI/CD, управление уязвимостями, более полный корпоративный набор. Установка тяжелее (Omnibus или Docker), но экосистема зрелая 5, 11.
+
+Как встроить в вашу архитектуру
+Уровень хранения: Gitea размещается на том же сервере, что и Supabase, или на отдельном сервере. Репозитории хранятся на диске (bare repository), база данных Gitea — отдельный экземпляр PostgreSQL (можно использовать тот же инстанс Supabase, отдельная schema).
+
+Синхронизация данных:
+
+Git → Brain: вебхук Gitea (push, PR, issue) → Supabase Edge Function → разбор сообщения коммита (идентификация PROJ-123) → создание узла type='commit' в nodes + edge relation='implemented_by' в edges.
+Brain → Git: действие пользователя в канбане (например, «создать ветку для задачи») → Edge Function вызывает Gitea API → создаётся ветка feature/PROJ-123, записывается git_links.
+Таблица integrations: существующая схема уже поддерживает provider='gitea', нужно только добавить это значение в check-ограничение. access_token_secret_id указывает на токен Gitea в Vault.
+
+О «блокировке GitHub»
+В результатах поиска действительно есть сообщения о том, что Минцифры России планирует создать «Российский кластер репозиториев» (РКР) и сделать его обязательным для разработки доверенного ПО 4, 10, 15. Но есть несколько моментов, которые нужно прояснить:
+
+Это ещё не окончательное решение: концепция находится на стадии разработки, сроки не определены, обязательные требования официально не введены 4, 10.
+Это не «блокировка GitHub»: РКР — это сеть распределённых площадок (потенциально включая GitVerse, GitFlic, SourceCraft и др.), а не запрет GitHub. Для проектов, не связанных с «доверенным ПО», GitHub по-прежнему можно использовать.
+Ваш проект — не доверенное ПО: «Project Brain» — это инструмент для управления проектами и AI-ассистент, а не ПО критической инфраструктуры, на него не распространяются обязательные требования.
+Практическая рекомендация: разверните Gitea как основной Git-бэкенд. Если в будущем потребуется соответствие требованиям РКР, Gitea можно мигрировать или подключить к одной из российских платформ (GitVerse и др.) — ваш уровень абстракции integrations уже это поддерживает.
+
+Что нужно добавить в схему
+Помимо добавления 'gitea' в check-ограничение integrations.provider, рекомендуется добавить в git_links поле external_project_id (ID репозитория в Gitea) для быстрого поиска. Всё остальное (вебхуки, API-вызовы, сопоставление коммитов) реализуется в Edge Functions, схема БД менять не нужно.
+
+Итог: не пишите свою систему контроля версий. Разверните Gitea, интегрируйте через API/вебхуки — это самый быстрый и надёжный путь.
+
+mugit Go Packages
+
+ermite - ermite Go Packages
+
+Минцифры создаст обязательный аналог GitHub для доверенного софта в России Hi-Tech Mail
+
+自编译安装 - GitLab - GitLab 文档中心 - NGINX# 极狐GitLab
+
+Минцифры разработало проект российского GitHub — его использование может стать обязательным для IT-компаний RB.RU
+
+使用 Linux 软件包安装极狐GitLab - GitLab Omnibus - GitLab 文档中心 极狐GitLab
+
+Российский аналог GitHub станет обязательным для разработки доверенного ПО Anti-Malware.ru
+
+Powered by DeepSeek Chat Exporter

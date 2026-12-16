@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# local environment
+.env
+.env.local
+.env.*.local
+
+# Supabase local state
+.supabase/
+supabase/.temp/
+supabase/.branches/
+
+# build / logs
+dist/
+build/
+*.log
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,620 @@
+"use client";
+
+import {
+  AlertTriangle,
+  ArrowRight,
+  Check,
+  Copy,
+  ExternalLink,
+  FileText,
+  GitBranch,
+  GitCommitHorizontal,
+  Layers,
+  Search,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { Badge } from "@/components/ui/badge";
+import {
+  demoEdges,
+  demoNodes,
+  getNodeByKey,
+  getNodeById,
+  getOpenBlockers,
+  getRelatedEdges,
+  graphPositions,
+  relationColors,
+  relationLabels,
+  statusLabels,
+  typeLabels,
+  type DemoEdge,
+  type DemoEdgeRelation,
+  type DemoNode,
+} from "@/lib/demo/data";
+import { cn } from "@/lib/utils";
+
+const allRelations = Object.keys(relationLabels) as DemoEdgeRelation[];
+const NODE_HALF_W = 88;
+const NODE_HALF_H = 31;
+const VIEW_W = 1090;
+const VIEW_H = 640;
+
+type Point = { x: number; y: number };
+
+function getEdgePoints(source: Point, target: Point) {
+  const dx = target.x - source.x;
+  const dy = target.y - source.y;
+  const tx = dx === 0 ? Number.POSITIVE_INFINITY : NODE_HALF_W / Math.abs(dx);
+  const ty = dy === 0 ? Number.POSITIVE_INFINITY : NODE_HALF_H / Math.abs(dy);
+  const t = Math.min(tx, ty);
+
+  return {
+    x1: source.x + dx * t,
+    y1: source.y + dy * t,
+    x2: target.x - dx * t,
+    y2: target.y - dy * t,
+    mx: (source.x + target.x) / 2,
+    my: (source.y + target.y) / 2,
+  };
+}
+
+function nodePalette(node: DemoNode) {
+  if (node.type === "doc") return { stroke: "#a78bfa", fill: "#17122b" };
+  if (node.type === "commit" || node.type === "merge_request")
+    return { stroke: "#fbbf24", fill: "#1b160c" };
+  if (node.type === "bug") return { stroke: "#fb7185", fill: "#211017" };
+  if (node.status === "done") return { stroke: "#34d399", fill: "#0b1a16" };
+  if (node.status === "in_progress")
+    return { stroke: "#fbbf24", fill: "#1a150b" };
+  if (node.status === "review") return { stroke: "#a78bfa", fill: "#171229" };
+  if (node.status === "todo") return { stroke: "#22d3ee", fill: "#071923" };
+  return { stroke: "#64748b", fill: "#10151e" };
+}
+
+function shortLines(title: string) {
+  if (title.length <= 23) return [title];
+  const words = title.split(" ");
+  const line1: string[] = [];
+  const line2: string[] = [];
+
+  for (const word of words) {
+    if ([...line1, word].join(" ").length <= 23 && line2.length === 0) {
+      line1.push(word);
+    } else {
+      line2.push(word);
+    }
+  }
+
+  const second = line2.join(" ");
+  return [
+    line1.join(" "),
+    second.length > 25 ? `${second.slice(0, 24)}…` : second,
+  ];
+}
+
+function edgeIsVisible(edge: DemoEdge, relations: Set<DemoEdgeRelation>) {
+  return relations.has(edge.relation);
+}
+
+export function GraphClient({ initialKey }: { initialKey?: string }) {
+  const initialNode = initialKey ? getNodeByKey(initialKey) : undefined;
+  const [selectedId, setSelectedId] = useState(initialNode?.id ?? "n24");
+  const [activeRelations, setActiveRelations] = useState<
+    Set<DemoEdgeRelation>
+  >(new Set(allRelations));
+  const [query, setQuery] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const timeout = window.setTimeout(() => setCopied(false), 1800);
+    return () => window.clearTimeout(timeout);
+  }, [copied]);
+
+  const selected = getNodeById(selectedId) ?? demoNodes[0];
+  const neighbors = useMemo(() => {
+    const result = new Set<string>();
+    for (const edge of getRelatedEdges(selectedId)) {
+      result.add(edge.sourceId === selectedId ? edge.targetId : edge.sourceId);
+    }
+    return result;
+  }, [selectedId]);
+
+  const searchMatches = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
+    if (!normalized) return null;
+
+    return new Set(
+      demoNodes
+        .filter((node) =>
+          `${node.key} ${node.title} ${node.tags.join(" ")}`
+            .toLowerCase()
+            .includes(normalized),
+        )
+        .map((node) => node.id),
+    );
+  }, [query]);
+
+  const visibleEdges = demoEdges.filter((edge) =>
+    edgeIsVisible(edge, activeRelations),
+  );
+  const blockers = getOpenBlockers(selectedId);
+  const relatedEdges = getRelatedEdges(selectedId);
+
+  function toggleRelation(relation: DemoEdgeRelation) {
+    setActiveRelations((current) => {
+      const next = new Set(current);
+      if (next.has(relation)) {
+        next.delete(relation);
+      } else {
+        next.add(relation);
+      }
+      return next;
+    });
+  }
+
+  function isFocusNode(nodeId: string) {
+    if (searchMatches) {
+      return searchMatches.has(nodeId) || selectedId === nodeId;
+    }
+    return nodeId === selectedId || neighbors.has(nodeId);
+  }
+
+  function isFocusEdge(edge: DemoEdge) {
+    return (
+      edge.sourceId === selectedId ||
+      edge.targetId === selectedId ||
+      (neighbors.has(edge.sourceId) && neighbors.has(edge.targetId))
+    );
+  }
+
+  async function copyCapsule() {
+    const text = [
+      `# ${selected.key} — ${selected.title}`,
+      `Тип: ${typeLabels[selected.type]} · Статус: ${statusLabels[selected.status]}`,
+      "",
+      selected.summary,
+      "",
+      blockers.length
+        ? `Блокеры: ${blockers.map((node) => node.key).join(", ")}`
+        : "Блокеров нет.",
+      `Связи: ${
+        relatedEdges
+          .map((edge) => {
+            const otherId =
+              edge.sourceId === selectedId ? edge.targetId : edge.sourceId;
+            return `${relationLabels[edge.relation]} → ${getNodeById(otherId)?.key ?? otherId}`;
+          })
+          .join("; ") || "нет"
+      }`,
+    ].join("\n");
+
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
+        <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070b12]">
+          <div className="flex flex-col gap-3 border-b border-white/[0.07] p-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="relative w-full sm:max-w-xs">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-500" />
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Найти узел: ключ, тег, название…"
+                className="h-9 w-full rounded-lg border border-white/10 bg-white/[0.03] pl-9 pr-3 text-xs text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/40"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              {allRelations.map((relation) => {
+                const active = activeRelations.has(relation);
+                return (
+                  <button
+                    key={relation}
+                    type="button"
+                    onClick={() => toggleRelation(relation)}
+                    title={`Показать/скрыть связь «${relationLabels[relation]}»`}
+                    className={cn(
+                      "inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] transition",
+                      active
+                        ? "border-white/15 bg-white/[0.05] text-slate-300"
+                        : "border-white/[0.05] bg-transparent text-slate-700 line-through",
+                    )}
+                  >
+                    <span
+                      className="size-1.5 rounded-full"
+                      style={{
+                        backgroundColor: active
+                          ? relationColors[relation]
+                          : "#334155",
+                      }}
+                    />
+                    {relationLabels[relation]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="relative overflow-x-auto">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_40%_35%,rgba(34,211,238,0.06),transparent_55%)]" />
+            <svg
+              viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+              className="h-auto min-h-[520px] w-full min-w-[880px]"
+              role="img"
+              aria-label="Интерактивный граф контекста проекта"
+            >
+              <defs>
+                {allRelations.map((relation) => (
+                  <marker
+                    key={relation}
+                    id={`arrow-${relation}`}
+                    viewBox="0 0 10 10"
+                    refX="9"
+                    refY="5"
+                    markerWidth="7"
+                    markerHeight="7"
+                    orient="auto-start-reverse"
+                  >
+                    <path
+                      d="M 0 1 L 10 5 L 0 9 z"
+                      fill={relationColors[relation]}
+                    />
+                  </marker>
+                ))}
+                <filter id="node-shadow" x="-30%" y="-40%" width="160%" height="180%">
+                  <feDropShadow
+                    dx="0"
+                    dy="8"
+                    stdDeviation="10"
+                    floodColor="#000000"
+                    floodOpacity="0.45"
+                  />
+                </filter>
+              </defs>
+
+              <g>
+                {visibleEdges.map((edge) => {
+                  const source = graphPositions[edge.sourceId];
+                  const target = graphPositions[edge.targetId];
+                  if (!source || !target) return null;
+
+                  const points = getEdgePoints(source, target);
+                  const focused = isFocusEdge(edge);
+                  const color = relationColors[edge.relation];
+
+                  return (
+                    <g
+                      key={edge.id}
+                      className={cn(
+                        "transition-opacity",
+                        edge.relation === "blocks" && "graph-edge-flow",
+                      )}
+                      opacity={focused ? 0.95 : 0.16}
+                    >
+                      <line
+                        x1={points.x1}
+                        y1={points.y1}
+                        x2={points.x2}
+                        y2={points.y2}
+                        stroke={color}
+                        strokeWidth={focused ? 2 : 1.2}
+                        strokeDasharray={
+                          edge.relation === "blocks" ? "7 6" : undefined
+                        }
+                        markerEnd={`url(#arrow-${edge.relation})`}
+                      />
+                      {focused && (
+                        <text
+                          x={points.mx}
+                          y={points.my - 6}
+                          textAnchor="middle"
+                          fontSize="9"
+                          fill={color}
+                          className="pointer-events-none select-none"
+                        >
+                          {relationLabels[edge.relation]}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+              </g>
+
+              <g>
+                {demoNodes.map((node) => {
+                  const position = graphPositions[node.id];
+                  if (!position) return null;
+
+                  const palette = nodePalette(node);
+                  const active = node.id === selectedId;
+                  const focused = isFocusNode(node.id);
+                  const lines = shortLines(node.title);
+                  const blocked = getOpenBlockers(node.id).length > 0;
+
+                  return (
+                    <g
+                      key={node.id}
+                      transform={`translate(${position.x} ${position.y})`}
+                      onClick={() => setSelectedId(node.id)}
+                      className="cursor-pointer transition-opacity"
+                      opacity={focused ? 1 : 0.22}
+                    >
+                      {active && (
+                        <rect
+                          x={-NODE_HALF_W - 5}
+                          y={-NODE_HALF_H - 5}
+                          width={(NODE_HALF_W + 5) * 2}
+                          height={(NODE_HALF_H + 5) * 2}
+                          rx="17"
+                          fill="none"
+                          stroke="#22d3ee"
+                          strokeWidth="1.5"
+                          strokeDasharray="4 4"
+                          opacity="0.8"
+                        />
+                      )}
+                      <rect
+                        x={-NODE_HALF_W}
+                        y={-NODE_HALF_H}
+                        width={NODE_HALF_W * 2}
+                        height={NODE_HALF_H * 2}
+                        rx="13"
+                        fill={palette.fill}
+                        stroke={active ? "#22d3ee" : palette.stroke}
+                        strokeWidth={active ? 2 : 1.2}
+                        filter="url(#node-shadow)"
+                      />
+                      <circle
+                        cx={-NODE_HALF_W + 13}
+                        cy={-NODE_HALF_H + 12}
+                        r="3"
+                        fill={palette.stroke}
+                      />
+                      <text
+                        x={-NODE_HALF_W + 22}
+                        y={-NODE_HALF_H + 15}
+                        fontSize="9"
+                        fontFamily="ui-monospace, monospace"
+                        fill="#94a3b8"
+                      >
+                        {node.key}
+                      </text>
+                      <text
+                        x={NODE_HALF_W - 10}
+                        y={-NODE_HALF_H + 15}
+                        textAnchor="end"
+                        fontSize="8"
+                        fill={blocked ? "#fda4af" : "#64748b"}
+                      >
+                        {blocked ? "blocked" : typeLabels[node.type]}
+                      </text>
+
+                      {lines.map((line, index) => (
+                        <text
+                          key={index}
+                          x={-NODE_HALF_W + 11}
+                          y={4 + index * 13}
+                          fontSize="10.5"
+                          fontWeight="500"
+                          fill="#f1f5f9"
+                        >
+                          {line}
+                        </text>
+                      ))}
+
+                      {node.aiGenerated && (
+                        <text
+                          x={NODE_HALF_W - 10}
+                          y={NODE_HALF_H - 9}
+                          textAnchor="end"
+                          fontSize="7.5"
+                          fill="#c4b5fd"
+                        >
+                          ✦ AI
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+              </g>
+            </svg>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] px-4 py-2.5 text-[10px] text-slate-500">
+            <div className="flex flex-wrap items-center gap-3">
+              <span>{demoNodes.length} узлов</span>
+              <span>{visibleEdges.length} связей</span>
+              <span className="text-rose-300">
+                {demoNodes.filter((node) => getOpenBlockers(node.id).length > 0).length}{" "}
+                заблокировано
+              </span>
+            </div>
+            <span>Кликните узел · связи подсветятся · фильтры работают</span>
+          </div>
+        </section>
+
+        <aside className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="font-mono text-[10px] text-cyan-300">
+                  {selected.key}
+                </span>
+                <Badge variant="default">{typeLabels[selected.type]}</Badge>
+                <Badge
+                  variant={
+                    selected.status === "done"
+                      ? "emerald"
+                      : selected.status === "in_progress"
+                        ? "amber"
+                        : selected.status === "review"
+                          ? "violet"
+                          : "cyan"
+                  }
+                >
+                  {statusLabels[selected.status]}
+                </Badge>
+              </div>
+              <h2 className="mt-3 text-lg font-semibold leading-6 tracking-tight text-white">
+                {selected.title}
+              </h2>
+            </div>
+          </div>
+
+          <p className="mt-3 text-xs leading-5 text-slate-400">
+            {selected.summary}
+          </p>
+
+          {selected.content && (
+            <div className="mt-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-[11px] leading-5 text-slate-500">
+              {selected.content}
+            </div>
+          )}
+
+          {blockers.length > 0 && (
+            <div className="mt-4 rounded-xl border border-rose-400/20 bg-rose-400/[0.05] p-3">
+              <p className="flex items-center gap-1.5 text-[11px] font-medium text-rose-200">
+                <AlertTriangle className="size-3.5" />
+                Открытые блокеры
+              </p>
+              <div className="mt-2 space-y-1.5">
+                {blockers.map((blocker) => (
+                  <button
+                    key={blocker.id}
+                    type="button"
+                    onClick={() => setSelectedId(blocker.id)}
+                    className="flex w-full items-center justify-between gap-2 rounded-lg bg-white/[0.03] px-2.5 py-2 text-left text-[10px] text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
+                  >
+                    <span className="min-w-0 truncate">
+                      <span className="font-mono text-rose-300">
+                        {blocker.key}
+                      </span>{" "}
+                      {blocker.title}
+                    </span>
+                    <ArrowRight className="size-3 shrink-0 text-slate-600" />
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-4">
+            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">
+              <Layers className="size-3" />
+              Связи узла
+            </p>
+            <div className="mt-2 space-y-1.5">
+              {relatedEdges.length === 0 ? (
+                <p className="text-[11px] text-slate-500">
+                  Пока нет связей — AI предложит их при анализе.
+                </p>
+              ) : (
+                relatedEdges.map((edge) => {
+                  const outgoing = edge.sourceId === selectedId;
+                  const otherId = outgoing ? edge.targetId : edge.sourceId;
+                  const other = getNodeById(otherId);
+                  if (!other) return null;
+
+                  return (
+                    <button
+                      key={edge.id}
+                      type="button"
+                      onClick={() => setSelectedId(other.id)}
+                      className="flex w-full items-center gap-2 rounded-lg border border-white/[0.05] bg-white/[0.015] px-2.5 py-2 text-left transition hover:border-white/15 hover:bg-white/[0.04]"
+                    >
+                      <span
+                        className="size-1.5 shrink-0 rounded-full"
+                        style={{
+                          backgroundColor: relationColors[edge.relation],
+                        }}
+                      />
+                      <span className="shrink-0 text-[9px] text-slate-500">
+                        {relationLabels[edge.relation]}
+                      </span>
+                      <span className="min-w-0 flex-1 truncate text-[10px] text-slate-300">
+                        <span className="font-mono text-slate-400">
+                          {other.key}
+                        </span>{" "}
+                        {other.title}
+                      </span>
+                    </button>
+                  );
+                })
+              )}
+            </div>
+          </div>
+
+          {selected.git && selected.git.length > 0 && (
+            <div className="mt-4">
+              <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">
+                <GitBranch className="size-3" />
+                Git-связи
+              </p>
+              <div className="mt-2 space-y-1.5">
+                {selected.git.map((link) => (
+                  <div
+                    key={link.label}
+                    className="flex items-center gap-2 rounded-lg border border-white/[0.05] bg-white/[0.015] px-2.5 py-2 text-[10px] text-slate-300"
+                  >
+                    {link.type === "commit" ? (
+                      <GitCommitHorizontal className="size-3 text-amber-300" />
+                    ) : link.type === "branch" ? (
+                      <GitBranch className="size-3 text-cyan-300" />
+                    ) : (
+                      <FileText className="size-3 text-violet-300" />
+                    )}
+                    <span className="truncate font-mono">{link.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="mt-5 grid gap-2">
+            <button
+              type="button"
+              onClick={copyCapsule}
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] text-xs text-slate-200 transition hover:border-cyan-400/30 hover:bg-cyan-400/[0.06]"
+            >
+              {copied ? (
+                <>
+                  <Check className="size-3.5 text-emerald-300" />
+                  Капсула скопирована
+                </>
+              ) : (
+                <>
+                  <Copy className="size-3.5 text-cyan-300" />
+                  Скопировать капсулу
+                </>
+              )}
+            </button>
+            <Link
+              href={`/brain?task=${selected.key}`}
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-400 to-cyan-300 text-xs font-semibold text-slate-950 transition hover:brightness-110"
+            >
+              <Sparkles className="size-3.5" />
+              Разобрать с AI
+              <ExternalLink className="size-3" />
+            </Link>
+          </div>
+
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.04] p-2.5 text-[10px] leading-4 text-emerald-100/70">
+            <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-300" />
+            Граф читается из одного источника: nodes + edges. AI не может
+            сослаться на узел чужого проекта.
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
