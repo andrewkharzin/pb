@@ -1052,19 +1052,3 @@ Brain → Git: действие пользователя в канбане (на
 Помимо добавления 'gitea' в check-ограничение integrations.provider, рекомендуется добавить в git_links поле external_project_id (ID репозитория в Gitea) для быстрого поиска. Всё остальное (вебхуки, API-вызовы, сопоставление коммитов) реализуется в Edge Functions, схема БД менять не нужно.
 
 Итог: не пишите свою систему контроля версий. Разверните Gitea, интегрируйте через API/вебхуки — это самый быстрый и надёжный путь.
-
-mugit Go Packages
-
-ermite - ermite Go Packages
-
-Минцифры создаст обязательный аналог GitHub для доверенного софта в России Hi-Tech Mail
-
-自编译安装 - GitLab - GitLab 文档中心 - NGINX# 极狐GitLab
-
-Минцифры разработало проект российского GitHub — его использование может стать обязательным для IT-компаний RB.RU
-
-使用 Linux 软件包安装极狐GitLab - GitLab Omnibus - GitLab 文档中心 极狐GitLab
-
-Российский аналог GitHub станет обязательным для разработки доверенного ПО Anti-Malware.ru
-
-Powered by DeepSeek Chat Exporter
