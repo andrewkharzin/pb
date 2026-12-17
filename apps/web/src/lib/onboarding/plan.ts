@@ -403,6 +403,57 @@ export function getDispatcherCatalog(): Dispatcher[] {
 export function generatePlan(ideaInput: string): GeneratedPlan {
   const idea = ideaInput.trim();
   const domain = detectDomain(idea);
+  return buildPlan(idea, domain, {
+    name: domain.label,
+    key: domain.key,
+    description: idea || domain.blurb,
+    sprint: "Спринт 1 · Первые шаги",
+  });
+}
+
+export type RepoProfile = {
+  key: string;
+  name: string;
+  idea: string;
+  description: string;
+  areas: { kind: string; label: string; summary: string }[];
+  dispatchers: DispatcherKind[];
+};
+
+export function generatePlanFromRepo(profile: RepoProfile): GeneratedPlan {
+  const tasks: TaskSeed[] = [
+    { title: "Подключить репозиторий", summary: profile.idea, stage: "done", tags: ["git"] },
+    { title: "Собрать карту проекта", summary: profile.description, stage: "done", tags: ["карта"], blockedBy: [0] },
+  ];
+  const firstArea = tasks.length;
+  const frontend = profile.areas.findIndex(({ kind }) => kind === "frontend");
+  const relates: DomainDef["relates"] = [];
+  profile.areas.forEach(({ kind, label, summary }, index) => {
+    if (frontend >= 0 && (kind === "docs" || kind === "tests")) {
+      relates.push([firstArea + frontend, tasks.length]);
+    }
+    tasks.push({
+      title: `Взять под контроль: ${label}`,
+      summary,
+      stage: index === 0 ? "in_progress" : "todo",
+      tags: [kind],
+      blockedBy: [tasks.length - 1],
+    });
+  });
+  tasks.push(
+    { title: "Прогнать проверки (CI)", summary: "Убедиться, что сборка и тесты проходят перед релизом.", stage: "review", tags: ["CI", "релиз"], blockedBy: [tasks.length - 1] },
+    { title: "Настроить авто-синхронизацию", summary: "Обновлять задачи при открытии и слиянии запросов на изменения.", stage: "backlog", tags: ["git"] },
+    { title: "Подключить AI-диспетчеров", summary: "Следить за блокерами, контекстом и готовностью к релизу.", stage: "backlog", tags: ["AI"] },
+  );
+  return buildPlan(profile.idea, {
+    id: "repo", label: "Импорт из репозитория", blurb: profile.description,
+    key: profile.key, keywords: [], tasks, relates, dispatchers: profile.dispatchers, samples: {},
+  }, {
+    name: profile.name, key: profile.key, description: profile.description, sprint: "Sprint 1 · Импорт",
+  });
+}
+
+function buildPlan(idea: string, domain: DomainDef, project: GeneratedPlan["project"]): GeneratedPlan {
   const dispatchers = buildDispatchers(domain);
 
   const tasks: DemoNode[] = domain.tasks.map((seed, index) => {
@@ -469,19 +520,12 @@ export function generatePlan(ideaInput: string): GeneratedPlan {
     };
   }
 
-  const description = idea.length > 0 ? idea : domain.blurb;
-
   return {
     version: 1,
     idea,
     createdAt: Date.now(),
     domain: { id: domain.id, label: domain.label, blurb: domain.blurb },
-    project: {
-      name: domain.label,
-      key: domain.key,
-      description,
-      sprint: "Спринт 1 · Первые шаги",
-    },
+    project,
     stages,
     tasks,
     edges,

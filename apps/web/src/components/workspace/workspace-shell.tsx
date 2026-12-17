@@ -6,6 +6,7 @@ import {
   ChevronsUpDown,
   Columns3,
   GitBranch,
+  GitFork,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -122,6 +123,7 @@ const primaryNav = [
     hint: "Gitea и вебхуки",
     icon: GitBranch,
   },
+  { href: "/import", label: "Импорт репозитория", hint: "Репозиторий → проект", icon: GitFork },
 ];
 
 const secondaryNav = [

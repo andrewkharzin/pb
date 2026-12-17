@@ -3,6 +3,7 @@ import { ArrowUpRight, ShieldCheck, Webhook } from "lucide-react";
 import Link from "next/link";
 import { IntegrationsClient } from "@/components/integrations/integrations-client";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = {
@@ -33,6 +34,13 @@ export default function IntegrationsPage() {
           </>
         }
       />
+
+      <aside className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4 text-sm">
+        <p className="min-w-0 flex-[1_1_20rem]">Уже есть репозиторий? Импортируйте его — NodiFly соберёт канбан и граф</p>
+        <Button asChild className="h-auto w-full whitespace-normal sm:w-auto">
+          <Link href="/import">Импортировать репозиторий</Link>
+        </Button>
+      </aside>
 
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
         <span>
