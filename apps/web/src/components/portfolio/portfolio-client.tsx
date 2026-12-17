@@ -15,6 +15,7 @@ import {
   Sparkles,
   WandSparkles,
 } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -134,10 +135,12 @@ export function PortfolioClient() {
                 <span className="text-xl font-semibold tabular-nums text-foreground">
                   {demoPortfolio.readiness}%
                 </span>
-                <span className="text-[8px] text-muted-foreground/70">evidence</span>
+                <span className="text-[10px] text-muted-foreground/70">
+                  evidence
+                </span>
               </div>
             </div>
-            <div className="min-w-0 text-[11px] leading-5 text-muted-foreground">
+            <div className="min-w-0 text-xs leading-5 text-muted-foreground">
               <p className="font-medium text-foreground">
                 Почти готово к публикации
               </p>
@@ -155,7 +158,7 @@ export function PortfolioClient() {
               { label: "Документы и ADR", value: 2, total: 2, done: true },
               { label: "Экспорт-артефакт", value: 1, total: 2, done: false },
             ].map((row) => (
-              <div key={row.label} className="flex items-center gap-2 text-[11px]">
+              <div key={row.label} className="flex items-center gap-2 text-xs">
                 <span
                   className={cn(
                     "flex size-4 shrink-0 items-center justify-center rounded-full border",
@@ -167,11 +170,11 @@ export function PortfolioClient() {
                   {row.done ? (
                     <Check className="size-2.5" />
                   ) : (
-                    <span className="text-[8px]">!</span>
+                    <span className="text-[10px]">!</span>
                   )}
                 </span>
                 <span className="flex-1 text-muted-foreground">{row.label}</span>
-                <span className="font-mono text-[10px] tabular-nums text-muted-foreground/70">
+                <span className="font-mono text-[11px] tabular-nums text-muted-foreground/70">
                   {row.value}/{row.total}
                 </span>
               </div>
@@ -207,7 +210,7 @@ export function PortfolioClient() {
                 />
                 <span
                   className={cn(
-                    "mt-1.5 block text-[10px]",
+                    "mt-1.5 block text-[11px]",
                     theme === key ? "text-accent-cyan" : "text-muted-foreground",
                   )}
                 >
@@ -230,7 +233,7 @@ export function PortfolioClient() {
               return (
                 <div
                   key={dagStep}
-                  className="flex items-center gap-2 text-[10px]"
+                  className="flex items-center gap-2 text-[11px]"
                 >
                   <span
                     className={cn(
@@ -271,7 +274,7 @@ export function PortfolioClient() {
             type="button"
             onClick={regenerate}
             disabled={generating}
-            className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-primary text-[11px] font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-70"
+            className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-primary text-xs font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-70"
           >
             {generating ? (
               <>
@@ -286,7 +289,7 @@ export function PortfolioClient() {
             )}
           </button>
           {justForged && (
-            <p className="mt-2 flex items-center gap-1.5 text-[10px] text-accent-emerald">
+            <p className="mt-2 flex items-center gap-1.5 text-[11px] text-accent-emerald">
               <CheckCircle2 className="size-3" />
               Черновик пересобран из 6 узлов графа
             </p>
@@ -308,10 +311,10 @@ export function PortfolioClient() {
                 >
                   <Icon className="size-3 shrink-0 text-muted-foreground/70" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[10px] text-foreground/85">
+                    <p className="truncate text-xs text-foreground/85">
                       {item.label}
                     </p>
-                    <p className="font-mono text-[9px] text-muted-foreground/60">
+                    <p className="font-mono text-[11px] text-muted-foreground/60">
                       {item.key}
                     </p>
                   </div>
@@ -331,7 +334,7 @@ export function PortfolioClient() {
                 <Rocket className="size-4 text-accent-emerald" />
                 Живой предпросмотр
               </h2>
-              <p className="mt-1 text-[11px] text-muted-foreground">
+              <p className="mt-1 text-xs leading-5 text-muted-foreground">
                 Каждый блок ссылается на узел графа. Опубликованная страница
                 доступна anon только по RLS-политике.
               </p>
@@ -375,7 +378,7 @@ export function PortfolioClient() {
             </div>
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px]">
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/20 px-2.5 py-1 font-mono text-muted-foreground">
               <span
                 className={cn(
@@ -410,7 +413,7 @@ export function PortfolioClient() {
             <span className="size-2 rounded-full bg-emerald-400/70" />
             <span
               className={cn(
-                "ml-2 flex-1 truncate rounded-md border px-2 py-1 font-mono text-[9px]",
+                "ml-2 flex-1 truncate rounded-md border px-2.5 py-1 font-mono text-[11px]",
                 themeConfig.card,
                 themeConfig.muted,
               )}
@@ -423,16 +426,16 @@ export function PortfolioClient() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9px]",
+                  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs",
                   themeConfig.chip,
                 )}
               >
-                <Sparkles className="size-2.5" />
+                <Sparkles className="size-3" />
                 Portfolio Forge · собрано из 6 доказательств
               </span>
               <span
                 className={cn(
-                  "font-mono text-[9px]",
+                  "font-mono text-[11px]",
                   themeConfig.muted,
                 )}
               >
@@ -442,7 +445,7 @@ export function PortfolioClient() {
 
             <h2
               className={cn(
-                "mt-5 max-w-2xl text-2xl font-semibold leading-tight tracking-tight sm:text-4xl",
+                "mt-5 max-w-2xl text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-4xl",
                 themeConfig.title,
               )}
             >
@@ -450,28 +453,46 @@ export function PortfolioClient() {
             </h2>
             <p
               className={cn(
-                "mt-3 max-w-2xl text-xs leading-6 sm:text-sm",
+                "mt-4 max-w-2xl text-[15px] leading-7 sm:text-base sm:leading-8",
                 themeConfig.muted,
               )}
             >
               {demoPortfolio.tagline}
             </p>
 
-            <div className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4">
+            <div
+              className={cn(
+                "mt-6 overflow-hidden rounded-2xl border p-2",
+                themeConfig.card,
+              )}
+            >
+              <div className="overflow-hidden rounded-xl border border-black/5 bg-[#eaf1f8]">
+                <Image
+                  src="/portfolio/forge-dashboard.svg"
+                  alt="Изометрический экран дашборда Project Brain: метрики спринта, график и готовность проекта"
+                  width={1200}
+                  height={800}
+                  unoptimized
+                  className="h-auto w-full"
+                />
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {demoPortfolio.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className={cn("rounded-xl border p-3", themeConfig.card)}
+                  className={cn("rounded-xl border p-3.5", themeConfig.card)}
                 >
                   <p
                     className={cn(
-                      "text-lg font-semibold tracking-tight",
+                      "text-xl font-semibold tracking-tight tabular-nums",
                       themeConfig.accentText,
                     )}
                   >
                     {metric.value}
                   </p>
-                  <p className={cn("mt-0.5 text-[9px]", themeConfig.muted)}>
+                  <p className={cn("mt-1 text-xs leading-5", themeConfig.muted)}>
                     {metric.label}
                   </p>
                 </div>
@@ -483,7 +504,7 @@ export function PortfolioClient() {
                 <span
                   key={tech}
                   className={cn(
-                    "rounded-md border px-2 py-1 font-mono text-[9px]",
+                    "rounded-md border px-2.5 py-1 font-mono text-[11px]",
                     themeConfig.chip,
                   )}
                 >
@@ -506,17 +527,17 @@ export function PortfolioClient() {
                   <div className="flex items-center gap-2">
                     <span
                       className={cn(
-                        "flex size-5 items-center justify-center rounded-md bg-gradient-to-br font-mono text-[9px] font-bold text-slate-950",
+                        "flex size-6 items-center justify-center rounded-md bg-gradient-to-br font-mono text-[11px] font-bold text-slate-950",
                         themeConfig.accentBg,
                       )}
                     >
                       {index + 1}
                     </span>
-                    <h3 className="text-xs font-medium">{section.title}</h3>
+                    <h3 className="text-sm font-semibold">{section.title}</h3>
                   </div>
                   <p
                     className={cn(
-                      "mt-2.5 text-[10px] leading-5",
+                      "mt-3 text-sm leading-6",
                       themeConfig.muted,
                     )}
                   >
@@ -534,7 +555,7 @@ export function PortfolioClient() {
             >
               <p
                 className={cn(
-                  "text-[9px] font-semibold uppercase tracking-[0.2em]",
+                  "text-[11px] font-semibold uppercase tracking-[0.18em]",
                   themeConfig.muted,
                 )}
               >
@@ -545,13 +566,13 @@ export function PortfolioClient() {
                   <div
                     key={item.key}
                     className={cn(
-                      "flex items-center gap-2 rounded-lg border px-3 py-2 text-[10px]",
+                      "flex items-center gap-2.5 rounded-lg border px-3 py-2.5 text-xs",
                       themeConfig.card,
                     )}
                   >
                     <span
                       className={cn(
-                        "font-mono text-[9px]",
+                        "font-mono text-[11px] font-semibold",
                         themeConfig.accentText,
                       )}
                     >
@@ -565,7 +586,7 @@ export function PortfolioClient() {
 
             <div
               className={cn(
-                "mt-6 flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-[9px]",
+                "mt-6 flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-[11px]",
                 themeConfig.divider,
                 themeConfig.muted,
               )}
