@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Exo_2, Inter, Orbitron } from "next/font/google";
 import { ThemeProvider, themeScript } from "@/components/theme/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
@@ -11,13 +11,38 @@ const inter = Inter({
   display: "swap",
 });
 
+// Sci-fi display face — supports cyrillic + latin for headings.
+const exo = Exo_2({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+// Latin-only techno wordmark — used for the "NodiFly" brand.
+const orbitron = Orbitron({
+  subsets: ["latin"],
+  variable: "--font-brand",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),
-  title: "Project Brain",
+  title: {
+    default: "NodiFly — граф контекста с AI-диспетчером",
+    template: "%s — NodiFly",
+  },
   description:
-    "Граф задач, кода и документации с AI-диспетчером и генерацией портфолио.",
+    "NodiFly — операционная система контекста: задачи, код, документация и портфолио в одном графе, с AI-диспетчером, guardrails и Git-автолинковкой.",
+  applicationName: "NodiFly",
+  openGraph: {
+    title: "NodiFly — граф контекста с AI-диспетчером",
+    description:
+      "Задачи, код, документация и портфолио живут в едином связном графе. AI работает с подграфом проекта, а не с отдельной карточкой.",
+    siteName: "NodiFly",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -26,7 +51,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="ru" className={cn(inter.variable)} suppressHydrationWarning>
+    <html
+      lang="ru"
+      className={cn(inter.variable, exo.variable, orbitron.variable)}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

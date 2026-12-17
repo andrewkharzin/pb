@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = {
-  title: "Граф контекста — Project Brain",
+  title: "Граф контекста",
 };
 
 type GraphPageProps = {

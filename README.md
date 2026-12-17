@@ -1,6 +1,6 @@
-# Project Brain
+# NodiFly
 
-Спроектированный слой данных и веб-приложение проекта «Project Brain»:
+Спроектированный слой данных и веб-приложение проекта «NodiFly»:
 граф задач, документов и кода, AI-диспетчер и генерация портфолио.
 
 - `supabase/` — схема БД и миграции (Supabase / PostgreSQL);
@@ -12,7 +12,7 @@
 ## Структура
 
 ```
-projectbrain/
+nodifly/
 ├── README.md
 ├── package.json
 ├── .gitignore
@@ -60,8 +60,8 @@ npm run db:stop    # остановить Supabase
 
 После `db:reset` доступен демо-пользователь:
 
-- email: `demo@projectbrain.local`
-- password: `projectbrain`
+- email: `demo@nodifly.dev`
+- password: `nodifly`
 
 ## Web-приложение
 
@@ -83,7 +83,7 @@ Supabase-клиенты для браузера/сервера, middleware се�
 - `/graph` — интерактивный SVG-граф: фильтры связей, поиск, фокус на узле, инспектор, переходы по связям и копирование капсулы;
 - `/brain` — AI-диспетчер: конструктор контекстной капсулы (глубина, модель, источники), имитация AI-разбора с доказательствами и журнал прогонов;
 - `/portfolio` — Portfolio Forge: готовность из доказательств, 3 темы, DAG-генерация, публикация и живой предпросмотр;
-- `/integrations` — Gitea/GitHub/GitLab: sync/pause/connect, Autolink playground с распознаванием `BRAIN-123`, лента вебхуков и Vault-секреты.
+- `/integrations` — Gitea/GitHub/GitLab: sync/pause/connect, Autolink playground с распознаванием `NF-123`, лента вебхуков и Vault-секреты.
 
 ### Demo-режим
 
@@ -104,7 +104,7 @@ npm run web:lint
 - **Идентичность:** `profiles`, `organizations`, `org_members`.
 - **Проекты:** `projects`, `boards`, `columns`.
 - **Граф:** `nodes` и `edges` — единые узлы для задач/доков/коммитов и типизированные связи.
-- **Целостность:** автонумерация задач (`BRAIN-123`), запрет циклов в `blocks` и `parent_id`, проверка принадлежности родителя/колонки/концов рёбер одному проекту.
+- **Целостность:** автонумерация задач (`NF-123`), запрет циклов в `blocks` и `parent_id`, проверка принадлежности родителя/колонки/концов рёбер одному проекту.
 - **RLS:** включён на всех таблицах, доступ через членство в организации и роли (`owner/admin/member/viewer`).
 - **Git-интеграции:** `integrations` (github/gitlab/gitea/bitbucket, секреты через Vault), `git_links`, `git_webhook_deliveries` для идемпотентности вебхуков.
 - **AI:** `ai_runs` (аудит прогонов, связь с pgflow), `prompt_templates`, FK `nodes.ai_run_id`.
@@ -116,7 +116,7 @@ npm run web:lint
 ## Ключевые решения (отличия от черновика из `intro.txt`)
 
 1. **Единый источник иерархии задач** — `nodes.parent_id`. Тип `subtask` и связь `subtask_of` убраны, чтобы не было трёх способов задать одно и то же.
-2. **Человекочитаемый номер задачи** — `nodes.number` + счётчик `projects.task_counter`, уникальный в рамках проекта. Нужен для Git-интеграции (`BRAIN-123`).
+2. **Человекочитаемый номер задачи** — `nodes.number` + счётчик `projects.task_counter`, уникальный в рамках проекта. Нужен для Git-интеграции (`NF-123`).
 3. **Мягкое удаление не конфликтует с уникальностью** — частичные уникальные индексы `where deleted_at is null`.
 4. **RLS-хелперы вынесены в схему `private`** с `security definer` и фиксированным `search_path` — нет рекурсии политик и лишних RPC в `public`.
 5. **Проверка инвариантов графа на уровне БД** — триггеры, а не только приложение.

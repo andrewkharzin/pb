@@ -6,7 +6,7 @@ create table public.projects (
   id uuid primary key default gen_random_uuid(),
   org_id uuid not null references public.organizations(id) on delete cascade,
   name text not null check (length(btrim(name)) between 1 and 160),
-  -- Префикс задач: BRAIN-123
+  -- Префикс задач: NF-123
   key text not null check (key ~ '^[A-Z][A-Z0-9]{1,9}$'),
   description text,
   is_portfolio_public boolean not null default false,

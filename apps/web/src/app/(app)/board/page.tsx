@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { demoProject } from "@/lib/demo/data";
 
 export const metadata: Metadata = {
-  title: "Канбан — Project Brain",
+  title: "Канбан",
 };
 
 export default function BoardPage() {
@@ -47,7 +47,7 @@ export default function BoardPage() {
         <span>{demoProject.sprint}</span>
         <span className="text-muted-foreground/50">·</span>
         <span className="text-muted-foreground">
-          Попробуйте перетащить BRAIN-27 или BRAIN-31 в «Готово»
+          Попробуйте перетащить NF-27 или NF-31 в «Готово»
         </span>
       </div>
 

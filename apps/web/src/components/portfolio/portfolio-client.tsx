@@ -469,7 +469,7 @@ export function PortfolioClient() {
               <div className="overflow-hidden rounded-xl border border-black/5 bg-[#eaf1f8]">
                 <Image
                   src="/portfolio/forge-dashboard.svg"
-                  alt="Изометрический экран дашборда Project Brain: метрики спринта, график и готовность проекта"
+                  alt="Изометрический экран дашборда NodiFly: метрики спринта, график и готовность проекта"
                   width={1200}
                   height={800}
                   unoptimized
@@ -591,8 +591,8 @@ export function PortfolioClient() {
                 themeConfig.muted,
               )}
             >
-              <span>Сгенерировано Project Brain · Portfolio Forge</span>
-              <span className="font-mono">BRAIN · evidence-first</span>
+              <span>Сгенерировано NodiFly · Portfolio Forge</span>
+              <span className="font-mono">NF · evidence-first</span>
             </div>
           </div>
         </section>

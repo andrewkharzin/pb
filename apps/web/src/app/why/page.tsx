@@ -19,9 +19,9 @@ import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 
 export const metadata: Metadata = {
-  title: "Почему Project Brain — не ещё один трекер",
+  title: "Почему NodiFly — не ещё один трекер",
   description:
-    "Граф контекста, AI-guardrails, автолинковка Git и портфолио из доказательств — чем Project Brain отличается от Jira, Linear и Notion.",
+    "Граф контекста, AI-guardrails, автолинковка Git и портфолио из доказательств — чем NodiFly отличается от Jira, Linear и Notion.",
 };
 
 const comparison = [
@@ -38,7 +38,7 @@ const comparison = [
   {
     label: "Связь с кодом",
     old: "Ручное прикрепление ссылок и вечная рассинхронизация",
-    ours: "Вебхук находит BRAIN-123 в коммите или ветке и создаёт git_link",
+    ours: "Вебхук находит NF-123 в коммите или ветке и создаёт git_link",
   },
   {
     label: "Инварианты",
@@ -177,7 +177,7 @@ export default function WhyPage() {
         <section className="py-16 sm:py-24">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1 text-xs text-accent-cyan">
             <Sparkles className="size-3.5" />
-            Манифест Project Brain
+            Манифест NodiFly
           </div>
           <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
             Не ещё один трекер.{" "}
@@ -258,7 +258,7 @@ export default function WhyPage() {
             <div className="hidden grid-cols-[1.05fr_1fr_1.3fr] gap-4 border-b border-border bg-card/50 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground md:grid">
               <span>Что сравниваем</span>
               <span>Обычный трекер</span>
-              <span className="text-accent-cyan">Project Brain</span>
+              <span className="text-accent-cyan">NodiFly</span>
             </div>
             {comparison.map((row) => (
               <div
@@ -276,7 +276,7 @@ export default function WhyPage() {
                 </p>
                 <p className="text-[11px] leading-5 text-foreground/90">
                   <span className="mr-1.5 inline-flex items-center gap-1 text-accent-cyan md:hidden">
-                    Project Brain:
+                    NodiFly:
                   </span>
                   <span className="hidden items-center gap-1.5 md:inline-flex">
                     <Zap className="mr-0.5 inline size-3 shrink-0 text-accent-cyan" />
@@ -354,7 +354,7 @@ export default function WhyPage() {
 
       <footer className="relative border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-[11px] text-muted-foreground/70 sm:px-6">
-          <span>Project Brain · граф задач, кода и документации</span>
+          <span>NodiFly · граф задач, кода и документации</span>
           <div className="flex gap-4">
             <Link href="/" className="hover:text-foreground">
               Главная

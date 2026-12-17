@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { demoPortfolios, type PortfolioAccent } from "@/lib/demo/portfolios";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Демо-портфолио — Project Brain",
+  title: "Демо-портфолио",
   description:
-    "Четыре демонстрационных портфолио, собранных из доказательств Project Brain: продуктовый инженер, продуктовый дизайнер, AI-инженер и frontend-инженер.",
+    "Четыре демонстрационных портфолио, собранных из доказательств NodiFly: продуктовый инженер, продуктовый дизайнер, AI-инженер и frontend-инженер.",
 };
 
 const accentStyles: Record<
@@ -58,17 +59,7 @@ export default function DemoPortfolioGalleryPage() {
 
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 supports-[backdrop-filter]:bg-background/70 supports-[backdrop-filter]:backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Link
-            href="/"
-            className="flex min-w-0 items-center gap-2.5 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-xs font-bold text-primary-foreground">
-              PB
-            </span>
-            <span className="truncate text-sm font-semibold text-foreground">
-              Project Brain
-            </span>
-          </Link>
+          <Logo href="/" brand />
 
           <nav
             aria-label="Навигация по демо"
@@ -85,7 +76,7 @@ export default function DemoPortfolioGalleryPage() {
               Демо-портфолио
             </Link>
             <Link href="/why" className="transition hover:text-foreground">
-              Почему Project Brain
+              Почему NodiFly
             </Link>
           </nav>
 
@@ -119,7 +110,7 @@ export default function DemoPortfolioGalleryPage() {
               Четыре самостоятельные публичные страницы для разных ролей.
               В каждой — изометрические экраны продуктов, кейсы с задачей,
               решением и измеримым результатом, а также доказательства из графа
-              Project Brain.
+              NodiFly.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground">
@@ -250,13 +241,13 @@ export default function DemoPortfolioGalleryPage() {
 
       <footer className="border-t border-border/60">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-7 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© 2026 Project Brain. Демонстрационные портфолио.</p>
+          <p>© 2026 NodiFly. Демонстрационные портфолио.</p>
           <nav
             aria-label="Навигация в подвале"
             className="flex flex-wrap items-center gap-x-5 gap-y-2"
           >
             <Link href="/" className="transition hover:text-foreground">
-              Project Brain
+              NodiFly
             </Link>
             <Link
               href="/portfolio"

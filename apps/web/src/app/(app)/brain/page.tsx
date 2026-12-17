@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = {
-  title: "AI-диспетчер — Project Brain",
+  title: "AI-диспетчер",
 };
 
 type BrainPageProps = {

@@ -36,7 +36,7 @@ import {
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "Обзор — Project Brain",
+  title: "Обзор",
 };
 
 const toneClasses = {
@@ -85,7 +85,7 @@ export default function DashboardPage() {
   const blocked = tasks.filter(
     (node) => getOpenBlockers(node.id).length > 0,
   );
-  const chain = ["BRAIN-24", "BRAIN-27", "BRAIN-31"]
+  const chain = ["NF-24", "NF-27", "NF-31"]
     .map((key) => getNodeByKey(key))
     .filter((node): node is NonNullable<typeof node> => Boolean(node));
 
@@ -94,7 +94,7 @@ export default function DashboardPage() {
       <PageHeader
         eyebrow="Пульт проекта"
         title="Контекст важнее статуса"
-        description="Project Brain показывает не просто «что в работе», а что на самом деле блокирует движение, какие доказательства уже собраны и где AI может ошибиться."
+        description="NodiFly показывает не просто «что в работе», а что на самом деле блокирует движение, какие доказательства уже собраны и где AI может ошибиться."
         actions={
           <>
             <Badge variant="emerald">
@@ -126,7 +126,7 @@ export default function DashboardPage() {
                 </span>
               </div>
               <h2 className="mt-4 text-2xl font-semibold tracking-tight text-foreground">
-                Движение есть, но критическая цепочка упёрлась в BRAIN-24
+                Движение есть, но критическая цепочка упёрлась в NF-24
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 Три задачи не могут завершиться, пока AI-диспетчер не закроет
@@ -219,10 +219,10 @@ export default function DashboardPage() {
               <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent-rose" />
               <span className="min-w-0 flex-1">
                 <span className="block text-xs font-medium text-accent-rose">
-                  Критическая цепочка: 3 задачи ждут BRAIN-24
+                  Критическая цепочка: 3 задачи ждут NF-24
                 </span>
                 <span className="mt-0.5 block text-[11px] leading-5 text-muted-foreground">
-                  BRAIN-24 → BRAIN-27 → BRAIN-31, а также BRAIN-35. Снимите
+                  NF-24 → NF-27 → NF-31, а также NF-35. Снимите
                   блокер, чтобы разблокировать Portfolio Forge.
                 </span>
               </span>
@@ -236,7 +236,7 @@ export default function DashboardPage() {
               <Sparkles className="mt-0.5 size-4 shrink-0 text-accent-cyan" />
               <span className="min-w-0 flex-1">
                 <span className="block text-xs font-medium text-accent-cyan">
-                  Контекстная капсула BRAIN-35 готова
+                  Контекстная капсула NF-35 готова
                 </span>
                 <span className="mt-0.5 block text-[11px] leading-5 text-muted-foreground">
                   4 узла, 2 документа и 1 коммит. Осталось проверить выводы
@@ -356,7 +356,7 @@ export default function DashboardPage() {
 
           <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-400/15 bg-amber-400/[0.05] p-3 text-[11px] leading-5 text-accent-amber/80">
             <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-accent-amber" />
-            AI-диспетчер не позволит завершить BRAIN-27 и BRAIN-31, пока
+            AI-диспетчер не позволит завершить NF-27 и NF-31, пока
             блокеры открыты. Это инвариант БД, а не договорённость в чате.
           </div>
         </Panel>
@@ -459,7 +459,7 @@ export default function DashboardPage() {
               </h2>
             </div>
             <p className="mt-2 text-[11px] leading-5 text-muted-foreground">
-              Контекстная капсула задачи BRAIN-24: сама задача, 2 блокера, ADR,
+              Контекстная капсула задачи NF-24: сама задача, 2 блокера, ADR,
               ветка, MR и последние решения.
             </p>
           </div>
@@ -498,7 +498,7 @@ export default function DashboardPage() {
           href="/why"
           className="inline-flex items-center gap-1.5 text-[11px] font-medium text-accent-cyan hover:text-accent-cyan"
         >
-          Чем Project Brain отличается
+          Чем NodiFly отличается
           <ArrowRight className="size-3.5" />
         </Link>
       </div>

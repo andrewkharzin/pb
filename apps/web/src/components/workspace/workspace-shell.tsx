@@ -108,7 +108,7 @@ const primaryNav = [
 const secondaryNav = [
   {
     href: "/why",
-    label: "Почему Project Brain",
+    label: "Почему NodiFly",
     hint: "Отличия от трекеров",
     icon: Target,
   },
@@ -170,6 +170,7 @@ function AppSidebar({
           )}
         >
           <Logo
+            brand
             compact={collapsed}
             href="/dashboard"
             className="min-w-0"
@@ -220,7 +221,7 @@ function AppSidebar({
               <span className="flex size-5 items-center justify-center rounded border border-primary/25 bg-primary/10 font-mono text-[9px] font-semibold text-primary">
                 {demoProject.key}
               </span>
-              Project Brain
+              NodiFly
               <span className="ml-auto size-1.5 rounded-full bg-emerald-400" />
             </DropdownMenuItem>
             <DropdownMenuSeparator />
@@ -533,7 +534,7 @@ function CommandMenu() {
           ))}
         </CommandList>
         <div className="flex items-center justify-between border-t border-border px-3 py-2 text-[10px] text-muted-foreground">
-          <span>Project Brain</span>
+          <span>NodiFly</span>
           <span className="flex items-center gap-2">
             <PanelLeftIcon className="size-3" />⌘B — сайдбар
           </span>

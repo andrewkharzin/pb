@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = {
-  title: "Git-интеграции — Project Brain",
+  title: "Git-интеграции",
 };
 
 export default function IntegrationsPage() {
@@ -15,7 +15,7 @@ export default function IntegrationsPage() {
       <PageHeader
         eyebrow="Git-интеграции"
         title="Коммиты сами находят свои задачи"
-        description="Gitea, GitHub и GitLab связываются с графом через вебхуки. Ключ BRAIN-123 в коммите или ветке превращается в git_link, а повторные доставки не создают дублей."
+        description="Gitea, GitHub и GitLab связываются с графом через вебхуки. Ключ NF-123 в коммите или ветке превращается в git_link, а повторные доставки не создают дублей."
         actions={
           <>
             <Badge variant="emerald">

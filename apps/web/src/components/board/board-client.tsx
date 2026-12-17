@@ -173,7 +173,7 @@ export function BoardClient() {
 
     const node: DemoNode = {
       id: `new-${Date.now()}`,
-      key: `BRAIN-${nextNumber}`,
+      key: `NF-${nextNumber}`,
       number: nextNumber,
       type: "task",
       title,
@@ -210,7 +210,7 @@ export function BoardClient() {
         : "Блокеров нет.",
       `Git: ${node.git?.map((link) => link.label).join(", ") || "нет связей"}`,
       "",
-      "Контекст собран Project Brain из подграфа задачи.",
+      "Контекст собран NodiFly из подграфа задачи.",
     ].join("\n");
 
     try {

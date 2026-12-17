@@ -269,7 +269,7 @@ export function DemoPortfolioPage({
             </h2>
             <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               Задача, решение и измеримый итог. Внизу каждого кейса —
-              доказательства из Project Brain, по которым можно проверить
+              доказательства из NodiFly, по которым можно проверить
               каждый тезис.
             </p>
           </div>
@@ -590,7 +590,7 @@ export function DemoPortfolioPage({
       <footer className="border-t border-border/60">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-7 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
-            © 2026 {portfolio.name}. Демо-портфолио Project Brain.
+            © 2026 {portfolio.name}. Демо-портфолио NodiFly.
           </p>
           <nav
             aria-label="Навигация в подвале"
@@ -609,7 +609,7 @@ export function DemoPortfolioPage({
               Portfolio Forge
             </Link>
             <Link href="/" className="transition hover:text-foreground">
-              Project Brain
+              NodiFly
             </Link>
           </nav>
         </div>

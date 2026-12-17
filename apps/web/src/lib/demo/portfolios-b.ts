@@ -62,8 +62,8 @@ export const portfolioLev: DemoPortfolio = {
       ],
       stack: ["Python", "PostgreSQL", "pgvector", "pgflow", "LLM API"],
       evidence: [
-        { key: "BRAIN-35", label: "Контекстная капсула" },
-        { key: "BRAIN-24", label: "AI-диспетчер и guardrails" },
+        { key: "NF-35", label: "Контекстная капсула" },
+        { key: "NF-24", label: "AI-диспетчер и guardrails" },
         { key: "ADR-002", label: "Как строится подграф" },
       ],
     },
@@ -90,8 +90,8 @@ export const portfolioLev: DemoPortfolio = {
       ],
       stack: ["PostgreSQL", "pgvector", "Supabase", "Python", "Gitea webhooks"],
       evidence: [
-        { key: "BRAIN-18", label: "Единый граф задач и документов" },
-        { key: "BRAIN-27", label: "Gitea webhook → git_links" },
+        { key: "NF-18", label: "Единый граф задач и документов" },
+        { key: "NF-27", label: "Gitea webhook → git_links" },
         { key: "ADR-001", label: "Почему граф, а не таблицы" },
       ],
     },
@@ -134,7 +134,7 @@ export const portfolioLev: DemoPortfolio = {
     {
       period: "2022 — сейчас",
       role: "AI / Platform Engineer",
-      company: "Project Brain · core team",
+      company: "NodiFly · core team",
       note: "Отвечаю за графовое ядро, контекстные капсулы и надёжность платформы.",
     },
     {

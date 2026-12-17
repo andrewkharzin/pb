@@ -71,9 +71,9 @@ export function IntegrationsClient() {
   const [syncingId, setSyncingId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [webhookText, setWebhookText] = useState(
-    "feat(dispatcher): guard blockers BRAIN-27",
+    "feat(dispatcher): guard blockers NF-27",
   );
-  const [linkedKeys, setLinkedKeys] = useState<string[]>(["BRAIN-35"]);
+  const [linkedKeys, setLinkedKeys] = useState<string[]>(["NF-35"]);
   const [toast, setToast] = useState<{
     tone: "success" | "info" | "error";
     message: string;
@@ -160,7 +160,7 @@ export function IntegrationsClient() {
   async function copyWebhook(integration: DemoIntegration) {
     try {
       await navigator.clipboard.writeText(
-        `https://projectbrain.supabase.co/functions/v1/git-webhook/${integration.id}`,
+        `https://nodifly.supabase.co/functions/v1/git-webhook/${integration.id}`,
       );
       setCopiedId(integration.id);
     } catch {
@@ -355,13 +355,13 @@ export function IntegrationsClient() {
                 найдётся автоматически.
               </p>
             </div>
-            <Badge variant="cyan">BRAIN-123</Badge>
+            <Badge variant="cyan">NF-123</Badge>
           </div>
 
           <input
             value={webhookText}
             onChange={(event) => setWebhookText(event.target.value)}
-            placeholder="feat: ... BRAIN-27"
+            placeholder="feat: ... NF-27"
             className="mt-4 h-10 w-full rounded-xl border border-border bg-muted/30 px-3 font-mono text-[11px] text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary/40"
           />
 
@@ -409,7 +409,7 @@ export function IntegrationsClient() {
                       </>
                     ) : (
                       <p className="flex-1 text-[10px] text-accent-rose/80">
-                        Задача с таким ключом не найдена в проекте BRAIN
+                        Задача с таким ключом не найдена в проекте NF
                       </p>
                     )}
                   </div>

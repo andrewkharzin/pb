@@ -66,7 +66,7 @@ export function AuthShell({
             </h1>
 
             <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground">
-              Project Brain — рабочее пространство, где AI видит контекст всего
+              NodiFly — рабочее пространство, где AI видит контекст всего
               проекта, а не отдельной карточки.
             </p>
 
@@ -87,7 +87,7 @@ export function AuthShell({
 
             <div className="relative mt-10 max-w-md rotate-[-1.5deg] rounded-2xl border border-border bg-card/80 p-4 shadow-lg shadow-black/5 backdrop-blur">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="font-mono text-muted-foreground">BRAIN-42</span>
+                <span className="font-mono text-muted-foreground">NF-42</span>
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/10 px-2 py-0.5 text-accent-cyan">
                   <span className="size-1.5 rounded-full bg-primary" />
                   In progress

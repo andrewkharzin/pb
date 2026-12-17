@@ -4,8 +4,8 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { RegisterForm } from "@/components/auth/register-form";
 
 export const metadata: Metadata = {
-  title: "Регистрация — Project Brain",
-  description: "Создайте аккаунт Project Brain.",
+  title: "Регистрация",
+  description: "Создайте аккаунт NodiFly.",
 };
 
 type RegisterPageProps = {

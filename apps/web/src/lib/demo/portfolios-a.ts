@@ -15,8 +15,8 @@ export const portfolioAlexey: DemoPortfolio = {
     "Работаю с продуктом от первого интервью до продакшена: помогаю сузить задачу, собираю интерфейс, проектирую данные и довожу до метрик. Не боюсь лезть в базу, разбирать логи и упрощать архитектуру, если это ускоряет команду.",
   heroImage: "/portfolio/forge-dashboard.svg",
   heroAlt:
-    "Изометрический экран дашборда Project Brain: метрики спринта, график и готовность проекта",
-  heroCaption: "Project Brain · дашборд проекта",
+    "Изометрический экран дашборда NodiFly: метрики спринта, график и готовность проекта",
+  heroCaption: "NodiFly · дашборд проекта",
   email: "hello@alexey.dev",
   stats: [
     { value: "7 лет", label: "в продуктовой разработке" },
@@ -40,15 +40,15 @@ export const portfolioAlexey: DemoPortfolio = {
   ],
   cases: [
     {
-      slug: "project-brain",
+      slug: "nodifly",
       year: "2025",
-      title: "Project Brain — операционная система контекста",
+      title: "NodiFly — операционная система контекста",
       role: "Lead Product Engineer",
       summary:
         "Канбан, граф задач, документы и AI-диспетчер в одном продукте. AI видит не карточку, а весь подграф проекта: блокеры, коммиты, решения и артефакты.",
       image: "/portfolio/forge-board.svg",
       imageAlt:
-        "Изометрический экран канбана Project Brain с колонками и карточками задач",
+        "Изометрический экран канбана NodiFly с колонками и карточками задач",
       problem:
         "Трекеры хранят статусы, но теряют контекст: почему задача стоит, какие решения уже приняты и что именно мешает её завершить. AI-помощники отвечают в вакууме и придумывают связи.",
       solution:
@@ -62,8 +62,8 @@ export const portfolioAlexey: DemoPortfolio = {
       ],
       stack: ["Next.js 15", "React 19", "Supabase", "PostgreSQL", "pgvector"],
       evidence: [
-        { key: "BRAIN-18", label: "Единый граф задач и документов" },
-        { key: "BRAIN-24", label: "AI-диспетчер и guardrails" },
+        { key: "NF-18", label: "Единый граф задач и документов" },
+        { key: "NF-24", label: "AI-диспетчер и guardrails" },
         { key: "ADR-001", label: "Почему граф, а не таблицы" },
       ],
     },
@@ -76,7 +76,7 @@ export const portfolioAlexey: DemoPortfolio = {
         "Переосмыслил доску задач: поток спринта, блокеры и контекст на одной поверхности. Drag & drop с проверкой блокеров и быстрым добавлением задач.",
       image: "/portfolio/forge-graph.svg",
       imageAlt:
-        "Изометрический экран графа Project Brain со связанными узлами задач и документов",
+        "Изометрический экран графа NodiFly со связанными узлами задач и документов",
       problem:
         "Классический канбан оптимизирует перемещение карточек, но не объясняет последствия. Заблокированная задача легко уезжает в «Готово», а причина блокировки теряется в комментариях.",
       solution:
@@ -90,8 +90,8 @@ export const portfolioAlexey: DemoPortfolio = {
       ],
       stack: ["React 19", "TypeScript", "Tailwind CSS 4", "PostgreSQL"],
       evidence: [
-        { key: "BRAIN-27", label: "Gitea webhook → git_links" },
-        { key: "BRAIN-35", label: "Контекстная капсула" },
+        { key: "NF-27", label: "Gitea webhook → git_links" },
+        { key: "NF-35", label: "Контекстная капсула" },
       ],
     },
   ],
@@ -100,7 +100,7 @@ export const portfolioAlexey: DemoPortfolio = {
       title: "Git-интеграции",
       meta: "2025 · продуктовая разработка",
       summary:
-        "Вебхуки Gitea и GitHub, автолинковка коммитов по ключу BRAIN-123 и идемпотентная обработка доставок.",
+        "Вебхуки Gitea и GitHub, автолинковка коммитов по ключу NF-123 и идемпотентная обработка доставок.",
       stack: ["Next.js", "PostgreSQL", "Edge Functions"],
     },
     {
@@ -133,7 +133,7 @@ export const portfolioAlexey: DemoPortfolio = {
     {
       period: "2023 — сейчас",
       role: "Lead Product Engineer",
-      company: "Project Brain · продуктовая команда",
+      company: "NodiFly · продуктовая команда",
       note: "Отвечаю за продукт целиком: от графа данных до интерфейса и AI-сценариев.",
     },
     {

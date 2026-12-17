@@ -4,8 +4,8 @@ import { AuthShell } from "@/components/auth/auth-shell";
 import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = {
-  title: "Вход — Project Brain",
-  description: "Войдите в рабочее пространство Project Brain.",
+  title: "Вход",
+  description: "Войдите в рабочее пространство NodiFly.",
 };
 
 type LoginPageProps = {
@@ -32,7 +32,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
   return (
     <AuthShell
       mode="login"
-      title="Войдите в Project Brain"
+      title="Войдите в NodiFly"
       subtitle="Продолжите работу с графом задач, кодом и документацией."
       footer={
         <>

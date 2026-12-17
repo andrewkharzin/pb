@@ -358,7 +358,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
       ...lines,
       ...sections.map((section) => `- ${section}`),
       "",
-      `# Собрано Project Brain · глубина ${depth} · модель ${model === "deep" ? "pro" : "mini"}`,
+      `# Собрано NodiFly · глубина ${depth} · модель ${model === "deep" ? "pro" : "mini"}`,
     ].join("\n");
   }, [
     blockers,

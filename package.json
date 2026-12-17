@@ -1,8 +1,8 @@
 {
-  "name": "projectbrain",
+  "name": "nodifly",
   "version": "0.1.0",
   "private": true,
-  "description": "Project Brain — graph-based project management with AI (Supabase foundation)",
+  "description": "NodiFly — graph-based project management with AI (Supabase foundation)",
   "scripts": {
     "db:start": "npx supabase start",
     "db:stop": "npx supabase stop",

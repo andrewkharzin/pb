@@ -1,16 +1,21 @@
-# Project Brain — web
+# NodiFly — web
 
 Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS 4, UI на shadcn.
 
 ## Дизайн-система
 
-Компоненты — shadcn (`components.json`, `src/components/ui/*`), тема — «precision»:
-две палитры — светлая «paper» (по умолчанию в `:root`) и тёмная «graphite»
-(`.dark`): нейтральные поверхности, hairline-границы, один accent-токен, плотные
-отступы, компактные радиусы, табличные цифры, без декоративных свечений. Токены
-объявлены в `src/app/globals.css` (`--background`, `--card`, `--primary`,
-`--accent-*`, `--sidebar*` и т.д.) и используются через утилиты Tailwind
-(`bg-card`, `text-muted-foreground`, `border-border`, `text-accent-cyan`).
+Компоненты — shadcn (`components.json`, `src/components/ui/*`), тема — «neural»:
+две палитры — светлая «daylight lab» (по умолчанию в `:root`) и тёмная
+«deep space» (`.dark`): нейтральные поверхности с космическим уклоном, hairline-
+границы, electric-cyan акцент, violet/magenta вторичные, плотные отступы,
+компактные радиусы, табличные цифры. Токены объявлены в `src/app/globals.css`
+(`--background`, `--card`, `--primary`, `--accent-*`, `--sidebar*` и т.д.) и
+используются через утилиты Tailwind (`bg-card`, `text-muted-foreground`,
+`border-border`, `text-accent-cyan`).
+
+Шрифты: **Inter** для основного текста, **Exo 2** для заголовков (кириллица +
+латиница, sci-fi display) и **Orbitron** для латинского бренда `NodiFly`
+(подключаются через `next/font` в `src/app/layout.tsx`).
 
 Переключатель темы (`src/components/theme/theme-toggle.tsx`) — светлая / тёмная /
 системная, хранится в `localStorage` (`pb-theme`), по умолчанию тёмная. Инлайн-скрипт

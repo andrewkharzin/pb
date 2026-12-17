@@ -2,7 +2,7 @@
 -- Демо-данные для локальной разработки (supabase db reset)
 -- ============================================================
 
--- Демо-пользователь: demo@projectbrain.local / projectbrain
+-- Демо-пользователь: demo@nodifly.dev / nodifly
 insert into auth.users (
   instance_id,
   id,
@@ -25,8 +25,8 @@ values (
   '11111111-1111-4111-8111-111111111111',
   'authenticated',
   'authenticated',
-  'demo@projectbrain.local',
-  extensions.crypt('projectbrain', extensions.gen_salt('bf')),
+  'demo@nodifly.dev',
+  extensions.crypt('nodifly', extensions.gen_salt('bf')),
   now(),
   '{"provider":"email","providers":["email"]}'::jsonb,
   '{"display_name":"Demo User"}'::jsonb,
@@ -52,7 +52,7 @@ insert into auth.identities (
 values (
   '11111111-1111-4111-8111-111111111112',
   '11111111-1111-4111-8111-111111111111',
-  '{"sub":"11111111-1111-4111-8111-111111111111","email":"demo@projectbrain.local","email_verified":true}'::jsonb,
+  '{"sub":"11111111-1111-4111-8111-111111111111","email":"demo@nodifly.dev","email_verified":true}'::jsonb,
   'email',
   '11111111-1111-4111-8111-111111111111',
   now(),
@@ -66,7 +66,7 @@ update public.profiles
 set
   username = 'demo',
   display_name = 'Demo User',
-  bio = 'Локальный демо-пользователь Project Brain',
+  bio = 'Локальный демо-пользователь NodiFly',
   portfolio_slug = 'demo'
 where id = '11111111-1111-4111-8111-111111111111';
 
@@ -74,8 +74,8 @@ where id = '11111111-1111-4111-8111-111111111111';
 insert into public.organizations (id, name, slug, owner_id, plan)
 values (
   '22222222-2222-4222-8222-222222222222',
-  'Project Brain Demo',
-  'project-brain-demo',
+  'NodiFly Demo',
+  'nodifly-demo',
   '11111111-1111-4111-8111-111111111111',
   'pro'
 );
@@ -85,8 +85,8 @@ insert into public.projects (id, org_id, name, key, description, created_by)
 values (
   '33333333-3333-4333-8333-333333333333',
   '22222222-2222-4222-8222-222222222222',
-  'Project Brain',
-  'BRAIN',
+  'NodiFly',
+  'NF',
   'Демо-проект: граф задач, документов и кода',
   '11111111-1111-4111-8111-111111111111'
 );
@@ -110,7 +110,7 @@ values
   ('55555555-5555-4555-8555-555555555504', '44444444-4444-4444-8444-444444444444', 'Ревью', 'review', 4000, 5),
   ('55555555-5555-4555-8555-555555555505', '44444444-4444-4444-8444-444444444444', 'Готово', 'done', 5000, null);
 
--- Узлы графа: номера BRAIN-1..BRAIN-6 назначаются триггером assign_node_number.
+-- Узлы графа: номера NF-1..NF-6 назначаются триггером assign_node_number.
 -- Вставляем по одному, чтобы дочерние узлы видели родителя в validate_node.
 insert into public.nodes (
   id, project_id, type, parent_id, title, content, column_id, position, priority, created_by
@@ -121,7 +121,7 @@ values (
   'epic',
   null,
   'MVP: базовая структура',
-  'Эпик первого этапа Project Brain.',
+  'Эпик первого этапа NodiFly.',
   '55555555-5555-4555-8555-555555555503',
   1000,
   3,
@@ -216,8 +216,8 @@ values (
   '33333333-3333-4333-8333-333333333333',
   'doc',
   null,
-  'Архитектура Project Brain',
-  '# Project Brain\n\nГраф задач, документов и кода поверх Supabase.',
+  'Архитектура NodiFly',
+  '# NodiFly\n\nГраф задач, документов и кода поверх Supabase.',
   null,
   null,
   0,

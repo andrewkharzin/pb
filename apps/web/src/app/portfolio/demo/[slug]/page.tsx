@@ -23,7 +23,7 @@ export async function generateMetadata({
   const portfolio = getDemoPortfolio(slug);
 
   if (!portfolio) {
-    return { title: "Портфолио не найдено — Project Brain" };
+    return { title: "Портфолио не найдено" };
   }
 
   return {

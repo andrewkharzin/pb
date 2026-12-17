@@ -12,7 +12,7 @@ import { PageHeader } from "@/components/ui/page-header";
 import { demoPortfolios } from "@/lib/demo/portfolios";
 
 export const metadata: Metadata = {
-  title: "Portfolio Forge — Project Brain",
+  title: "Portfolio Forge",
 };
 
 export default function PortfolioPage() {

@@ -5,7 +5,7 @@
 create table public.nodes (
   id uuid primary key default gen_random_uuid(),
   project_id uuid not null references public.projects(id) on delete cascade,
-  -- Номер внутри проекта: отображается как <project.key>-<number>, например BRAIN-123
+  -- Номер внутри проекта: отображается как <project.key>-<number>, например NF-123
   number bigint,
   type text not null check (type in (
     'task', 'bug', 'epic', 'story',

@@ -14,7 +14,7 @@ function initialsFrom(name: string) {
     .filter(Boolean)
     .slice(0, 2);
 
-  if (parts.length === 0) return "PB";
+  if (parts.length === 0) return "NF";
   return parts.map((part) => part[0]?.toUpperCase() ?? "").join("");
 }
 
@@ -30,7 +30,7 @@ export default async function AppLayout({
     initials: "АК",
     color: "from-cyan-300 to-blue-500",
   };
-  let email = "demo@projectbrain.local";
+  let email = "demo@nodifly.dev";
   let username: string | undefined = "alexey";
 
   if (!demoMode) {

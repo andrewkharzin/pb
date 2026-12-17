@@ -107,11 +107,11 @@ export type DemoDelivery = {
 
 export const demoProject = {
   id: "33333333-3333-4333-8333-333333333333",
-  key: "BRAIN",
-  name: "Project Brain",
+  key: "NF",
+  name: "NodiFly",
   description:
     "Операционная система контекста: задачи, документы, код и портфолио в одном графе.",
-  repo: "projectbrain/projectbrain",
+  repo: "nodifly/nodifly",
   branch: "main",
   sprint: "Sprint 12 · Context OS",
   sprintEnds: "через 6 дней",
@@ -191,7 +191,7 @@ export const demoColumns: DemoColumn[] = [
 export const demoNodes: DemoNode[] = [
   {
     id: "n18",
-    key: "BRAIN-18",
+    key: "NF-18",
     number: 18,
     type: "task",
     title: "Единый граф задач и документов",
@@ -211,7 +211,7 @@ export const demoNodes: DemoNode[] = [
   },
   {
     id: "n21",
-    key: "BRAIN-21",
+    key: "NF-21",
     number: 21,
     type: "doc",
     title: "ADR-001: почему граф, а не набор таблиц",
@@ -230,7 +230,7 @@ export const demoNodes: DemoNode[] = [
   },
   {
     id: "n12",
-    key: "BRAIN-12",
+    key: "NF-12",
     number: 12,
     type: "commit",
     title: "feat: RLS-хелперы в private schema",
@@ -250,7 +250,7 @@ export const demoNodes: DemoNode[] = [
   },
   {
     id: "n24",
-    key: "BRAIN-24",
+    key: "NF-24",
     number: 24,
     type: "task",
     title: "AI-диспетчер: проверка блокеров",
@@ -263,19 +263,19 @@ export const demoNodes: DemoNode[] = [
     progress: 68,
     comments: 7,
     updatedAt: "12 минут назад",
-    git: [{ type: "branch", label: "feature/BRAIN-24-dispatcher" }],
+    git: [{ type: "branch", label: "feature/NF-24-dispatcher" }],
     content:
       "Guardrail работает на уровне БД и AI-диспетчера. Нельзя перевести задачу в done, пока есть открытый блокер.",
     position: 0,
   },
   {
     id: "n27",
-    key: "BRAIN-27",
+    key: "NF-27",
     number: 27,
     type: "task",
     title: "Gitea webhook → git_links",
     summary:
-      "Коммиты и MR автоматически привязываются к задачам по ключу BRAIN-123. Повторные доставки идемпотентны.",
+      "Коммиты и MR автоматически привязываются к задачам по ключу NF-123. Повторные доставки идемпотентны.",
     status: "in_progress",
     priority: "high",
     assignee: demoPeople.mira,
@@ -284,7 +284,7 @@ export const demoNodes: DemoNode[] = [
     comments: 5,
     updatedAt: "18 минут назад",
     git: [
-      { type: "branch", label: "feature/BRAIN-27-gitea" },
+      { type: "branch", label: "feature/NF-27-gitea" },
       { type: "merge_request", label: "MR !14" },
     ],
     content:
@@ -293,7 +293,7 @@ export const demoNodes: DemoNode[] = [
   },
   {
     id: "n35",
-    key: "BRAIN-35",
+    key: "NF-35",
     number: 35,
     type: "task",
     title: "Контекстная капсула для LLM",
@@ -313,7 +313,7 @@ export const demoNodes: DemoNode[] = [
   },
   {
     id: "n31",
-    key: "BRAIN-31",
+    key: "NF-31",
     number: 31,
     type: "task",
     title: "Portfolio Forge: сборка из артефактов",
@@ -332,7 +332,7 @@ export const demoNodes: DemoNode[] = [
   },
   {
     id: "n33",
-    key: "BRAIN-33",
+    key: "NF-33",
     number: 33,
     type: "task",
     title: "Realtime Broadcast для канбана",
@@ -351,7 +351,7 @@ export const demoNodes: DemoNode[] = [
   },
   {
     id: "n40",
-    key: "BRAIN-40",
+    key: "NF-40",
     number: 40,
     type: "task",
     title: "Онбординг: demo workspace",
@@ -370,7 +370,7 @@ export const demoNodes: DemoNode[] = [
   },
   {
     id: "n42",
-    key: "BRAIN-42",
+    key: "NF-42",
     number: 42,
     type: "bug",
     title: "Гонка при смене колонки",
@@ -383,14 +383,14 @@ export const demoNodes: DemoNode[] = [
     progress: 30,
     comments: 6,
     updatedAt: "26 минут назад",
-    git: [{ type: "branch", label: "fix/BRAIN-42-column-race" }],
+    git: [{ type: "branch", label: "fix/NF-42-column-race" }],
     content:
       "Проверить версию узла перед update. При конфликте вернуть 409 и актуальное состояние.",
     position: 2,
   },
   {
     id: "n43",
-    key: "BRAIN-43",
+    key: "NF-43",
     number: 43,
     type: "story",
     title: "Портфолио: шаблон Terminal",
@@ -429,7 +429,7 @@ export const demoAiRuns: DemoAiRun[] = [
     label: "Поиск скрытых блокеров",
     model: "gpt-4.1-mini",
     status: "succeeded",
-    taskKey: "BRAIN-24",
+    taskKey: "NF-24",
     tokensIn: 1840,
     tokensOut: 420,
     costUsd: 0.01,
@@ -441,7 +441,7 @@ export const demoAiRuns: DemoAiRun[] = [
     label: "Черновик changelog",
     model: "gpt-4.1",
     status: "succeeded",
-    taskKey: "BRAIN-27",
+    taskKey: "NF-27",
     tokensIn: 8420,
     tokensOut: 2110,
     costUsd: 0.07,
@@ -453,7 +453,7 @@ export const demoAiRuns: DemoAiRun[] = [
     label: "Portfolio Forge",
     model: "claude-sonnet",
     status: "running",
-    taskKey: "BRAIN-31",
+    taskKey: "NF-31",
     tokensIn: 12600,
     tokensOut: 3800,
     costUsd: 0.12,
@@ -466,7 +466,7 @@ export const demoAiRuns: DemoAiRun[] = [
     label: "Ревью merge request",
     model: "gpt-4.1",
     status: "failed",
-    taskKey: "BRAIN-27",
+    taskKey: "NF-27",
     tokensIn: 0,
     tokensOut: 0,
     costUsd: 0,
@@ -491,7 +491,7 @@ export const demoIntegrations: DemoIntegration[] = [
   {
     id: "gitea",
     provider: "Gitea",
-    repo: "projectbrain/projectbrain",
+    repo: "nodifly/nodifly",
     status: "connected",
     branch: "main",
     lastSync: "2 минуты назад",
@@ -501,7 +501,7 @@ export const demoIntegrations: DemoIntegration[] = [
   {
     id: "github",
     provider: "GitHub",
-    repo: "projectbrain/portfolio",
+    repo: "nodifly/portfolio",
     status: "paused",
     branch: "main",
     lastSync: "вчера, 18:40",
@@ -511,7 +511,7 @@ export const demoIntegrations: DemoIntegration[] = [
   {
     id: "gitlab",
     provider: "GitLab",
-    repo: "projectbrain/infra",
+    repo: "nodifly/infra",
     status: "not_connected",
     branch: "main",
     lastSync: "—",
@@ -525,19 +525,19 @@ export const demoDeliveries: DemoDelivery[] = [
     id: "d1",
     provider: "Gitea",
     event: "push",
-    detail: "feat(dispatcher): guard blockers · BRAIN-24",
+    detail: "feat(dispatcher): guard blockers · NF-24",
     status: "processed",
     time: "2 мин назад",
-    taskKey: "BRAIN-24",
+    taskKey: "NF-24",
   },
   {
     id: "d2",
     provider: "Gitea",
     event: "pull_request.opened",
-    detail: "feature/BRAIN-35-context-capsule",
+    detail: "feature/NF-35-context-capsule",
     status: "processed",
     time: "18 мин назад",
-    taskKey: "BRAIN-35",
+    taskKey: "NF-35",
   },
   {
     id: "d3",
@@ -551,10 +551,10 @@ export const demoDeliveries: DemoDelivery[] = [
     id: "d4",
     provider: "GitHub",
     event: "push",
-    detail: "fix(portfolio): evidence block BRAIN-31",
+    detail: "fix(portfolio): evidence block NF-31",
     status: "processed",
     time: "1 ч назад",
-    taskKey: "BRAIN-31",
+    taskKey: "NF-31",
   },
   {
     id: "d5",
@@ -563,7 +563,7 @@ export const demoDeliveries: DemoDelivery[] = [
     detail: "review_mr timeout после 30s",
     status: "failed",
     time: "3 ч назад",
-    taskKey: "BRAIN-27",
+    taskKey: "NF-27",
   },
 ];
 
@@ -572,7 +572,7 @@ export const demoActivity = [
     id: "a1",
     actor: "AI-диспетчер",
     action: "связал коммит с задачей",
-    target: "BRAIN-24",
+    target: "NF-24",
     time: "2 мин назад",
     tone: "cyan" as const,
   },
@@ -580,7 +580,7 @@ export const demoActivity = [
     id: "a2",
     actor: "Мира",
     action: "перевела в ревью",
-    target: "BRAIN-35",
+    target: "NF-35",
     time: "34 мин назад",
     tone: "violet" as const,
   },
@@ -588,7 +588,7 @@ export const demoActivity = [
     id: "a3",
     actor: "Guardrail",
     action: "заблокировал завершение",
-    target: "BRAIN-31",
+    target: "NF-31",
     time: "1 ч назад",
     tone: "rose" as const,
   },
@@ -596,7 +596,7 @@ export const demoActivity = [
     id: "a4",
     actor: "Алексей",
     action: "собрал контекстную капсулу",
-    target: "BRAIN-24",
+    target: "NF-24",
     time: "2 ч назад",
     tone: "amber" as const,
   },
@@ -611,8 +611,8 @@ export const demoActivity = [
 ];
 
 export const demoPortfolio = {
-  slug: "alexey/project-brain",
-  title: "Project Brain — операционная система контекста",
+  slug: "alexey/nodifly",
+  title: "NodiFly — операционная система контекста",
   tagline:
     "Канбан, который знает не только статус задачи, но и весь её контекст: документы, коммиты, блокеры и решения.",
   stack: ["Next.js 15", "Supabase", "PostgreSQL", "pgvector", "Gitea", "pgflow"],
@@ -637,15 +637,15 @@ export const demoPortfolio = {
     },
   ],
   evidence: [
-    { key: "BRAIN-18", label: "Единый граф задач и документов", kind: "task" },
-    { key: "BRAIN-24", label: "AI-диспетчер и guardrails", kind: "task" },
-    { key: "BRAIN-27", label: "Gitea webhook → git_links", kind: "task" },
-    { key: "BRAIN-35", label: "Контекстная капсула", kind: "task" },
+    { key: "NF-18", label: "Единый граф задач и документов", kind: "task" },
+    { key: "NF-24", label: "AI-диспетчер и guardrails", kind: "task" },
+    { key: "NF-27", label: "Gitea webhook → git_links", kind: "task" },
+    { key: "NF-35", label: "Контекстная капсула", kind: "task" },
     { key: "a4f19c2", label: "feat: graph core", kind: "commit" },
     { key: "ADR-001", label: "Почему граф, а не таблицы", kind: "doc" },
   ],
   readiness: 82,
-  url: "projectbrain.dev/u/alexey",
+  url: "nodifly.dev/u/alexey",
 };
 
 export function getNodeById(id: string) {
