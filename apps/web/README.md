@@ -17,6 +17,25 @@ Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS 4, UI на shadcn
 латиница, sci-fi display) и **Orbitron** для латинского бренда `NodiFly`
 (подключаются через `next/font` в `src/app/layout.tsx`).
 
+### Палитры
+
+Помимо базовой темы «Neural» доступны четыре премиальные палитры — каждая со
+светлой и тёмной схемой. Выбираются через `data-palette` на `<html>` и хранятся
+в `localStorage` (`nf-palette`); переключатель — в меню оформления
+(`src/components/theme/theme-toggle.tsx`) рядом с выбором темы:
+
+| `data-palette` | Характер | Акцент |
+|---|---|---|
+| *(нет / `neural`)* | космос, глубокий индиго | electric-cyan |
+| `ember` | тёплый графит | amber / bronze |
+| `indigo` | глубокий navy | periwinkle / orchid |
+| `jade` | графит | emerald / teal |
+| `slate` | executive-нейтралы | один сдержанный акцент |
+
+Токен `--glow-color` задаёт силу свечения для каждой палитры: премиальные
+варианты держат его приглушённым, поэтому глубина создаётся hairline-границами и
+мягкими тенями (`.nf-glow`), а не неоновыми ореолами.
+
 Переключатель темы (`src/components/theme/theme-toggle.tsx`) — светлая / тёмная /
 системная, хранится в `localStorage` (`pb-theme`), по умолчанию тёмная. Инлайн-скрипт
 в `src/app/layout.tsx` применяет тему до первой отрисовки, поэтому вспышки нет.

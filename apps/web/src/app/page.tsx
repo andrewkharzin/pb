@@ -64,10 +64,10 @@ const pipeline = [
 export default function Home() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
-      {/* cosmos background layers */}
-      <div className="pointer-events-none absolute inset-0 nf-stars opacity-70" />
-      <div className="pointer-events-none absolute inset-0 nf-nebula opacity-[0.5]" />
-      <div className="pointer-events-none absolute inset-0 nf-grid opacity-70" />
+      {/* cosmos background layers — restrained, premium */}
+      <div className="pointer-events-none absolute inset-0 nf-stars opacity-40" />
+      <div className="pointer-events-none absolute inset-0 nf-nebula opacity-[0.32]" />
+      <div className="pointer-events-none absolute inset-0 nf-grid opacity-60" />
 
       <div className="relative mx-auto flex min-h-screen max-w-6xl flex-col px-5 sm:px-6">
         <header className="flex items-center justify-between border-b border-border/70 py-5">
@@ -88,7 +88,7 @@ export default function Home() {
             </Link>
             <Link
               href="/register"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground shadow-[0_0_24px_-6px_var(--primary)] transition hover:bg-primary/90"
+              className="nf-glow inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
             >
               Начать
               <ArrowRight className="size-3.5" />
@@ -120,7 +120,7 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/register"
-                className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_28px_-8px_var(--primary)] transition hover:bg-primary/90"
+                className="nf-glow inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
               >
                 Создать аккаунт
                 <ArrowRight className="size-4" />
@@ -154,7 +154,7 @@ export default function Home() {
           {/* neural graph panel */}
           <div className="relative">
             <div className="relative overflow-hidden rounded-3xl border border-border bg-card/40 p-4 backdrop-blur-sm">
-              <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-[radial-gradient(circle,var(--accent-violet),transparent_68%)] opacity-25 blur-2xl" />
+              <div className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-[radial-gradient(circle,var(--accent-violet),transparent_68%)] opacity-[0.14] blur-2xl" />
               <div className="flex items-center justify-between px-2 pb-3">
                 <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                   context.graph
@@ -274,7 +274,7 @@ export default function Home() {
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row lg:flex-col">
                 <Link
                   href="/register"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-[0_0_28px_-8px_var(--primary)] transition hover:bg-primary/90"
+                  className="nf-glow inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
                 >
                   Начать бесплатно
                   <ArrowRight className="size-4" />
