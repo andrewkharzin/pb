@@ -17,25 +17,30 @@ function Mark({ compact }: { compact: boolean }) {
         compact ? "size-8" : "size-8",
       )}
     >
-      <span className="absolute inset-0 rounded-lg bg-[radial-gradient(circle_at_30%_18%,rgba(255,255,255,0.28),transparent_58%)]" />
-      <span className="absolute inset-0 rounded-lg ring-1 ring-inset ring-white/25" />
-      <svg viewBox="0 0 24 24" className="relative size-4" aria-hidden>
+      <span className="absolute inset-0 rounded-lg bg-[radial-gradient(circle_at_30%_18%,currentColor,transparent_58%)] opacity-25" />
+      <span className="absolute inset-0 rounded-lg ring-1 ring-inset ring-primary-foreground/25" />
+      <svg
+        viewBox="0 0 24 24"
+        className="relative size-5"
+        fill="currentColor"
+        aria-hidden
+      >
         <g
           stroke="currentColor"
           strokeWidth="1.4"
           fill="none"
           strokeLinecap="round"
         >
-          <path d="M6.5 17.5 12 12l5.5 5.5" opacity="0.5" />
-          <path d="M6.5 6.5 12 12l5.5-5.5" opacity="0.5" />
-          <path d="M12 12V4.8" opacity="0.75" />
-          <path d="M12 12v7.2" opacity="0.75" />
+          <path d="M2 12a10 10 0 0 1 17-7" strokeOpacity="0.18" />
+          <path d="M20 12a8 8 0 0 1-14 5.3" strokeOpacity="0.28" />
+          <path d="M5 7l7 5 7 5M6 18l6-6 5.6-5.6M12 12V4" strokeOpacity="0.6" />
+          <circle cx="19" cy="5" r="1.9" />
         </g>
-        <circle cx="12" cy="12" r="2.5" fill="currentColor" />
-        <circle cx="6.5" cy="6.5" r="1.5" fill="currentColor" />
-        <circle cx="17.5" cy="6.5" r="1.5" fill="currentColor" opacity="0.75" />
-        <circle cx="6.5" cy="17.5" r="1.5" fill="currentColor" opacity="0.75" />
-        <circle cx="17.5" cy="17.5" r="1.5" fill="currentColor" opacity="0.5" />
+        <circle className="nf-mark-node" cx="12" cy="12" r="2.8" />
+        <circle cx="5" cy="7" r="1.9" />
+        <circle cx="12" cy="4" r="1.3" opacity="0.7" />
+        <circle cx="6" cy="18" r="1.6" opacity="0.85" />
+        <circle cx="19" cy="17" r="1.8" opacity="0.95" />
       </svg>
     </span>
   );
@@ -58,9 +63,9 @@ export function Logo({
           )}
         >
           {brand ? (
-            <>
+            <span className="nf-wordmark" data-text="NodiFly">
               Nodi<span className="text-primary">Fly</span>
-            </>
+            </span>
           ) : (
             "NodiFly"
           )}

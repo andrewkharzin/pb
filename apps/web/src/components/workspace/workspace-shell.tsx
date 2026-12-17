@@ -442,6 +442,8 @@ function WorkspaceHeader({
   activeLabel: string;
   user: DemoPerson;
 }) {
+  const { plan } = useOnboarding();
+
   return (
     <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-background/85 px-4 backdrop-blur-xl sm:px-6">
       <div className="flex min-w-0 items-center gap-2.5">
@@ -452,7 +454,7 @@ function WorkspaceHeader({
         />
         <div className="hidden min-w-0 items-center gap-2 text-xs sm:flex">
           <span className="font-mono text-[10px] text-muted-foreground/70">
-            {demoProject.key}
+            {plan?.project.key ?? demoProject.key}
           </span>
           <span className="text-muted-foreground/40">/</span>
           <span className="truncate font-medium text-foreground">
