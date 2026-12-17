@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   LogIn,
   LogOut,
+  ChartGantt,
   Network,
   PanelLeftIcon,
   Search,
@@ -94,6 +95,12 @@ const primaryNav = [
     icon: Network,
   },
   {
+    href: "/timeline",
+    label: "Таймлайн",
+    hint: "Сроки и зависимости",
+    icon: ChartGantt,
+  },
+  {
     href: "/brain",
     label: "AI-диспетчер",
     hint: "Капсулы и прогоны",
@@ -149,7 +156,7 @@ export function WorkspaceShell({
       <AppSidebar user={user} demoMode={demoMode} />
       <SidebarInset className="min-w-0 bg-background">
         <WorkspaceHeader activeLabel={activeItem.label} user={user} />
-        <div className="mx-auto w-full min-w-0 max-w-[1400px] flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div className="mx-auto w-full min-w-0 max-w-[1400px] flex-1 px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-8 sm:pb-[max(2rem,env(safe-area-inset-bottom))] lg:px-8">
           {children}
         </div>
       </SidebarInset>
@@ -237,7 +244,7 @@ function AppSidebar({
                 {projectKey}
               </span>
               {projectName}
-              <span className="ml-auto size-1.5 rounded-full bg-emerald-400" />
+              <span className="ml-auto size-1.5 rounded-full bg-accent-emerald" />
             </DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem asChild>
@@ -280,7 +287,7 @@ function AppSidebar({
                       className={cn(
                         "h-8 gap-2.5",
                         active &&
-                          "bg-primary/10 text-foreground shadow-[inset_0_0_0_1px_oklch(0.78_0.135_205/18%)] hover:bg-primary/10",
+                          "bg-primary/10 text-foreground shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_18%,transparent)] hover:bg-primary/10",
                       )}
                     >
                       <Link href={item.href}>
@@ -297,10 +304,10 @@ function AppSidebar({
                         className={cn(
                           "h-4 min-w-4 rounded px-1 text-[9px] font-semibold",
                           item.badge === "AI"
-                            ? "bg-violet-400/15 text-accent-violet"
+                            ? "bg-accent-violet/15 text-accent-violet"
                             : item.badge === "new"
                               ? "bg-primary/15 text-primary lowercase"
-                              : "bg-rose-400/15 text-accent-rose",
+                              : "bg-accent-rose/15 text-accent-rose",
                         )}
                       >
                         {item.badge}
@@ -349,7 +356,7 @@ function AppSidebar({
 
         {!collapsed && (
           <SidebarGroup className="mt-auto">
-            <div className="rounded-lg border border-violet-400/15 bg-gradient-to-br from-violet-500/8 to-primary/5 p-3">
+            <div className="rounded-lg border border-accent-violet/15 bg-gradient-to-br from-accent-violet/8 to-primary/5 p-3">
               <div className="flex items-center gap-1.5 text-[11px] font-medium text-accent-violet">
                 <Sparkles className="size-3.5" />
                 Context OS
@@ -424,8 +431,8 @@ function AppSidebar({
           </SidebarMenuItem>
         </SidebarMenu>
         {demoMode && !collapsed && (
-          <div className="flex items-center gap-2 rounded-lg border border-amber-400/15 bg-amber-400/[0.06] px-2.5 py-1.5 text-[10px] text-accent-amber/80">
-            <span className="size-1.5 rounded-full bg-amber-300" />
+          <div className="flex items-center gap-2 rounded-lg border border-accent-amber/15 bg-accent-amber/[0.06] px-2.5 py-1.5 text-[10px] text-accent-amber/80">
+            <span className="size-1.5 rounded-full bg-accent-amber" />
             Demo-режим без Supabase
           </div>
         )}
@@ -480,9 +487,9 @@ function WorkspaceHeader({
         <ThemeToggle />
         <Badge
           variant="emerald"
-          className="hidden gap-1.5 border-emerald-400/20 bg-emerald-400/10 text-[10px] md:inline-flex"
+          className="hidden gap-1.5 border-accent-emerald/20 bg-accent-emerald/10 text-[10px] md:inline-flex"
         >
-          <span className="size-1.5 rounded-full bg-emerald-400" />
+          <span className="size-1.5 rounded-full bg-accent-emerald" />
           Guardrails ON
         </Badge>
         <Avatar person={user} size="sm" className="sm:hidden" />

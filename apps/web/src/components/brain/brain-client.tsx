@@ -79,12 +79,12 @@ const includedTone: Record<
   CapsuleItem["tone"],
   { dot: string; badge: "cyan" | "violet" | "amber" | "rose" | "slate" | "emerald" }
 > = {
-  cyan: { dot: "bg-cyan-300", badge: "cyan" },
-  violet: { dot: "bg-violet-300", badge: "violet" },
-  amber: { dot: "bg-amber-300", badge: "amber" },
-  rose: { dot: "bg-rose-300", badge: "rose" },
-  slate: { dot: "bg-slate-400", badge: "slate" },
-  emerald: { dot: "bg-emerald-300", badge: "emerald" },
+  cyan: { dot: "bg-accent-cyan", badge: "cyan" },
+  violet: { dot: "bg-accent-violet", badge: "violet" },
+  amber: { dot: "bg-accent-amber", badge: "amber" },
+  rose: { dot: "bg-accent-rose", badge: "rose" },
+  slate: { dot: "bg-muted-foreground", badge: "slate" },
+  emerald: { dot: "bg-accent-emerald", badge: "emerald" },
 };
 
 const taskTypes = ["task", "bug", "story"];
@@ -431,7 +431,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
   }
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[320px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[320px_minmax(0,1fr)]">
       <aside className="space-y-4">
         <section className="rounded-2xl border border-border bg-card/50 p-4">
           <div className="flex items-center justify-between">
@@ -448,11 +448,11 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
               value={taskQuery}
               onChange={(event) => setTaskQuery(event.target.value)}
               placeholder="Найти задачу…"
-              className="h-8 w-full rounded-lg border border-border bg-muted/30 pl-8 pr-2.5 text-[11px] text-foreground outline-none placeholder:text-muted-foreground/70 focus:border-cyan-400/40"
+              className="h-8 w-full rounded-lg border border-border bg-muted/30 pl-8 pr-2.5 text-[11px] text-foreground outline-none placeholder:text-muted-foreground/70 focus:border-accent-cyan/40"
             />
           </div>
 
-          <div className="mt-2 max-h-[330px] space-y-1 overflow-y-auto pr-1">
+          <div className="mt-2 max-h-[280px] sm:max-h-[330px] space-y-1 overflow-y-auto pr-1">
             {filteredTasks.map((node) => {
               const active = node.id === selectedId;
               const blocked = getOpenBlockers(node.id, allNodes, allEdges).length > 0;
@@ -468,7 +468,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                   className={cn(
                     "w-full rounded-xl border p-2.5 text-left transition",
                     active
-                      ? "border-cyan-400/30 bg-cyan-400/[0.07]"
+                      ? "border-accent-cyan/30 bg-accent-cyan/[0.07]"
                       : "border-transparent hover:border-border hover:bg-muted/40",
                   )}
                 >
@@ -480,12 +480,12 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                       className={cn(
                         "size-1.5 rounded-full",
                         node.status === "done"
-                          ? "bg-emerald-300"
+                          ? "bg-accent-emerald"
                           : node.status === "in_progress"
-                            ? "bg-amber-300"
+                            ? "bg-accent-amber"
                             : node.status === "review"
-                              ? "bg-violet-300"
-                              : "bg-slate-500",
+                              ? "bg-accent-violet"
+                              : "bg-muted-foreground",
                       )}
                     />
                     <span className="text-[9px] text-muted-foreground/70">
@@ -530,7 +530,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                 className={cn(
                   "h-8 rounded-lg border text-[10px] transition",
                   depth === value
-                    ? "border-cyan-400/30 bg-cyan-400/10 text-accent-cyan"
+                    ? "border-accent-cyan/30 bg-accent-cyan/10 text-accent-cyan"
                     : "border-border bg-muted/20 text-muted-foreground hover:text-foreground",
                 )}
               >
@@ -549,7 +549,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
               className={cn(
                 "rounded-lg border px-2 py-2 text-left transition",
                 model === "fast"
-                  ? "border-cyan-400/30 bg-cyan-400/[0.07]"
+                  ? "border-accent-cyan/30 bg-accent-cyan/[0.07]"
                   : "border-border bg-muted/20 hover:border-border",
               )}
             >
@@ -571,7 +571,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
               className={cn(
                 "rounded-lg border px-2 py-2 text-left transition",
                 model === "deep"
-                  ? "border-violet-400/30 bg-violet-400/[0.07]"
+                  ? "border-accent-violet/30 bg-accent-violet/[0.07]"
                   : "border-border bg-muted/20 hover:border-border",
               )}
             >
@@ -590,7 +590,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-emerald-400/15 bg-emerald-400/[0.03] p-4">
+        <section className="rounded-2xl border border-accent-emerald/15 bg-accent-emerald/[0.03] p-4">
           <h2 className="flex items-center gap-2 text-xs font-medium text-accent-emerald">
             <ShieldCheck className="size-3.5 text-accent-emerald" />
             Чего AI не может
@@ -603,7 +603,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
               "Ответить без ссылки на доказательство",
             ].map((rule) => (
               <li key={rule} className="flex items-start gap-2">
-                <span className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-[8px] text-accent-emerald">
+                <span className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-full bg-accent-emerald/15 text-[8px] text-accent-emerald">
                   ✓
                 </span>
                 {rule}
@@ -658,7 +658,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10px] transition",
                       active
-                        ? "border-cyan-400/25 bg-cyan-400/[0.08] text-accent-cyan"
+                        ? "border-accent-cyan/25 bg-accent-cyan/[0.08] text-accent-cyan"
                         : "border-border bg-muted/20 text-muted-foreground/70 line-through",
                     )}
                   >
@@ -666,7 +666,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                       className={cn(
                         "flex size-3 items-center justify-center rounded-sm border",
                         active
-                          ? "border-cyan-300/50 bg-cyan-300/20 text-accent-cyan"
+                          ? "border-accent-cyan/50 bg-accent-cyan/20 text-accent-cyan"
                           : "border-border",
                       )}
                     >
@@ -709,11 +709,11 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                 type="button"
                 onClick={runAnalysis}
                 disabled={running}
-                className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70"
+                className="inline-flex h-10 w-full sm:w-auto sm:flex-1 items-center justify-center gap-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {running ? (
                   <>
-                    <Loader2 className="size-4 animate-spin" />
+                    <Loader2 className="size-4 motion-safe:animate-spin" />
                     AI собирает контекст и проверяет инварианты…
                   </>
                 ) : (
@@ -726,7 +726,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
               <button
                 type="button"
                 onClick={copyCapsule}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-muted/30 px-4 text-xs text-foreground/90 transition hover:border-cyan-400/30 hover:text-foreground"
+                className="inline-flex h-10 w-full items-center sm:w-auto justify-center gap-2 rounded-xl border border-border bg-muted/30 px-4 text-xs text-foreground/90 transition hover:border-accent-cyan/30 hover:text-foreground"
               >
                 {copied ? (
                   <>
@@ -756,14 +756,14 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
             {running ? (
               <div className="space-y-3">
                 <div className="flex items-center gap-2 text-xs font-medium text-accent-cyan">
-                  <Loader2 className="size-4 animate-spin text-accent-cyan" />
+                  <Loader2 className="size-4 motion-safe:animate-spin text-accent-cyan" />
                   Модель читает {contextItems.length} источников и проверяет
                   guardrails…
                 </div>
                 <div className="space-y-2">
-                  <div className="h-2 w-3/4 animate-pulse rounded-full bg-muted/60" />
-                  <div className="h-2 w-full animate-pulse rounded-full bg-muted/50" />
-                  <div className="h-2 w-5/6 animate-pulse rounded-full bg-muted/50" />
+                  <div className="h-2 w-3/4 motion-safe:animate-pulse rounded-full bg-muted/60" />
+                  <div className="h-2 w-full motion-safe:animate-pulse rounded-full bg-muted/50" />
+                  <div className="h-2 w-5/6 motion-safe:animate-pulse rounded-full bg-muted/50" />
                 </div>
                 <p className="font-mono text-[10px] text-muted-foreground/70">
                   kind: analyze_task · tokens_in: ~{tokens} · depth: {depth}
@@ -793,8 +793,8 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                   className={cn(
                     "mt-4 flex items-start gap-2.5 rounded-xl border p-3 text-[11px] leading-5",
                     result.data.risk.startsWith("Задача заблокирована")
-                      ? "border-rose-400/20 bg-rose-400/[0.05] text-accent-rose/80"
-                      : "border-amber-400/20 bg-amber-400/[0.05] text-accent-amber/80",
+                      ? "border-accent-rose/20 bg-accent-rose/[0.05] text-accent-rose/80"
+                      : "border-accent-amber/20 bg-accent-amber/[0.05] text-accent-amber/80",
                   )}
                 >
                   <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
@@ -815,7 +815,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                           key={action}
                           className="flex items-start gap-2.5 text-[11px] leading-5 text-foreground/90"
                         >
-                          <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-violet-400/25 bg-violet-400/10 font-mono text-[8px] text-accent-violet">
+                          <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-accent-violet/25 bg-accent-violet/10 font-mono text-[8px] text-accent-violet">
                             {index + 1}
                           </span>
                           {action}
@@ -874,14 +874,14 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                     className={cn(
                       "flex size-8 shrink-0 items-center justify-center rounded-lg border",
                       run.status === "running"
-                        ? "border-amber-400/20 bg-amber-400/10 text-accent-amber"
+                        ? "border-accent-amber/20 bg-accent-amber/10 text-accent-amber"
                         : run.status === "failed"
-                          ? "border-rose-400/20 bg-rose-400/10 text-accent-rose"
-                          : "border-emerald-400/20 bg-emerald-400/10 text-accent-emerald",
+                          ? "border-accent-rose/20 bg-accent-rose/10 text-accent-rose"
+                          : "border-accent-emerald/20 bg-accent-emerald/10 text-accent-emerald",
                     )}
                   >
                     {run.status === "running" ? (
-                      <Loader2 className="size-3.5 animate-spin" />
+                      <Loader2 className="size-3.5 motion-safe:animate-spin" />
                     ) : run.status === "failed" ? (
                       <XCircle className="size-3.5" />
                     ) : (

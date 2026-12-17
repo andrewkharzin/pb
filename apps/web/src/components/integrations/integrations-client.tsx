@@ -32,23 +32,23 @@ type ConnectionStatus = DemoIntegration["status"];
 
 const accentClasses = {
   cyan: {
-    icon: "border-cyan-400/20 bg-cyan-400/10 text-accent-cyan",
-    glow: "bg-cyan-400/10",
+    icon: "border-accent-cyan/20 bg-accent-cyan/10 text-accent-cyan",
+    glow: "bg-accent-cyan/10",
   },
   violet: {
-    icon: "border-violet-400/20 bg-violet-400/10 text-accent-violet",
-    glow: "bg-violet-500/10",
+    icon: "border-accent-violet/20 bg-accent-violet/10 text-accent-violet",
+    glow: "bg-accent-violet/10",
   },
   amber: {
-    icon: "border-amber-400/20 bg-amber-400/10 text-accent-amber",
-    glow: "bg-amber-400/10",
+    icon: "border-accent-amber/20 bg-accent-amber/10 text-accent-amber",
+    glow: "bg-accent-amber/10",
   },
 };
 
 const deliveryStatusStyles = {
-  processed: "border-emerald-400/20 bg-emerald-400/10 text-accent-emerald",
-  ignored: "border-slate-400/20 bg-slate-400/10 text-foreground/90",
-  failed: "border-rose-400/20 bg-rose-400/10 text-accent-rose",
+  processed: "border-accent-emerald/20 bg-accent-emerald/10 text-accent-emerald",
+  ignored: "border-border bg-muted/50 text-foreground/90",
+  failed: "border-accent-rose/20 bg-accent-rose/10 text-accent-rose",
 };
 
 const initialLastSync: Record<string, string> = {
@@ -197,7 +197,7 @@ export function IntegrationsClient() {
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         {demoIntegrations.map((integration) => {
           const status = connections[integration.id];
           const accent = accentClasses[integration.accent];
@@ -210,7 +210,7 @@ export function IntegrationsClient() {
               key={integration.id}
               className="relative overflow-hidden rounded-2xl border border-border bg-card/50 p-5"
             >
-              <div className="relative flex items-start justify-between gap-3">
+              <div className="relative flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span
                     className={cn(
@@ -240,10 +240,10 @@ export function IntegrationsClient() {
                     className={cn(
                       "size-1.5 rounded-full",
                       isConnected
-                        ? "bg-emerald-300"
+                        ? "bg-accent-emerald"
                         : isPaused
-                          ? "bg-amber-300"
-                          : "bg-slate-500",
+                          ? "bg-accent-amber"
+                          : "bg-muted-foreground",
                     )}
                   />
                   {isConnected
@@ -285,10 +285,10 @@ export function IntegrationsClient() {
                       type="button"
                       onClick={() => syncIntegration(integration)}
                       disabled={syncing}
-                      className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-muted/30 text-[10px] text-foreground/90 transition hover:border-cyan-400/30 hover:text-foreground disabled:opacity-60"
+                      className="inline-flex h-8 w-full sm:w-auto sm:flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-muted/30 text-[10px] text-foreground/90 transition hover:border-accent-cyan/30 hover:text-foreground disabled:opacity-60"
                     >
                       {syncing ? (
-                        <Loader2 className="size-3 animate-spin" />
+                        <Loader2 className="size-3 motion-safe:animate-spin" />
                       ) : (
                         <RefreshCw className="size-3" />
                       )}
@@ -297,7 +297,7 @@ export function IntegrationsClient() {
                     <button
                       type="button"
                       onClick={() => toggleConnection(integration)}
-                      className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3 text-[10px] text-muted-foreground transition hover:border-border hover:text-foreground"
+                      className="inline-flex h-8 w-full sm:w-auto items-center justify-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3 text-[10px] text-muted-foreground transition hover:border-border hover:text-foreground"
                     >
                       {isConnected ? (
                         <>
@@ -316,7 +316,7 @@ export function IntegrationsClient() {
                         type="button"
                         onClick={() => copyWebhook(integration)}
                         title="Скопировать URL webhook"
-                        className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-muted/30 text-muted-foreground transition hover:border-cyan-400/30 hover:text-accent-cyan"
+                        className="inline-flex h-8 w-full sm:w-8 items-center justify-center rounded-lg border border-border bg-muted/30 text-muted-foreground transition hover:border-accent-cyan/30 hover:text-accent-cyan"
                       >
                         {copiedId === integration.id ? (
                           <Check className="size-3 text-accent-emerald" />
@@ -342,7 +342,7 @@ export function IntegrationsClient() {
         })}
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <section className="rounded-2xl border border-border bg-card/50 p-5">
           <div className="flex items-center justify-between gap-2">
             <div>
@@ -380,8 +380,8 @@ export function IntegrationsClient() {
                     className={cn(
                       "flex items-center gap-3 rounded-lg border p-2.5",
                       node
-                        ? "border-cyan-400/20 bg-cyan-400/[0.04]"
-                        : "border-rose-400/20 bg-rose-400/[0.04]",
+                        ? "border-accent-cyan/20 bg-accent-cyan/[0.04]"
+                        : "border-accent-rose/20 bg-accent-rose/[0.04]",
                     )}
                   >
                     <span className="font-mono text-[10px] text-accent-cyan">
@@ -500,7 +500,7 @@ export function IntegrationsClient() {
         </section>
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-400/15 bg-emerald-400/[0.03] p-4 text-[11px] leading-5 text-accent-emerald/70">
+      <div className="flex items-start gap-2.5 rounded-2xl border border-accent-emerald/15 bg-accent-emerald/[0.03] p-4 text-[11px] leading-5 text-accent-emerald/70">
         <ShieldCheck className="mt-0.5 size-4 shrink-0 text-accent-emerald" />
         <span>
           <span className="font-medium text-accent-emerald">
@@ -514,7 +514,7 @@ export function IntegrationsClient() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-5 right-5 z-[70] flex max-w-sm items-start gap-2.5 rounded-xl border border-border bg-popover px-4 py-3 text-xs text-popover-foreground shadow-lg backdrop-blur-xl"
+          className="fixed bottom-5 left-5 right-5 sm:left-auto z-[70] flex max-w-sm items-start gap-2.5 rounded-xl border border-border bg-popover px-4 py-3 text-xs text-popover-foreground shadow-lg backdrop-blur-xl"
         >
           {toast.tone === "success" ? (
             <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent-emerald" />

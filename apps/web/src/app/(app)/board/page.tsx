@@ -5,6 +5,7 @@ import { BoardClient } from "@/components/board/board-client";
 import { ProjectMetaLine } from "@/components/onboarding/project-meta-line";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
+import { ProjectViewTabs } from "@/components/workspace/project-view-tabs";
 
 export const metadata: Metadata = {
   title: "Канбан",
@@ -37,7 +38,11 @@ export default function BoardPage() {
 
       <ProjectMetaLine hint="Попробуйте перетащить задачу с открытым блокером в «Готово»" />
 
-      <BoardClient />
+      <ProjectViewTabs className="mt-4" />
+
+      <div className="mt-4">
+        <BoardClient />
+      </div>
     </>
   );
 }

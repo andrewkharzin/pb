@@ -3,10 +3,12 @@ import {
   ArrowUpRight,
   Mail,
   MapPin,
+  Menu,
   ShieldCheck,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import type { DemoPortfolio, PortfolioAccent } from "@/lib/demo/portfolio-types";
 import { cn } from "@/lib/utils";
@@ -23,40 +25,40 @@ const accentStyles: Record<
   }
 > = {
   cyan: {
-    text: "text-cyan-700 dark:text-cyan-300",
+    text: "text-accent-cyan",
     solid:
-      "bg-cyan-600 text-white hover:bg-cyan-700 dark:bg-cyan-400 dark:text-slate-950 dark:hover:bg-cyan-300",
-    soft: "bg-cyan-500/[0.06] dark:bg-cyan-400/[0.07]",
-    border: "border-cyan-600/20 dark:border-cyan-300/20",
-    chip: "border-cyan-600/20 bg-cyan-500/[0.07] text-cyan-800 dark:border-cyan-300/20 dark:bg-cyan-400/10 dark:text-cyan-200",
-    dot: "bg-cyan-600 dark:bg-cyan-300",
+      "bg-accent-cyan text-background hover:opacity-90",
+    soft: "bg-accent-cyan/[0.06]",
+    border: "border-accent-cyan/20",
+    chip: "border-accent-cyan/20 bg-accent-cyan/[0.07] text-accent-cyan",
+    dot: "bg-accent-cyan",
   },
   violet: {
-    text: "text-violet-700 dark:text-violet-300",
+    text: "text-accent-violet",
     solid:
-      "bg-violet-600 text-white hover:bg-violet-700 dark:bg-violet-400 dark:text-slate-950 dark:hover:bg-violet-300",
-    soft: "bg-violet-500/[0.06] dark:bg-violet-400/[0.07]",
-    border: "border-violet-600/20 dark:border-violet-300/20",
-    chip: "border-violet-600/20 bg-violet-500/[0.07] text-violet-800 dark:border-violet-300/20 dark:bg-violet-400/10 dark:text-violet-200",
-    dot: "bg-violet-600 dark:bg-violet-300",
+      "bg-accent-violet text-background hover:opacity-90",
+    soft: "bg-accent-violet/[0.06]",
+    border: "border-accent-violet/20",
+    chip: "border-accent-violet/20 bg-accent-violet/[0.07] text-accent-violet",
+    dot: "bg-accent-violet",
   },
   emerald: {
-    text: "text-emerald-700 dark:text-emerald-300",
+    text: "text-accent-emerald",
     solid:
-      "bg-emerald-600 text-white hover:bg-emerald-700 dark:bg-emerald-400 dark:text-slate-950 dark:hover:bg-emerald-300",
-    soft: "bg-emerald-500/[0.06] dark:bg-emerald-400/[0.07]",
-    border: "border-emerald-600/20 dark:border-emerald-300/20",
-    chip: "border-emerald-600/20 bg-emerald-500/[0.07] text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-400/10 dark:text-emerald-200",
-    dot: "bg-emerald-600 dark:bg-emerald-300",
+      "bg-accent-emerald text-background hover:opacity-90",
+    soft: "bg-accent-emerald/[0.06]",
+    border: "border-accent-emerald/20",
+    chip: "border-accent-emerald/20 bg-accent-emerald/[0.07] text-accent-emerald",
+    dot: "bg-accent-emerald",
   },
   amber: {
-    text: "text-amber-700 dark:text-amber-300",
+    text: "text-accent-amber",
     solid:
-      "bg-amber-600 text-white hover:bg-amber-700 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300",
-    soft: "bg-amber-500/[0.07] dark:bg-amber-400/[0.07]",
-    border: "border-amber-600/25 dark:border-amber-300/20",
-    chip: "border-amber-600/25 bg-amber-500/[0.08] text-amber-800 dark:border-amber-300/20 dark:bg-amber-400/10 dark:text-amber-200",
-    dot: "bg-amber-600 dark:bg-amber-300",
+      "bg-accent-amber text-background hover:opacity-90",
+    soft: "bg-accent-amber/[0.07]",
+    border: "border-accent-amber/25",
+    chip: "border-accent-amber/25 bg-accent-amber/[0.08] text-accent-amber",
+    dot: "bg-accent-amber",
   },
 };
 
@@ -123,7 +125,24 @@ export function DemoPortfolioPage({
             >
               Все демо
             </Link>
-            <ThemeToggle />
+            <div className="hidden md:block"><ThemeToggle /></div>
+            <Sheet>
+              <SheetTrigger asChild>
+                <button type="button" aria-label="Открыть меню" className="grid size-9 place-items-center rounded-full border border-border md:hidden">
+                  <Menu className="size-4" />
+                </button>
+              </SheetTrigger>
+              <SheetContent aria-describedby={undefined}>
+                <SheetHeader><SheetTitle>Разделы портфолио</SheetTitle></SheetHeader>
+                <nav className="grid gap-1 px-4">
+                  <SheetClose asChild><a className="py-3" href="#cases">Кейсы</a></SheetClose>
+                  <SheetClose asChild><a className="py-3" href="#about">Опыт</a></SheetClose>
+                  <SheetClose asChild><a className="py-3" href="#stack">Стек</a></SheetClose>
+                  <SheetClose asChild><Link className="py-3" href="/portfolio/demo">Все демо</Link></SheetClose>
+                  <div className="mt-2"><ThemeToggle /></div>
+                </nav>
+              </SheetContent>
+            </Sheet>
             <a
               href={`mailto:${portfolio.email}`}
               className={cn(
@@ -199,7 +218,7 @@ export function DemoPortfolioPage({
             <figure className="relative">
               <div
                 className={cn(
-                  "rounded-[32px] border bg-card/70 p-2.5 shadow-[0_30px_70px_-52px_rgba(15,23,42,0.45)] sm:p-3",
+                  "rounded-[32px] border bg-card/70 p-2.5 shadow-[0_30px_70px_-52px_color-mix(in_oklab,var(--foreground)_35%,transparent)] sm:p-3",
                   a.border,
                 )}
               >
@@ -303,7 +322,7 @@ export function DemoPortfolioPage({
                         reversed && "lg:order-2",
                       )}
                     >
-                      <div className="overflow-hidden rounded-[28px] border border-border/70 bg-card p-2.5 shadow-[0_24px_60px_-50px_rgba(15,23,42,0.4)]">
+                      <div className="overflow-hidden rounded-[28px] border border-border/70 bg-card p-2.5 shadow-[0_24px_60px_-50px_color-mix(in_oklab,var(--foreground)_35%,transparent)]">
                         <div className="overflow-hidden rounded-[20px] border border-border/60 bg-[#eaf1f8]">
                           <Image
                             src={item.image}

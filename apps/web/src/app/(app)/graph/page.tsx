@@ -5,6 +5,7 @@ import { GraphClient } from "@/components/graph/graph-client";
 import { ProjectMetaLine } from "@/components/onboarding/project-meta-line";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
+import { ProjectViewTabs } from "@/components/workspace/project-view-tabs";
 
 export const metadata: Metadata = {
   title: "Граф контекста",
@@ -34,7 +35,7 @@ export default async function GraphPage({ searchParams }: GraphPageProps) {
             </Badge>
             <Link
               href="/why"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3.5 text-xs text-foreground/90 transition hover:border-violet-400/30 hover:text-foreground"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3.5 text-xs text-foreground/90 hover:border-accent-violet/30 hover:text-foreground"
             >
               Зачем это
               <ArrowUpRight className="size-3" />
@@ -44,6 +45,7 @@ export default async function GraphPage({ searchParams }: GraphPageProps) {
       />
 
       <ProjectMetaLine hint="Нажмите на соседний узел, чтобы пройти по цепочке" />
+      <ProjectViewTabs className="mt-4" />
 
       <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">

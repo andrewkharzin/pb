@@ -516,7 +516,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .nf-wordmark::before,
   .nf-wordmark::after { content: none; animation: none; }
-  .nf-mark-node { animation: none; }
+  .nf-mark-node, .nf-bar-in { animation: none !important; }
   .nf-reveal { animation: none; opacity: 1; }
   .nf-progress { animation: none; display: none; }
   .nf-feature::after, .nf-landing * { transition: none; }
@@ -930,4 +930,15 @@ body {
   --glow-color: oklch(0.62 0.03 255);
   --brand-gradient: linear-gradient(100deg, oklch(0.82 0.06 245), oklch(0.8 0.05 268) 55%, oklch(0.82 0.07 305));
   --selection-bg: oklch(0.78 0.06 250 / 18%);
+}
+
+/* Utility: hide horizontal scrollbars on app scroll panes (mobile) */
+.nf-no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.nf-no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Timeline bars: subtle entrance, transform-only */
+@keyframes nf-bar-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.nf-bar-in {
+  transform-origin: left;
+  animation: nf-bar-in 420ms var(--ease-decelerate, cubic-bezier(0, 0, 0.2, 1)) both;
 }

@@ -40,11 +40,11 @@ const assigneeOptions = [
 ];
 
 const flowColors: Record<DemoStatus, string> = {
-  backlog: "bg-slate-400/70",
-  todo: "bg-cyan-400/80",
-  in_progress: "bg-amber-400/85",
-  review: "bg-violet-400/80",
-  done: "bg-emerald-400/80",
+  backlog: "bg-muted",
+  todo: "bg-accent-cyan/80",
+  in_progress: "bg-accent-amber/85",
+  review: "bg-accent-violet/80",
+  done: "bg-accent-emerald/80",
 };
 
 type Toast = {
@@ -240,7 +240,7 @@ export function BoardClient() {
   }
 
   return (
-    <div className="mt-6 space-y-3">
+    <div className="mt-0 min-w-0 space-y-3">
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-card/50 px-4 py-3 sm:flex-row sm:items-center sm:gap-5">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <span className="hidden shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground/70 lg:inline">
@@ -258,10 +258,10 @@ export function BoardClient() {
               ) : null,
             )}
           </div>
-          <div className="hidden items-center gap-3 text-[10px] tabular-nums text-muted-foreground md:flex">
+          <div className="hidden flex-wrap items-center gap-3 text-[10px] tabular-nums text-muted-foreground md:flex">
             {flowStats.map((column) => (
               <span key={column.key} className="inline-flex items-center gap-1.5">
-                <span className={cn("size-1.5 rounded-full", column.dotClass)} />
+                <span className={cn("size-1.5 rounded-full", flowColors[column.key])} />
                 {column.label}
                 <span className="font-medium text-foreground/80">
                   {column.count}
@@ -282,8 +282,8 @@ export function BoardClient() {
       </div>
 
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-card/50 p-3 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
-          <div className="relative flex-1 sm:max-w-xs">
+        <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="relative w-full sm:min-w-36 sm:flex-1 sm:max-w-xs">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
               value={query}
@@ -295,7 +295,7 @@ export function BoardClient() {
           <select
             value={assignee}
             onChange={(event) => setAssignee(event.target.value)}
-            className="h-9 rounded-lg border border-border bg-muted/30 px-2.5 text-xs text-foreground/90 outline-none transition focus:border-primary/40"
+            className="h-9 w-full rounded-lg border border-border bg-muted/30 px-2.5 sm:w-auto text-xs text-foreground/90 outline-none transition focus:border-primary/40"
           >
             {assigneeOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -308,9 +308,9 @@ export function BoardClient() {
             onClick={() => setOnlyBlocked((current) => !current)}
             aria-pressed={onlyBlocked}
             className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs transition",
+              "inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border px-3 sm:w-auto text-xs transition",
               onlyBlocked
-                ? "border-rose-400/30 bg-rose-400/10 text-accent-rose"
+                ? "border-accent-rose/30 bg-accent-rose/10 text-accent-rose"
                 : "border-border bg-muted/20 text-muted-foreground hover:bg-muted/40 hover:text-foreground",
             )}
           >
@@ -321,7 +321,7 @@ export function BoardClient() {
                 className={cn(
                   "rounded-md px-1.5 py-0.5 font-mono text-[9px] tabular-nums",
                   onlyBlocked
-                    ? "bg-rose-400/15 text-accent-rose"
+                    ? "bg-accent-rose/15 text-accent-rose"
                     : "bg-muted text-muted-foreground",
                 )}
               >
@@ -337,7 +337,7 @@ export function BoardClient() {
                 setAssignee("all");
                 setOnlyBlocked(false);
               }}
-              className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-[10px] text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
+              className="inline-flex h-9 w-full items-center justify-center gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:bg-muted/40 hover:text-foreground sm:w-auto"
             >
               <X className="size-3" />
               Сбросить
@@ -356,7 +356,8 @@ export function BoardClient() {
         </div>
       </div>
 
-      <div className="flex items-start gap-3 overflow-x-auto pb-3">
+      <p className="text-xs text-muted-foreground sm:hidden">Листайте колонки →</p>
+      <div className="nf-no-scrollbar flex snap-x snap-mandatory scroll-px-4 items-start gap-3 overflow-x-auto pb-3">
         {columns.map((column, columnIndex) => {
           const columnItems = filtered.filter(
             (node) => node.status === column.key,
@@ -376,7 +377,7 @@ export function BoardClient() {
                 handleDrop(column.key);
               }}
               className={cn(
-                "flex w-[300px] shrink-0 flex-col rounded-xl border transition-colors",
+                "flex w-[280px] shrink-0 snap-start sm:w-[300px] flex-col rounded-xl border transition-colors",
                 isOver
                   ? "border-primary/50 bg-primary/[0.04]"
                   : "border-border bg-muted/20",
@@ -386,7 +387,7 @@ export function BoardClient() {
                 <span className="font-mono text-[9px] tabular-nums text-muted-foreground/50">
                   {String(columnIndex + 1).padStart(2, "0")}
                 </span>
-                <span className={cn("size-1.5 rounded-full", column.dotClass)} />
+                <span className={cn("size-1.5 rounded-full", flowColors[column.key])} />
                 <div className="min-w-0 flex-1">
                   <h2 className="text-xs font-semibold tracking-tight text-foreground">
                     {column.label}
@@ -398,8 +399,7 @@ export function BoardClient() {
                 <span
                   className={cn(
                     "rounded-md border px-1.5 py-0.5 font-mono text-[9px] tabular-nums",
-                    column.borderClass,
-                    column.softClass,
+                    "border-border bg-muted/40",
                     column.textClass,
                   )}
                 >
@@ -427,15 +427,15 @@ export function BoardClient() {
                         setDragOver(null);
                       }}
                       className={cn(
-                        "group relative cursor-grab overflow-hidden rounded-lg border border-border bg-card p-3 transition-[border-color,box-shadow,opacity] hover:border-primary/30 hover:shadow-sm active:cursor-grabbing",
+                        "group relative cursor-grab overflow-hidden rounded-lg border border-border bg-card p-2.5 tracking-tight transition-opacity hover:border-primary/30 hover:shadow-sm active:cursor-grabbing",
                         isDragged && "opacity-40",
-                        isBlocked && "border-rose-400/25",
+                        isBlocked && "border-accent-rose/25",
                       )}
                     >
                       {isBlocked && (
                         <span
                           aria-hidden
-                          className="absolute inset-y-0 left-0 w-[2.5px] bg-rose-400/80"
+                          className="absolute inset-y-0 left-0 w-[2.5px] bg-accent-rose/80"
                         />
                       )}
 
@@ -486,7 +486,7 @@ export function BoardClient() {
                       )}
 
                       {isBlocked && (
-                        <div className="mt-2 flex items-start gap-1.5 rounded-md border border-rose-400/20 bg-rose-400/[0.06] px-2 py-1.5 text-[9px] leading-4 text-accent-rose">
+                        <div className="mt-2 flex items-start gap-1.5 rounded-md border border-accent-rose/20 bg-accent-rose/[0.06] px-2 py-1.5 text-[9px] leading-4 text-accent-rose">
                           <AlertTriangle className="mt-0.5 size-3 shrink-0" />
                           <span>
                             Блокер:{" "}
@@ -500,7 +500,7 @@ export function BoardClient() {
                           <Progress
                             value={node.progress}
                             className="h-1"
-                            barClassName={isBlocked ? "bg-rose-400/80" : undefined}
+                            barClassName={isBlocked ? "bg-accent-rose/80" : undefined}
                           />
                         </div>
                       )}

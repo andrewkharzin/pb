@@ -24,10 +24,12 @@ import { cn } from "@/lib/utils";
 
 type ThemeKey = "midnight" | "paper" | "terminal";
 
+// Portfolio preview themes (content, not chrome)
 const themes: Record<
   ThemeKey,
   {
     label: string;
+    swatch: string;
     page: string;
     card: string;
     chip: string;
@@ -39,6 +41,7 @@ const themes: Record<
   }
 > = {
   midnight: {
+    swatch: "from-[#0b1628] to-[#1a0f2e]",
     label: "Midnight",
     page: "bg-[#070c16] text-slate-100",
     card: "border-white/10 bg-white/[0.03]",
@@ -50,6 +53,7 @@ const themes: Record<
     divider: "border-white/10",
   },
   paper: {
+    swatch: "from-[#f3efe6] to-[#d9d0bf]",
     label: "Paper",
     page: "bg-[#f3efe6] text-stone-900",
     card: "border-stone-900/10 bg-white/60",
@@ -61,6 +65,7 @@ const themes: Record<
     divider: "border-stone-900/10",
   },
   terminal: {
+    swatch: "from-[#04140a] to-[#0b2a16]",
     label: "Terminal",
     page: "bg-[#040a05] font-mono text-emerald-100",
     card: "border-emerald-400/20 bg-emerald-400/[0.04]",
@@ -113,7 +118,7 @@ export function PortfolioClient() {
   }
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[340px_minmax(0,1fr)]">
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-[340px_minmax(0,1fr)]">
       <aside className="space-y-4">
         <section className="rounded-2xl border border-border bg-card/50 p-5">
           <div className="flex items-center justify-between">
@@ -163,8 +168,8 @@ export function PortfolioClient() {
                   className={cn(
                     "flex size-4 shrink-0 items-center justify-center rounded-full border",
                     row.done
-                      ? "border-emerald-400/30 bg-emerald-400/15 text-accent-emerald"
-                      : "border-amber-400/25 bg-amber-400/10 text-accent-amber",
+                      ? "border-accent-emerald/30 bg-accent-emerald/15 text-accent-emerald"
+                      : "border-accent-amber/25 bg-accent-amber/10 text-accent-amber",
                   )}
                 >
                   {row.done ? (
@@ -203,9 +208,7 @@ export function PortfolioClient() {
                 <span
                   className={cn(
                     "block h-8 rounded-lg border border-border/60 bg-gradient-to-br",
-                    key === "midnight" && "from-[#0b1628] to-[#1a0f2e]",
-                    key === "paper" && "from-[#f3efe6] to-[#d9d0bf]",
-                    key === "terminal" && "from-[#04140a] to-[#0b2a16]",
+                    themes[key].swatch,
                   )}
                 />
                 <span
@@ -239,7 +242,7 @@ export function PortfolioClient() {
                     className={cn(
                       "flex size-3.5 items-center justify-center rounded-full border",
                       done
-                        ? "border-emerald-400/30 bg-emerald-400/15 text-accent-emerald"
+                        ? "border-accent-emerald/30 bg-accent-emerald/15 text-accent-emerald"
                         : active
                           ? "border-primary/30 bg-primary/10 text-accent-cyan"
                           : "border-border text-muted-foreground/40",
@@ -248,7 +251,7 @@ export function PortfolioClient() {
                     {done ? (
                       <Check className="size-2.5" />
                     ) : active ? (
-                      <Loader2 className="size-2.5 animate-spin" />
+                      <Loader2 className="size-2.5 motion-safe:animate-spin" />
                     ) : null}
                   </span>
                   <span
@@ -278,7 +281,7 @@ export function PortfolioClient() {
           >
             {generating ? (
               <>
-                <Loader2 className="size-3.5 animate-spin" />
+                <Loader2 className="size-3.5 motion-safe:animate-spin" />
                 Собираем из доказательств…
               </>
             ) : (
@@ -328,7 +331,7 @@ export function PortfolioClient() {
 
       <div className="min-w-0 space-y-4">
         <section className="rounded-2xl border border-border bg-card/50 p-4 sm:p-5">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col flex-wrap gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
                 <Rocket className="size-4 text-accent-emerald" />
@@ -346,8 +349,8 @@ export function PortfolioClient() {
                 className={cn(
                   "inline-flex h-9 items-center gap-2 rounded-lg border px-3.5 text-xs font-medium transition",
                   published
-                    ? "border-emerald-400/30 bg-emerald-400/10 text-accent-emerald hover:bg-emerald-400/15"
-                    : "border-border bg-muted/20 text-foreground/85 hover:border-emerald-400/30 hover:text-foreground",
+                    ? "border-accent-emerald/30 bg-accent-emerald/10 text-accent-emerald hover:bg-accent-emerald/15"
+                    : "border-border bg-muted/20 text-foreground/85 hover:border-accent-emerald/30 hover:text-foreground",
                 )}
               >
                 {published ? (
@@ -383,7 +386,7 @@ export function PortfolioClient() {
               <span
                 className={cn(
                   "size-1.5 rounded-full",
-                  published ? "bg-emerald-400" : "bg-amber-400",
+                  published ? "bg-accent-emerald" : "bg-accent-amber",
                 )}
               />
               {demoPortfolio.url}
@@ -408,9 +411,9 @@ export function PortfolioClient() {
               themeConfig.divider,
             )}
           >
-            <span className="size-2 rounded-full bg-rose-400/70" />
-            <span className="size-2 rounded-full bg-amber-300/70" />
-            <span className="size-2 rounded-full bg-emerald-400/70" />
+            <span className="size-2 rounded-full bg-accent-rose/70" />
+            <span className="size-2 rounded-full bg-accent-amber/70" />
+            <span className="size-2 rounded-full bg-accent-emerald/70" />
             <span
               className={cn(
                 "ml-2 flex-1 truncate rounded-md border px-2.5 py-1 font-mono text-[11px]",
@@ -466,7 +469,7 @@ export function PortfolioClient() {
                 themeConfig.card,
               )}
             >
-              <div className="overflow-hidden rounded-xl border border-black/5 bg-[#eaf1f8]">
+              <div className="overflow-hidden rounded-xl border border-border bg-muted">
                 <Image
                   src="/portfolio/forge-dashboard.svg"
                   alt="Изометрический экран дашборда NodiFly: метрики спринта, график и готовность проекта"
@@ -527,7 +530,7 @@ export function PortfolioClient() {
                   <div className="flex items-center gap-2">
                     <span
                       className={cn(
-                        "flex size-6 items-center justify-center rounded-md bg-gradient-to-br font-mono text-[11px] font-bold text-slate-950",
+                        "flex size-6 items-center justify-center rounded-md bg-gradient-to-br font-mono text-[11px] font-bold text-primary-foreground",
                         themeConfig.accentBg,
                       )}
                     >
