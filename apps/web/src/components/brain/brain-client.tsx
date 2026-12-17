@@ -34,6 +34,7 @@ import {
   type DemoNode,
 } from "@/lib/demo/data";
 import { useOnboarding } from "@/lib/onboarding/store";
+import { openDeployGate } from "@/components/onboarding/deploy-gate";
 import { cn } from "@/lib/utils";
 
 type IncludeKey = "docs" | "git" | "blockers" | "related" | "history";
@@ -394,6 +395,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
 
   async function runAnalysis() {
     if (running) return;
+    if (!plan) return openDeployGate();
 
     setRunning(true);
     setResult(null);

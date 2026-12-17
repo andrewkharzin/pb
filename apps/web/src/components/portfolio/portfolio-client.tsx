@@ -15,7 +15,9 @@ import {
   Sparkles,
   WandSparkles,
 } from "lucide-react";
-import Image from "next/image";
+import { DeviceShot } from "./product-shot";
+import { openDeployGate } from "@/components/onboarding/deploy-gate";
+import { useOnboarding } from "@/lib/onboarding/store";
 import { useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
@@ -93,6 +95,7 @@ const evidenceIcons = {
 };
 
 export function PortfolioClient() {
+  const { plan } = useOnboarding();
   const [theme, setTheme] = useState<ThemeKey>("midnight");
   const [published, setPublished] = useState(false);
   const [generating, setGenerating] = useState(false);
@@ -345,7 +348,7 @@ export function PortfolioClient() {
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() => setPublished((current) => !current)}
+                onClick={() => plan ? setPublished((current) => !current) : openDeployGate()}
                 className={cn(
                   "inline-flex h-9 items-center gap-2 rounded-lg border px-3.5 text-xs font-medium transition",
                   published
@@ -470,14 +473,7 @@ export function PortfolioClient() {
               )}
             >
               <div className="overflow-hidden rounded-xl border border-border bg-muted">
-                <Image
-                  src="/portfolio/forge-dashboard.svg"
-                  alt="Изометрический экран дашборда NodiFly: метрики спринта, график и готовность проекта"
-                  width={1200}
-                  height={800}
-                  unoptimized
-                  className="h-auto w-full"
-                />
+                <DeviceShot device="laptop" kind="portfolio" />
               </div>
             </div>
 

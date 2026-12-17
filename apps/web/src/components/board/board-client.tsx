@@ -29,6 +29,8 @@ import {
   type DemoStatus,
 } from "@/lib/demo/data";
 import { useOnboarding } from "@/lib/onboarding/store";
+import { ContextBanner } from "@/components/onboarding/context-banner";
+import { openDeployGate } from "@/components/onboarding/deploy-gate";
 import { cn } from "@/lib/utils";
 
 const assigneeOptions = [
@@ -130,6 +132,7 @@ export function BoardClient() {
   function moveNode(nodeId: string, nextStatus: DemoStatus) {
     const node = items.find((item) => item.id === nodeId);
     if (!node || node.status === nextStatus) return;
+    if (!plan) openDeployGate();
 
     if (nextStatus === "done") {
       const blockers = getOpenBlockers(node.id, items, edges);
@@ -165,7 +168,7 @@ export function BoardClient() {
 
     setToast({
       tone: "success",
-      message: `${node.key} → ${statusLabels[nextStatus]}. Изменение уйдёт в project:brain.`,
+      message: `${node.key} → ${statusLabels[nextStatus]}. ${plan ? "Изменение уйдёт в project:brain." : "Изменение только в демо."}`,
     });
   }
 
@@ -178,6 +181,7 @@ export function BoardClient() {
   function addTask(column: DemoStatus) {
     const title = newTitle.trim();
     if (!title) return;
+    if (!plan) openDeployGate();
 
     const nextNumber =
       Math.max(...items.map((item) => item.number), 0) + 1;
@@ -241,6 +245,7 @@ export function BoardClient() {
 
   return (
     <div className="mt-0 min-w-0 space-y-3">
+      <ContextBanner />
       <div className="flex flex-col gap-3 rounded-xl border border-border bg-card/50 px-4 py-3 sm:flex-row sm:items-center sm:gap-5">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <span className="hidden shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground/70 lg:inline">
@@ -427,7 +432,7 @@ export function BoardClient() {
                         setDragOver(null);
                       }}
                       className={cn(
-                        "group relative cursor-grab overflow-hidden rounded-lg border border-border bg-card p-2.5 tracking-tight transition-opacity hover:border-primary/30 hover:shadow-sm active:cursor-grabbing",
+                        "nf-work-card group relative cursor-grab overflow-hidden rounded-lg border border-border bg-card p-2.5 tracking-tight transition-opacity active:cursor-grabbing",
                         isDragged && "opacity-40",
                         isBlocked && "border-accent-rose/25",
                       )}
@@ -604,7 +609,7 @@ export function BoardClient() {
       {toast && (
         <div
           role="status"
-          className="fixed bottom-5 right-5 z-[70] flex max-w-sm items-start gap-2.5 rounded-xl border border-border bg-popover px-4 py-3 text-xs text-popover-foreground shadow-lg backdrop-blur-xl"
+          className="fixed bottom-5 left-5 right-5 z-[70] flex max-w-sm items-start gap-2.5 rounded-xl border border-border bg-popover px-4 py-3 text-xs text-popover-foreground shadow-lg backdrop-blur-xl sm:left-auto"
         >
           {toast.tone === "success" ? (
             <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent-emerald" />

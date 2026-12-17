@@ -9,6 +9,7 @@ import {
   type DemoColumn, type DemoEdge, type DemoNode, type DemoStatus,
 } from "@/lib/demo/data";
 import { useOnboarding } from "@/lib/onboarding/store";
+import { ContextBanner } from "@/components/onboarding/context-banner";
 import { cn } from "@/lib/utils";
 
 const SPRINT_DAYS = 14;
@@ -110,6 +111,7 @@ export function TimelineClient() {
   const grid = "grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]";
   return (
     <section className="overflow-hidden rounded-2xl border border-border bg-card/50 text-foreground">
+      <ContextBanner className="m-3" />
       <div className="flex flex-wrap items-center gap-2 border-b border-border p-3 text-[11px] text-muted-foreground">
         {groups.map(({ key, label }) => (
           <span key={key} className="inline-flex items-center gap-1.5">
@@ -159,7 +161,7 @@ export function TimelineClient() {
                 </span>
               </h2>
               {rows.map(({ task, start, duration, blockers }) => (
-                <div key={task.id} className={grid}>
+                <div key={task.id} className={cn(grid, "hover:bg-primary/5 focus-within:bg-primary/5")}>
                   <TaskLabel task={task} />
                   <div className="relative h-10 border-b border-border/60 lg:col-start-2 lg:row-start-1">
                     <button

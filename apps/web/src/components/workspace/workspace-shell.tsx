@@ -12,6 +12,7 @@ import {
   ChartGantt,
   Network,
   PanelLeftIcon,
+  Rocket,
   Search,
   Sparkles,
   Target,
@@ -20,6 +21,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Logo } from "@/components/brand/logo";
+import { DeployGate, openDeployGate } from "@/components/onboarding/deploy-gate";
+import { Button } from "@/components/ui/button";
 import { OnboardingGate } from "@/components/onboarding/onboarding-gate";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Avatar } from "@/components/ui/avatar";
@@ -156,11 +159,15 @@ export function WorkspaceShell({
       <AppSidebar user={user} demoMode={demoMode} />
       <SidebarInset className="min-w-0 bg-background">
         <WorkspaceHeader activeLabel={activeItem.label} user={user} />
-        <div className="mx-auto w-full min-w-0 max-w-[1400px] flex-1 px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-8 sm:pb-[max(2rem,env(safe-area-inset-bottom))] lg:px-8">
+        <div data-view={pathname} className={cn(
+          "mx-auto w-full min-w-0 max-w-[1400px] flex-1 wrap-anywhere px-4 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-6 sm:pt-8 sm:pb-[max(2rem,env(safe-area-inset-bottom))] lg:px-8",
+          primaryNav.some(({ href }) => href === pathname && href !== "/onboarding") && "nf-workspace",
+        )}>
           {children}
         </div>
       </SidebarInset>
       <CommandMenu />
+      <DeployGate />
       <OnboardingGate />
     </SidebarProvider>
   );
@@ -470,17 +477,21 @@ function WorkspaceHeader({
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2">
+        <Button onClick={openDeployGate} aria-label="Задеплоить" className="text-xs motion-reduce:transition-none">
+          <Rocket className="size-3.5" /><span className="hidden sm:inline">Задеплоить</span>
+        </Button>
         <button
           type="button"
+          aria-label="Найти или перейти"
           onClick={() => {
             window.dispatchEvent(new Event("open-command-menu"));
           }}
           className="inline-flex h-8 items-center gap-2 rounded-lg border border-border bg-card/50 px-2.5 text-xs text-muted-foreground transition-colors hover:border-border hover:bg-card hover:text-foreground"
         >
           <Search className="size-3.5" />
-          <span className="hidden sm:inline">Найти или перейти</span>
-          <kbd className="ml-0.5 hidden items-center gap-0.5 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground sm:flex">
+          <span className="hidden lg:inline">Найти или перейти</span>
+          <kbd className="ml-0.5 hidden items-center gap-0.5 rounded border border-border bg-muted px-1.5 py-0.5 font-mono text-[9px] text-muted-foreground lg:flex">
             ⌘K
           </kbd>
         </button>
@@ -543,7 +554,7 @@ function CommandMenu() {
       onOpenChange={setOpen}
       title="Командная палитра"
       description="Перейти к странице или фиче"
-      className="sm:max-w-xl"
+      className="nf-workspace-dialog sm:max-w-xl"
     >
       <Command>
         <CommandInput placeholder="Перейти к странице или фиче…" />
@@ -559,7 +570,7 @@ function CommandMenu() {
                 >
                   <item.icon className="text-muted-foreground" />
                   <span className="flex-1">{item.label}</span>
-                  <CommandShortcut>{item.hint}</CommandShortcut>
+                  <CommandShortcut className="hidden sm:inline">{item.hint}</CommandShortcut>
                 </CommandItem>
               ))}
             </CommandGroup>

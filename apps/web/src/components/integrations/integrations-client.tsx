@@ -1,5 +1,8 @@
 "use client";
 
+import { openDeployGate } from "@/components/onboarding/deploy-gate";
+import { useOnboarding } from "@/lib/onboarding/store";
+
 import {
   Check,
   CheckCircle2,
@@ -58,6 +61,7 @@ const initialLastSync: Record<string, string> = {
 };
 
 export function IntegrationsClient() {
+  const { plan } = useOnboarding();
   const [connections, setConnections] = useState<Record<string, ConnectionStatus>>(
     () =>
       Object.fromEntries(
@@ -108,6 +112,7 @@ export function IntegrationsClient() {
 
   async function syncIntegration(integration: DemoIntegration) {
     if (syncingId) return;
+    if (!plan) openDeployGate();
 
     setSyncingId(integration.id);
     await new Promise((resolve) => window.setTimeout(resolve, 850));
@@ -123,6 +128,7 @@ export function IntegrationsClient() {
   }
 
   function toggleConnection(integration: DemoIntegration) {
+    if (!plan) openDeployGate();
     const current = connections[integration.id];
 
     if (current === "not_connected") {
@@ -188,6 +194,7 @@ export function IntegrationsClient() {
       return;
     }
 
+    if (!plan) openDeployGate();
     setLinkedKeys((current) => [...fresh, ...current]);
     setToast({
       tone: "success",
@@ -208,7 +215,7 @@ export function IntegrationsClient() {
           return (
             <section
               key={integration.id}
-              className="relative overflow-hidden rounded-2xl border border-border bg-card/50 p-5"
+              className="nf-work-card relative overflow-hidden rounded-2xl border border-border bg-card/50 p-5"
             >
               <div className="relative flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-center gap-3">

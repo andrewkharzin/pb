@@ -7,6 +7,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import Image from "next/image";
+import { DeviceShot, ProductShot } from "./product-shot";
+import { shotKind } from "@/lib/demo/shot-kind";
 import Link from "next/link";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
@@ -163,8 +165,8 @@ export function DemoPortfolioPage({
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:64px_64px] opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_76%)]"
           />
-          <div className="relative mx-auto grid max-w-6xl gap-12 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-14 lg:py-24">
-            <div>
+          <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:py-24">
+            <div className="min-w-0 lg:col-span-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-medium text-muted-foreground">
                 <span className={cn("size-2 rounded-full", a.dot)} />
                 {portfolio.availability}
@@ -215,14 +217,14 @@ export function DemoPortfolioPage({
               </dl>
             </div>
 
-            <figure className="relative">
+            <figure className="relative min-w-0">
               <div
                 className={cn(
                   "rounded-[32px] border bg-card/70 p-2.5 shadow-[0_30px_70px_-52px_color-mix(in_oklab,var(--foreground)_35%,transparent)] sm:p-3",
                   a.border,
                 )}
               >
-                <div className="overflow-hidden rounded-[24px] border border-border/60 bg-[#eaf1f8]">
+                <div className="overflow-hidden rounded-[24px] border border-border/60 bg-muted">
                   <Image
                     src={portfolio.heroImage}
                     alt={portfolio.heroAlt}
@@ -240,6 +242,12 @@ export function DemoPortfolioPage({
                   {caseCovers}
                 </span>
               </figcaption>
+            </figure>
+            <figure className="min-w-0">
+              <div className={cn("rounded-[32px] border bg-card/70 p-2.5 sm:p-3", a.border)}>
+                <DeviceShot device="laptop" kind={shotKind(portfolio.slug)} accent={portfolio.accent} className="rounded-[24px] border border-border/60" />
+              </div>
+              <figcaption className="mt-3 px-1 text-xs text-muted-foreground">Реальный интерфейс · сгенерирован из кода</figcaption>
             </figure>
           </div>
         </section>
@@ -318,12 +326,12 @@ export function DemoPortfolioPage({
                   <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
                     <figure
                       className={cn(
-                        "lg:col-span-7",
+                        "min-w-0 lg:col-span-7",
                         reversed && "lg:order-2",
                       )}
                     >
                       <div className="overflow-hidden rounded-[28px] border border-border/70 bg-card p-2.5 shadow-[0_24px_60px_-50px_color-mix(in_oklab,var(--foreground)_35%,transparent)]">
-                        <div className="overflow-hidden rounded-[20px] border border-border/60 bg-[#eaf1f8]">
+                        <div className="overflow-hidden rounded-[20px] border border-border/60 bg-muted">
                           <Image
                             src={item.image}
                             alt={item.imageAlt}
@@ -334,9 +342,11 @@ export function DemoPortfolioPage({
                           />
                         </div>
                       </div>
-                      <figcaption className="mt-3 px-1 text-xs text-muted-foreground">
+                      <p className="mt-3 px-1 text-xs text-muted-foreground">
                         {item.title} · изометрическое превью интерфейса
-                      </figcaption>
+                      </p>
+                      <ProductShot kind={shotKind(portfolio.slug, item.image)} accent={portfolio.accent} className="mt-6 rounded-2xl border border-border" />
+                      <figcaption className="mt-3 px-1 text-xs text-muted-foreground">Реальный интерфейс · сгенерирован из кода</figcaption>
                     </figure>
 
                     <div className={cn("lg:col-span-5", reversed && "lg:order-1")}>

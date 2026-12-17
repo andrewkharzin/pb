@@ -513,7 +513,64 @@ body {
   transform-origin: center;
 }
 
+@keyframes nf-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.nf-workspace > :not(script, style) {
+  min-width: 0;
+  animation: nf-page-in 320ms var(--ease-decelerate) backwards;
+}
+.nf-workspace > :nth-child(2) { animation-delay: 35ms; }
+.nf-workspace > :nth-child(n+3) { animation-delay: 70ms; }
+.nf-workspace-dialog {
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.nf-work-card:is(:hover, :focus-within) {
+  border-color: color-mix(in oklab, var(--primary) 40%, transparent);
+  box-shadow: 0 10px 24px -16px color-mix(in oklab, var(--primary) 35%, transparent);
+}
+@keyframes nf-node-in { from { opacity: 0; } }
+.nf-graph-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 160ms var(--ease-standard), opacity 160ms;
+  animation: nf-node-in 260ms ease-out backwards;
+}
+.nf-graph-node:hover { scale: 1.035; }
+
+/* Scope to sibling project view links, leaving sidebar navigation alone. */
+.nf-workspace :has(> a[href="/board"]):has(> a[href="/graph"]):has(> a[href="/timeline"]) > a {
+  position: relative;
+  transition: color 160ms, background-color 160ms;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 20% 0;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    opacity: 0;
+    transition: transform 180ms var(--ease-standard), opacity 180ms;
+  }
+  &[aria-current="page"]::after,
+  &[href="/board"]:is([data-view="/board"] a)::after,
+  &[href="/graph"]:is([data-view="/graph"] a)::after,
+  &[href="/timeline"]:is([data-view="/timeline"] a)::after {
+    transform: scaleX(1);
+    opacity: 1;
+    animation: nf-node-in 180ms ease-out;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .nf-workspace > *, .nf-graph-node, .nf-workspace a, .nf-workspace a::after,
+  .nf-workspace-dialog, .nf-workspace-dialog [data-slot="button"] {
+    animation: none !important;
+    transition: none !important;
+  }
+  .nf-graph-node:hover { scale: none; }
   .nf-wordmark::before,
   .nf-wordmark::after { content: none; animation: none; }
   .nf-mark-node, .nf-bar-in { animation: none !important; }

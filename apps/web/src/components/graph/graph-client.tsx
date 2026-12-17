@@ -31,6 +31,7 @@ import {
   type DemoNode,
 } from "@/lib/demo/data";
 import { useOnboarding } from "@/lib/onboarding/store";
+import { ContextBanner } from "@/components/onboarding/context-banner";
 import { cn } from "@/lib/utils";
 
 const relationColors: Record<DemoEdgeRelation, string> = {
@@ -218,6 +219,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
 
   return (
     <div className="space-y-4">
+      <ContextBanner />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
         <section className="overflow-hidden rounded-2xl border border-border bg-card/50">
           <div className="flex flex-col gap-3 border-b border-border p-3 sm:flex-row sm:items-center sm:justify-between">
@@ -370,7 +372,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
               </g>
 
               <g>
-                {nodes.map((node) => {
+                {nodes.map((node, index) => {
                   const position = positions[node.id];
                   if (!position) return null;
 
@@ -385,7 +387,8 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                       key={node.id}
                       transform={`translate(${position.x} ${position.y})`}
                       onClick={() => setSelectedId(node.id)}
-                      className="cursor-pointer transition-opacity"
+                      className="nf-graph-node cursor-pointer"
+                      style={{ animationDelay: `${Math.min(index, 10) * 24}ms` }}
                       opacity={focused ? 1 : 0.22}
                     >
                       {active && (
