@@ -420,7 +420,62 @@ body {
     0 18px 40px -28px color-mix(in oklab, var(--glow-color) 40%, transparent);
 }
 
+/* Landing v2 */
+.nf-landing {
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --ease-emphasis: cubic-bezier(0.2, 0, 0, 1);
+}
+
+.nf-landing :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.nf-feature::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid color-mix(in oklab, var(--primary) 40%, transparent);
+  box-shadow: 0 14px 36px -22px color-mix(in oklab, var(--glow-color) 32%, transparent);
+  opacity: 0;
+  transition: opacity 150ms var(--ease-standard);
+}
+
+.nf-feature:is(:hover, :focus-visible)::after { opacity: 1; }
+
+@keyframes nf-reveal {
+  from { opacity: 0; transform: translateY(24px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.nf-reveal { opacity: 0; }
+.nf-reveal-in {
+  animation: nf-reveal 400ms var(--ease-decelerate) var(--delay, 0ms) forwards;
+}
+.nf-reveal:focus-within { animation-duration: 0s; animation-delay: 0s; opacity: 1; }
+
+.nf-hairline-divider {
+  height: 1px;
+  background: linear-gradient(to right, currentColor, transparent);
+}
+
+@keyframes nf-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.nf-progress {
+  transform-origin: left;
+  animation: nf-progress 5s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .nf-reveal { animation: none; opacity: 1; }
+  .nf-progress { animation: none; display: none; }
+  .nf-feature::after, .nf-landing * { transition: none; }
   .auth-orb,
   .auth-graph-line path,
   .graph-edge-flow line,
