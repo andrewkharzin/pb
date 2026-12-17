@@ -1,7 +1,7 @@
 export function AuthBackground() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[#05070c]" />
+      <div className="absolute inset-0 bg-background" />
       <div className="auth-grid absolute inset-0" />
 
       <div className="auth-orb auth-orb-cyan absolute -left-40 top-[-10%] size-[34rem] rounded-full bg-cyan-400/20 blur-[120px]" />
@@ -9,7 +9,7 @@ export function AuthBackground() {
       <div className="auth-orb auth-orb-blue absolute bottom-[-20%] left-1/3 size-[26rem] rounded-full bg-blue-500/15 blur-[120px]" />
 
       <svg
-        className="absolute inset-0 h-full w-full opacity-35"
+        className="absolute inset-0 h-full w-full opacity-20 dark:opacity-35"
         viewBox="0 0 1200 900"
         fill="none"
         preserveAspectRatio="xMidYMid slice"
@@ -57,7 +57,7 @@ export function AuthBackground() {
         </g>
       </svg>
 
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(5,7,12,0.55)_70%,#05070c_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,color-mix(in_oklab,var(--background)_55%,transparent)_70%,var(--background)_100%)]" />
     </div>
   );
 }

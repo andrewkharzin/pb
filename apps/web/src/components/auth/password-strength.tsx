@@ -17,11 +17,11 @@ const checks = [
 ];
 
 const levels = [
-  { label: "Слишком простой", color: "bg-rose-400", text: "text-rose-300" },
-  { label: "Слабый", color: "bg-orange-400", text: "text-orange-300" },
-  { label: "Средний", color: "bg-amber-300", text: "text-amber-200" },
-  { label: "Хороший", color: "bg-cyan-300", text: "text-cyan-200" },
-  { label: "Надёжный", color: "bg-emerald-400", text: "text-emerald-300" },
+  { label: "Слишком простой", color: "bg-rose-400", text: "text-accent-rose" },
+  { label: "Слабый", color: "bg-orange-400", text: "text-accent-amber" },
+  { label: "Средний", color: "bg-amber-300", text: "text-accent-amber" },
+  { label: "Хороший", color: "bg-cyan-300", text: "text-accent-cyan" },
+  { label: "Надёжный", color: "bg-emerald-400", text: "text-accent-emerald" },
 ];
 
 export function PasswordStrength({ password }: PasswordStrengthProps) {
@@ -38,24 +38,24 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
             key={index}
             className={cn(
               "h-1 flex-1 rounded-full transition-colors duration-300",
-              index < score ? level.color : "bg-white/10",
+              index < score ? level.color : "bg-muted/60",
             )}
           />
         ))}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
         <span className={cn("font-medium", level.text)}>{level.label}</span>
-        <span className="text-slate-500">
+        <span className="text-muted-foreground">
           {checks.filter((check) => check.test(password)).length}/4 условий
         </span>
       </div>
-      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500">
+      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
         {checks.map((check) => {
           const passed = check.test(password);
           return (
             <span
               key={check.label}
-              className={cn(passed ? "text-slate-300" : "text-slate-500")}
+              className={cn(passed ? "text-foreground/90" : "text-muted-foreground")}
             >
               {passed ? "✓" : "•"} {check.label}
             </span>

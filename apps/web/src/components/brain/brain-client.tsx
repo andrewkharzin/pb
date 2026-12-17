@@ -427,22 +427,22 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
   return (
     <div className="grid gap-4 xl:grid-cols-[320px_minmax(0,1fr)]">
       <aside className="space-y-4">
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
+        <section className="rounded-2xl border border-border bg-card/50 p-4">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-xs font-medium text-white">
-              <Target className="size-3.5 text-cyan-300" />
+            <h2 className="flex items-center gap-2 text-xs font-medium text-foreground">
+              <Target className="size-3.5 text-accent-cyan" />
               Задача для разбора
             </h2>
-            <span className="text-[10px] text-slate-600">{tasks.length} задач</span>
+            <span className="text-[10px] text-muted-foreground/70">{tasks.length} задач</span>
           </div>
 
           <div className="relative mt-3">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
               value={taskQuery}
               onChange={(event) => setTaskQuery(event.target.value)}
               placeholder="Найти задачу…"
-              className="h-8 w-full rounded-lg border border-white/10 bg-white/[0.03] pl-8 pr-2.5 text-[11px] text-white outline-none placeholder:text-slate-600 focus:border-cyan-400/40"
+              className="h-8 w-full rounded-lg border border-border bg-muted/30 pl-8 pr-2.5 text-[11px] text-foreground outline-none placeholder:text-muted-foreground/70 focus:border-cyan-400/40"
             />
           </div>
 
@@ -463,11 +463,11 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                     "w-full rounded-xl border p-2.5 text-left transition",
                     active
                       ? "border-cyan-400/30 bg-cyan-400/[0.07]"
-                      : "border-transparent hover:border-white/[0.08] hover:bg-white/[0.03]",
+                      : "border-transparent hover:border-border hover:bg-muted/40",
                   )}
                 >
                   <div className="flex items-center gap-1.5">
-                    <span className="font-mono text-[9px] text-slate-500">
+                    <span className="font-mono text-[9px] text-muted-foreground">
                       {node.key}
                     </span>
                     <span
@@ -482,11 +482,11 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                               : "bg-slate-500",
                       )}
                     />
-                    <span className="text-[9px] text-slate-600">
+                    <span className="text-[9px] text-muted-foreground/70">
                       {statusLabels[node.status]}
                     </span>
                     {blocked && (
-                      <span className="ml-auto inline-flex items-center gap-0.5 text-[9px] text-rose-300">
+                      <span className="ml-auto inline-flex items-center gap-0.5 text-[9px] text-accent-rose">
                         <AlertTriangle className="size-2.5" />
                         blocked
                       </span>
@@ -495,7 +495,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                   <p
                     className={cn(
                       "mt-1 line-clamp-2 text-[11px] leading-4",
-                      active ? "text-white" : "text-slate-400",
+                      active ? "text-foreground" : "text-muted-foreground",
                     )}
                   >
                     {node.title}
@@ -506,13 +506,13 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4">
-          <h2 className="flex items-center gap-2 text-xs font-medium text-white">
-            <Layers className="size-3.5 text-violet-300" />
+        <section className="rounded-2xl border border-border bg-card/50 p-4">
+          <h2 className="flex items-center gap-2 text-xs font-medium text-foreground">
+            <Layers className="size-3.5 text-accent-violet" />
             Параметры контекста
           </h2>
 
-          <p className="mt-3 text-[10px] font-medium uppercase tracking-wider text-slate-600">
+          <p className="mt-3 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/70">
             Глубина подграфа
           </p>
           <div className="mt-1.5 grid grid-cols-2 gap-1.5">
@@ -524,8 +524,8 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                 className={cn(
                   "h-8 rounded-lg border text-[10px] transition",
                   depth === value
-                    ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-200"
-                    : "border-white/10 bg-white/[0.02] text-slate-500 hover:text-slate-300",
+                    ? "border-cyan-400/30 bg-cyan-400/10 text-accent-cyan"
+                    : "border-border bg-muted/20 text-muted-foreground hover:text-foreground",
                 )}
               >
                 {value === 1 ? "1 шаг" : "2 шага"}
@@ -533,7 +533,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
             ))}
           </div>
 
-          <p className="mt-4 text-[10px] font-medium uppercase tracking-wider text-slate-600">
+          <p className="mt-4 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/70">
             Модель
           </p>
           <div className="mt-1.5 grid grid-cols-2 gap-1.5">
@@ -544,18 +544,18 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                 "rounded-lg border px-2 py-2 text-left transition",
                 model === "fast"
                   ? "border-cyan-400/30 bg-cyan-400/[0.07]"
-                  : "border-white/10 bg-white/[0.02] hover:border-white/20",
+                  : "border-border bg-muted/20 hover:border-border",
               )}
             >
               <span
                 className={cn(
                   "block text-[10px] font-medium",
-                  model === "fast" ? "text-cyan-200" : "text-slate-300",
+                  model === "fast" ? "text-accent-cyan" : "text-foreground/90",
                 )}
               >
                 mini
               </span>
-              <span className="block text-[9px] text-slate-600">
+              <span className="block text-[9px] text-muted-foreground/70">
                 быстро и дёшево
               </span>
             </button>
@@ -566,18 +566,18 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                 "rounded-lg border px-2 py-2 text-left transition",
                 model === "deep"
                   ? "border-violet-400/30 bg-violet-400/[0.07]"
-                  : "border-white/10 bg-white/[0.02] hover:border-white/20",
+                  : "border-border bg-muted/20 hover:border-border",
               )}
             >
               <span
                 className={cn(
                   "block text-[10px] font-medium",
-                  model === "deep" ? "text-violet-200" : "text-slate-300",
+                  model === "deep" ? "text-accent-violet" : "text-foreground/90",
                 )}
               >
                 pro
               </span>
-              <span className="block text-[9px] text-slate-600">
+              <span className="block text-[9px] text-muted-foreground/70">
                 глубокий разбор
               </span>
             </button>
@@ -585,11 +585,11 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
         </section>
 
         <section className="rounded-2xl border border-emerald-400/15 bg-emerald-400/[0.03] p-4">
-          <h2 className="flex items-center gap-2 text-xs font-medium text-emerald-100">
-            <ShieldCheck className="size-3.5 text-emerald-300" />
+          <h2 className="flex items-center gap-2 text-xs font-medium text-accent-emerald">
+            <ShieldCheck className="size-3.5 text-accent-emerald" />
             Чего AI не может
           </h2>
-          <ul className="mt-3 space-y-2 text-[10px] leading-4 text-slate-400">
+          <ul className="mt-3 space-y-2 text-[10px] leading-4 text-muted-foreground">
             {[
               "Завершить задачу с открытым блокером",
               "Создать цикл в blocks или parent_id",
@@ -597,31 +597,31 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
               "Ответить без ссылки на доказательство",
             ].map((rule) => (
               <li key={rule} className="flex items-start gap-2">
-                <span className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-[8px] text-emerald-300">
+                <span className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-[8px] text-accent-emerald">
                   ✓
                 </span>
                 {rule}
               </li>
             ))}
           </ul>
-          <p className="mt-3 rounded-lg border border-white/[0.06] bg-black/20 px-2.5 py-2 font-mono text-[9px] leading-4 text-emerald-200/60">
+          <p className="mt-3 rounded-lg border border-border bg-background/40 px-2.5 py-2 font-mono text-[9px] leading-4 text-accent-emerald/60">
             pgflow + guardrails trigger
           </p>
         </section>
       </aside>
 
       <div className="min-w-0 space-y-4">
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025]">
-          <div className="flex flex-col gap-3 border-b border-white/[0.07] p-4 sm:flex-row sm:items-center sm:justify-between">
+        <section className="rounded-2xl border border-border bg-card/50">
+          <div className="flex flex-col gap-3 border-b border-border p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-medium text-white">
-                <Sparkles className="size-4 text-violet-300" />
+              <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
+                <Sparkles className="size-4 text-accent-violet" />
                 Контекстная капсула
-                <span className="rounded-full border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[9px] text-slate-400">
+                <span className="rounded-full border border-border bg-muted/30 px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
                   ~{tokens} токенов
                 </span>
               </h2>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-muted-foreground">
                 Компактный подграф вместо простыни из чатов и файлов
               </p>
             </div>
@@ -652,16 +652,16 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10px] transition",
                       active
-                        ? "border-cyan-400/25 bg-cyan-400/[0.08] text-cyan-100"
-                        : "border-white/[0.07] bg-white/[0.015] text-slate-600 line-through",
+                        ? "border-cyan-400/25 bg-cyan-400/[0.08] text-accent-cyan"
+                        : "border-border bg-muted/20 text-muted-foreground/70 line-through",
                     )}
                   >
                     <span
                       className={cn(
                         "flex size-3 items-center justify-center rounded-sm border",
                         active
-                          ? "border-cyan-300/50 bg-cyan-300/20 text-cyan-200"
-                          : "border-white/10",
+                          ? "border-cyan-300/50 bg-cyan-300/20 text-accent-cyan"
+                          : "border-border",
                       )}
                     >
                       {active && <Check className="size-2.5" />}
@@ -678,15 +678,15 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                 return (
                   <span
                     key={item.id}
-                    className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-white/[0.07] bg-white/[0.02] px-2.5 py-1.5 text-[10px]"
+                    className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-border bg-muted/20 px-2.5 py-1.5 text-[10px]"
                     title={item.title}
                   >
                     <span className={cn("size-1.5 shrink-0 rounded-full", tone.dot)} />
-                    <span className="shrink-0 font-mono text-slate-500">
+                    <span className="shrink-0 font-mono text-muted-foreground">
                       {item.key}
                     </span>
-                    <span className="truncate text-slate-300">{item.title}</span>
-                    <span className="shrink-0 text-[9px] text-slate-600">
+                    <span className="truncate text-foreground/90">{item.title}</span>
+                    <span className="shrink-0 text-[9px] text-muted-foreground/70">
                       {item.label}
                     </span>
                   </span>
@@ -694,7 +694,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
               })}
             </div>
 
-            <pre className="mt-4 max-h-[230px] overflow-auto rounded-xl border border-white/[0.07] bg-[#060a11] p-4 font-mono text-[10px] leading-5 text-slate-400">
+            <pre className="mt-4 max-h-[230px] overflow-auto rounded-xl border border-border bg-muted/30 p-4 font-mono text-[10px] leading-5 text-muted-foreground">
               {capsuleText}
             </pre>
 
@@ -703,7 +703,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                 type="button"
                 onClick={runAnalysis}
                 disabled={running}
-                className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-400 via-cyan-300 to-cyan-400 text-xs font-semibold text-slate-950 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-70"
+                className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-70"
               >
                 {running ? (
                   <>
@@ -720,11 +720,11 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
               <button
                 type="button"
                 onClick={copyCapsule}
-                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 text-xs text-slate-300 transition hover:border-cyan-400/30 hover:text-white"
+                className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border bg-muted/30 px-4 text-xs text-foreground/90 transition hover:border-cyan-400/30 hover:text-foreground"
               >
                 {copied ? (
                   <>
-                    <Check className="size-3.5 text-emerald-300" />
+                    <Check className="size-3.5 text-accent-emerald" />
                     Скопировано
                   </>
                 ) : (
@@ -743,31 +743,31 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
             className={cn(
               "rounded-2xl border p-5",
               result
-                ? "border-violet-400/20 bg-gradient-to-br from-violet-500/[0.06] to-cyan-400/[0.03]"
-                : "border-cyan-400/15 bg-cyan-400/[0.03]",
+                ? "border-border bg-card/60"
+                : "border-primary/20 bg-primary/[0.03]",
             )}
           >
             {running ? (
               <div className="space-y-3">
-                <div className="flex items-center gap-2 text-xs font-medium text-cyan-100">
-                  <Loader2 className="size-4 animate-spin text-cyan-300" />
+                <div className="flex items-center gap-2 text-xs font-medium text-accent-cyan">
+                  <Loader2 className="size-4 animate-spin text-accent-cyan" />
                   Модель читает {contextItems.length} источников и проверяет
                   guardrails…
                 </div>
                 <div className="space-y-2">
-                  <div className="h-2 w-3/4 animate-pulse rounded-full bg-white/10" />
-                  <div className="h-2 w-full animate-pulse rounded-full bg-white/[0.07]" />
-                  <div className="h-2 w-5/6 animate-pulse rounded-full bg-white/[0.07]" />
+                  <div className="h-2 w-3/4 animate-pulse rounded-full bg-muted/60" />
+                  <div className="h-2 w-full animate-pulse rounded-full bg-muted/50" />
+                  <div className="h-2 w-5/6 animate-pulse rounded-full bg-muted/50" />
                 </div>
-                <p className="font-mono text-[10px] text-slate-600">
+                <p className="font-mono text-[10px] text-muted-foreground/70">
                   kind: analyze_task · tokens_in: ~{tokens} · depth: {depth}
                 </p>
               </div>
             ) : result ? (
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="flex items-center gap-2 text-sm font-medium text-white">
-                    <BrainCircuit className="size-4 text-violet-300" />
+                  <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
+                    <BrainCircuit className="size-4 text-accent-violet" />
                     {result.data.title}
                   </h2>
                   <div className="flex flex-wrap gap-1.5">
@@ -779,7 +779,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                   </div>
                 </div>
 
-                <p className="mt-3 text-xs leading-5 text-slate-300">
+                <p className="mt-3 text-xs leading-5 text-foreground/90">
                   {result.data.summary}
                 </p>
 
@@ -787,8 +787,8 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                   className={cn(
                     "mt-4 flex items-start gap-2.5 rounded-xl border p-3 text-[11px] leading-5",
                     result.data.risk.startsWith("Задача заблокирована")
-                      ? "border-rose-400/20 bg-rose-400/[0.05] text-rose-100/80"
-                      : "border-amber-400/20 bg-amber-400/[0.05] text-amber-100/80",
+                      ? "border-rose-400/20 bg-rose-400/[0.05] text-accent-rose/80"
+                      : "border-amber-400/20 bg-amber-400/[0.05] text-accent-amber/80",
                   )}
                 >
                   <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
@@ -800,16 +800,16 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
 
                 <div className="mt-4 grid gap-3 lg:grid-cols-[1fr_auto]">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                       Предлагаемые шаги
                     </p>
                     <ol className="mt-2 space-y-2">
                       {result.data.actions.map((action, index) => (
                         <li
                           key={action}
-                          className="flex items-start gap-2.5 text-[11px] leading-5 text-slate-300"
+                          className="flex items-start gap-2.5 text-[11px] leading-5 text-foreground/90"
                         >
-                          <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-violet-400/25 bg-violet-400/10 font-mono text-[8px] text-violet-200">
+                          <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-violet-400/25 bg-violet-400/10 font-mono text-[8px] text-accent-violet">
                             {index + 1}
                           </span>
                           {action}
@@ -818,21 +818,21 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                     </ol>
                   </div>
 
-                  <div className="rounded-xl border border-white/[0.07] bg-black/20 p-3 lg:min-w-[180px]">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">
+                  <div className="rounded-xl border border-border bg-background/40 p-3 lg:min-w-[180px]">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
                       Доказательства
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {Array.from(new Set(result.data.evidence)).map((key) => (
                         <span
                           key={key}
-                          className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-[9px] text-cyan-200"
+                          className="rounded-md border border-border bg-muted/30 px-2 py-1 font-mono text-[9px] text-accent-cyan"
                         >
                           {key}
                         </span>
                       ))}
                     </div>
-                    <p className="mt-3 text-[9px] leading-4 text-slate-600">
+                    <p className="mt-3 text-[9px] leading-4 text-muted-foreground/70">
                       Каждый вывод опирается на узел графа, а не на фантазию
                       модели.
                     </p>
@@ -843,16 +843,16 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
           </section>
         )}
 
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+        <section className="rounded-2xl border border-border bg-card/50 p-5">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-sm font-medium text-white">
-              <Clock className="size-4 text-cyan-300" />
+            <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
+              <Clock className="size-4 text-accent-cyan" />
               AI-прогоны
-              <span className="font-mono text-[10px] text-slate-600">
+              <span className="font-mono text-[10px] text-muted-foreground/70">
                 {runs.length}
               </span>
             </h2>
-            <span className="hidden text-[10px] text-slate-600 sm:inline">
+            <span className="hidden text-[10px] text-muted-foreground/70 sm:inline">
               input_context → pgflow → ai_runs
             </span>
           </div>
@@ -861,17 +861,17 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
             {runs.map((run) => (
               <div
                 key={run.id}
-                className="flex flex-col gap-2 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 sm:flex-row sm:items-center"
+                className="flex flex-col gap-2 rounded-xl border border-border bg-muted/20 p-3 sm:flex-row sm:items-center"
               >
                 <div className="flex min-w-0 flex-1 items-center gap-3">
                   <span
                     className={cn(
                       "flex size-8 shrink-0 items-center justify-center rounded-lg border",
                       run.status === "running"
-                        ? "border-amber-400/20 bg-amber-400/10 text-amber-300"
+                        ? "border-amber-400/20 bg-amber-400/10 text-accent-amber"
                         : run.status === "failed"
-                          ? "border-rose-400/20 bg-rose-400/10 text-rose-300"
-                          : "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
+                          ? "border-rose-400/20 bg-rose-400/10 text-accent-rose"
+                          : "border-emerald-400/20 bg-emerald-400/10 text-accent-emerald",
                     )}
                   >
                     {run.status === "running" ? (
@@ -884,27 +884,27 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <p className="text-xs font-medium text-slate-200">
+                      <p className="text-xs font-medium text-foreground">
                         {run.label}
                       </p>
-                      <span className="font-mono text-[9px] text-slate-600">
+                      <span className="font-mono text-[9px] text-muted-foreground/70">
                         {run.kind}
                       </span>
                     </div>
-                    <p className="mt-0.5 truncate text-[10px] text-slate-500">
+                    <p className="mt-0.5 truncate text-[10px] text-muted-foreground">
                       {run.taskKey} · {run.model} · {run.time}
                       {run.status === "succeeded" &&
                         ` · ${run.tokensIn.toLocaleString("ru-RU")} in / ${run.tokensOut.toLocaleString("ru-RU")} out · $${run.costUsd}`}
                     </p>
                     {run.error && (
-                      <p className="mt-1 text-[10px] text-rose-300">
+                      <p className="mt-1 text-[10px] text-accent-rose">
                         {run.error}
                       </p>
                     )}
                     {run.status === "running" && run.progress != null && (
-                      <div className="mt-2 h-1 overflow-hidden rounded-full bg-white/10">
+                      <div className="mt-2 h-1 overflow-hidden rounded-full bg-muted/60">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-amber-300 to-cyan-300"
+                          className="h-full rounded-full bg-primary"
                           style={{ width: `${run.progress}%` }}
                         />
                       </div>

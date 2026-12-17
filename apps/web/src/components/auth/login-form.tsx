@@ -35,7 +35,7 @@ export function LoginForm({ notice, error, next }: LoginFormProps) {
 
       <Field label="Email" htmlFor="email" error={emailError}>
         <div className="relative">
-          <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+          <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             id="email"
             name="email"
@@ -67,14 +67,14 @@ export function LoginForm({ notice, error, next }: LoginFormProps) {
         />
       </Field>
 
-      <div className="flex items-center justify-between text-xs text-slate-500">
+      <div className="flex items-center justify-between text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="size-3.5" />
           Защищено Supabase Auth
         </span>
         <Link
           href="/register"
-          className="font-medium text-slate-300 transition hover:text-cyan-300"
+          className="font-medium text-foreground/90 transition hover:text-accent-cyan"
         >
           Создать аккаунт
         </Link>

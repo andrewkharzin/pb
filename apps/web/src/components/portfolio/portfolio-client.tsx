@@ -114,10 +114,10 @@ export function PortfolioClient() {
   return (
     <div className="grid gap-4 xl:grid-cols-[340px_minmax(0,1fr)]">
       <aside className="space-y-4">
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+        <section className="rounded-2xl border border-border bg-card/50 p-5">
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-xs font-medium text-white">
-              <Sparkles className="size-3.5 text-emerald-300" />
+            <h2 className="flex items-center gap-2 text-xs font-medium text-foreground">
+              <Sparkles className="size-3.5 text-accent-emerald" />
               Готовность портфолио
             </h2>
             <Badge variant="emerald">82%</Badge>
@@ -127,18 +127,18 @@ export function PortfolioClient() {
             <div
               className="relative size-24 shrink-0 rounded-full p-[5px]"
               style={{
-                background: `conic-gradient(#34d399 ${demoPortfolio.readiness * 3.6}deg, rgba(255,255,255,0.07) 0deg)`,
+                background: `conic-gradient(var(--accent-emerald) ${demoPortfolio.readiness * 3.6}deg, var(--muted) 0deg)`,
               }}
             >
-              <div className="flex size-full flex-col items-center justify-center rounded-full bg-[#0a0f18]">
-                <span className="text-xl font-semibold text-white">
+              <div className="flex size-full flex-col items-center justify-center rounded-full bg-card">
+                <span className="text-xl font-semibold tabular-nums text-foreground">
                   {demoPortfolio.readiness}%
                 </span>
-                <span className="text-[8px] text-slate-500">evidence</span>
+                <span className="text-[8px] text-muted-foreground/70">evidence</span>
               </div>
             </div>
-            <div className="min-w-0 text-[11px] leading-5 text-slate-400">
-              <p className="font-medium text-slate-200">
+            <div className="min-w-0 text-[11px] leading-5 text-muted-foreground">
+              <p className="font-medium text-foreground">
                 Почти готово к публикации
               </p>
               <p className="mt-1">
@@ -160,8 +160,8 @@ export function PortfolioClient() {
                   className={cn(
                     "flex size-4 shrink-0 items-center justify-center rounded-full border",
                     row.done
-                      ? "border-emerald-400/30 bg-emerald-400/15 text-emerald-300"
-                      : "border-amber-400/25 bg-amber-400/10 text-amber-300",
+                      ? "border-emerald-400/30 bg-emerald-400/15 text-accent-emerald"
+                      : "border-amber-400/25 bg-amber-400/10 text-accent-amber",
                   )}
                 >
                   {row.done ? (
@@ -170,8 +170,8 @@ export function PortfolioClient() {
                     <span className="text-[8px]">!</span>
                   )}
                 </span>
-                <span className="flex-1 text-slate-400">{row.label}</span>
-                <span className="font-mono text-[10px] text-slate-500">
+                <span className="flex-1 text-muted-foreground">{row.label}</span>
+                <span className="font-mono text-[10px] tabular-nums text-muted-foreground/70">
                   {row.value}/{row.total}
                 </span>
               </div>
@@ -179,9 +179,9 @@ export function PortfolioClient() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
-          <h2 className="flex items-center gap-2 text-xs font-medium text-white">
-            <Palette className="size-3.5 text-violet-300" />
+        <section className="rounded-2xl border border-border bg-card/50 p-5">
+          <h2 className="flex items-center gap-2 text-xs font-medium text-foreground">
+            <Palette className="size-3.5 text-accent-violet" />
             Тема страницы
           </h2>
           <div className="mt-3 grid grid-cols-3 gap-2">
@@ -193,13 +193,13 @@ export function PortfolioClient() {
                 className={cn(
                   "rounded-xl border p-2 text-left transition",
                   theme === key
-                    ? "border-cyan-400/35 bg-cyan-400/[0.07]"
-                    : "border-white/[0.07] bg-white/[0.015] hover:border-white/20",
+                    ? "border-primary/40 bg-primary/[0.06]"
+                    : "border-border bg-muted/20 hover:border-primary/25",
                 )}
               >
                 <span
                   className={cn(
-                    "block h-8 rounded-lg border border-white/10 bg-gradient-to-br",
+                    "block h-8 rounded-lg border border-border/60 bg-gradient-to-br",
                     key === "midnight" && "from-[#0b1628] to-[#1a0f2e]",
                     key === "paper" && "from-[#f3efe6] to-[#d9d0bf]",
                     key === "terminal" && "from-[#04140a] to-[#0b2a16]",
@@ -208,7 +208,7 @@ export function PortfolioClient() {
                 <span
                   className={cn(
                     "mt-1.5 block text-[10px]",
-                    theme === key ? "text-cyan-200" : "text-slate-400",
+                    theme === key ? "text-accent-cyan" : "text-muted-foreground",
                   )}
                 >
                   {themes[key].label}
@@ -218,9 +218,9 @@ export function PortfolioClient() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-violet-400/15 bg-violet-400/[0.03] p-5">
-          <h2 className="flex items-center gap-2 text-xs font-medium text-violet-100">
-            <WandSparkles className="size-3.5 text-violet-300" />
+        <section className="rounded-2xl border border-border bg-card/50 p-5">
+          <h2 className="flex items-center gap-2 text-xs font-medium text-accent-violet">
+            <WandSparkles className="size-3.5 text-accent-violet" />
             Portfolio Forge DAG
           </h2>
           <div className="mt-3 space-y-1.5">
@@ -236,10 +236,10 @@ export function PortfolioClient() {
                     className={cn(
                       "flex size-3.5 items-center justify-center rounded-full border",
                       done
-                        ? "border-emerald-400/30 bg-emerald-400/15 text-emerald-300"
+                        ? "border-emerald-400/30 bg-emerald-400/15 text-accent-emerald"
                         : active
-                          ? "border-cyan-400/30 bg-cyan-400/10 text-cyan-300"
-                          : "border-white/10 text-slate-600",
+                          ? "border-primary/30 bg-primary/10 text-accent-cyan"
+                          : "border-border text-muted-foreground/40",
                     )}
                   >
                     {done ? (
@@ -251,7 +251,9 @@ export function PortfolioClient() {
                   <span
                     className={cn(
                       "font-mono",
-                      done || active ? "text-slate-300" : "text-slate-600",
+                      done || active
+                        ? "text-foreground/90"
+                        : "text-muted-foreground/40",
                     )}
                   >
                     {dagStep}
@@ -263,13 +265,13 @@ export function PortfolioClient() {
           <Progress
             className="mt-3"
             value={(step / dagSteps.length) * 100}
-            barClassName="from-violet-400 to-cyan-300"
+            barClassName="bg-accent-violet"
           />
           <button
             type="button"
             onClick={regenerate}
             disabled={generating}
-            className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-400 to-cyan-300 text-[11px] font-semibold text-slate-950 transition hover:brightness-110 disabled:opacity-70"
+            className="mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-primary text-[11px] font-semibold text-primary-foreground transition hover:bg-primary/90 disabled:opacity-70"
           >
             {generating ? (
               <>
@@ -284,16 +286,16 @@ export function PortfolioClient() {
             )}
           </button>
           {justForged && (
-            <p className="mt-2 flex items-center gap-1.5 text-[10px] text-emerald-300">
+            <p className="mt-2 flex items-center gap-1.5 text-[10px] text-accent-emerald">
               <CheckCircle2 className="size-3" />
               Черновик пересобран из 6 узлов графа
             </p>
           )}
         </section>
 
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
-          <h2 className="flex items-center gap-2 text-xs font-medium text-white">
-            <Layers className="size-3.5 text-cyan-300" />
+        <section className="rounded-2xl border border-border bg-card/50 p-5">
+          <h2 className="flex items-center gap-2 text-xs font-medium text-foreground">
+            <Layers className="size-3.5 text-accent-cyan" />
             Доказательства
           </h2>
           <div className="mt-3 space-y-2">
@@ -302,18 +304,18 @@ export function PortfolioClient() {
               return (
                 <div
                   key={item.key}
-                  className="flex items-center gap-2.5 rounded-lg border border-white/[0.05] bg-white/[0.015] px-2.5 py-2"
+                  className="flex items-center gap-2.5 rounded-lg border border-border bg-muted/20 px-2.5 py-2"
                 >
-                  <Icon className="size-3 shrink-0 text-slate-500" />
+                  <Icon className="size-3 shrink-0 text-muted-foreground/70" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[10px] text-slate-300">
+                    <p className="truncate text-[10px] text-foreground/85">
                       {item.label}
                     </p>
-                    <p className="font-mono text-[9px] text-slate-600">
+                    <p className="font-mono text-[9px] text-muted-foreground/60">
                       {item.key}
                     </p>
                   </div>
-                  <CheckCircle2 className="size-3 shrink-0 text-emerald-400/70" />
+                  <CheckCircle2 className="size-3 shrink-0 text-accent-emerald/70" />
                 </div>
               );
             })}
@@ -322,14 +324,14 @@ export function PortfolioClient() {
       </aside>
 
       <div className="min-w-0 space-y-4">
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-4 sm:p-5">
+        <section className="rounded-2xl border border-border bg-card/50 p-4 sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-medium text-white">
-                <Rocket className="size-4 text-emerald-300" />
+              <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
+                <Rocket className="size-4 text-accent-emerald" />
                 Живой предпросмотр
               </h2>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-muted-foreground">
                 Каждый блок ссылается на узел графа. Опубликованная страница
                 доступна anon только по RLS-политике.
               </p>
@@ -341,18 +343,18 @@ export function PortfolioClient() {
                 className={cn(
                   "inline-flex h-9 items-center gap-2 rounded-lg border px-3.5 text-xs font-medium transition",
                   published
-                    ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200 hover:bg-emerald-400/15"
-                    : "border-white/10 bg-white/[0.03] text-slate-300 hover:border-emerald-400/30 hover:text-white",
+                    ? "border-emerald-400/30 bg-emerald-400/10 text-accent-emerald hover:bg-emerald-400/15"
+                    : "border-border bg-muted/20 text-foreground/85 hover:border-emerald-400/30 hover:text-foreground",
                 )}
               >
                 {published ? (
                   <>
-                    <Globe className="size-3.5 text-emerald-300" />
+                    <Globe className="size-3.5 text-accent-emerald" />
                     Опубликовано
                   </>
                 ) : (
                   <>
-                    <Lock className="size-3.5 text-slate-500" />
+                    <Lock className="size-3.5 text-muted-foreground" />
                     Опубликовать
                   </>
                 )}
@@ -365,7 +367,7 @@ export function PortfolioClient() {
                   );
                 }}
                 title="Скопировать публичный URL"
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-xs text-slate-400 transition hover:border-cyan-400/30 hover:text-white"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-muted/20 px-3 text-xs text-muted-foreground transition hover:border-primary/30 hover:text-foreground"
               >
                 <Copy className="size-3" />
                 URL
@@ -374,16 +376,16 @@ export function PortfolioClient() {
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2 text-[10px]">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-slate-400">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/20 px-2.5 py-1 font-mono text-muted-foreground">
               <span
                 className={cn(
                   "size-1.5 rounded-full",
-                  published ? "bg-emerald-300" : "bg-amber-300",
+                  published ? "bg-emerald-400" : "bg-amber-400",
                 )}
               />
               {demoPortfolio.url}
             </span>
-            <span className="text-slate-600">
+            <span className="text-muted-foreground/70">
               {published
                 ? "публичная страница · portfolio_pages.status = published"
                 : "черновик · виден только владельцу"}
@@ -393,7 +395,7 @@ export function PortfolioClient() {
 
         <section
           className={cn(
-            "overflow-hidden rounded-2xl border border-white/[0.08]",
+            "overflow-hidden rounded-2xl border border-border",
             themeConfig.page,
           )}
         >

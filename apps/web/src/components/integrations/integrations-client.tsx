@@ -32,23 +32,23 @@ type ConnectionStatus = DemoIntegration["status"];
 
 const accentClasses = {
   cyan: {
-    icon: "border-cyan-400/20 bg-cyan-400/10 text-cyan-300",
+    icon: "border-cyan-400/20 bg-cyan-400/10 text-accent-cyan",
     glow: "bg-cyan-400/10",
   },
   violet: {
-    icon: "border-violet-400/20 bg-violet-400/10 text-violet-300",
+    icon: "border-violet-400/20 bg-violet-400/10 text-accent-violet",
     glow: "bg-violet-500/10",
   },
   amber: {
-    icon: "border-amber-400/20 bg-amber-400/10 text-amber-300",
+    icon: "border-amber-400/20 bg-amber-400/10 text-accent-amber",
     glow: "bg-amber-400/10",
   },
 };
 
 const deliveryStatusStyles = {
-  processed: "border-emerald-400/20 bg-emerald-400/10 text-emerald-200",
-  ignored: "border-slate-400/20 bg-slate-400/10 text-slate-300",
-  failed: "border-rose-400/20 bg-rose-400/10 text-rose-200",
+  processed: "border-emerald-400/20 bg-emerald-400/10 text-accent-emerald",
+  ignored: "border-slate-400/20 bg-slate-400/10 text-foreground/90",
+  failed: "border-rose-400/20 bg-rose-400/10 text-accent-rose",
 };
 
 const initialLastSync: Record<string, string> = {
@@ -208,14 +208,8 @@ export function IntegrationsClient() {
           return (
             <section
               key={integration.id}
-              className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5"
+              className="relative overflow-hidden rounded-2xl border border-border bg-card/50 p-5"
             >
-              <div
-                className={cn(
-                  "pointer-events-none absolute -right-12 -top-12 size-36 rounded-full blur-3xl",
-                  accent.glow,
-                )}
-              />
               <div className="relative flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span
@@ -227,10 +221,10 @@ export function IntegrationsClient() {
                     <GitBranch className="size-4" />
                   </span>
                   <div>
-                    <h2 className="text-sm font-medium text-white">
+                    <h2 className="text-sm font-medium text-foreground">
                       {integration.provider}
                     </h2>
-                    <p className="font-mono text-[10px] text-slate-500">
+                    <p className="font-mono text-[10px] text-muted-foreground">
                       {isConnected || isPaused
                         ? integration.repo
                         : "Не подключён"}
@@ -261,24 +255,24 @@ export function IntegrationsClient() {
               </div>
 
               <div className="relative mt-4 grid grid-cols-2 gap-2 text-[10px]">
-                <div className="rounded-lg border border-white/[0.06] bg-white/[0.015] px-2.5 py-2">
-                  <p className="text-slate-600">Ветка</p>
-                  <p className="mt-0.5 font-mono text-slate-300">
+                <div className="rounded-lg border border-border bg-muted/20 px-2.5 py-2">
+                  <p className="text-muted-foreground/70">Ветка</p>
+                  <p className="mt-0.5 font-mono text-foreground/90">
                     {isConnected || isPaused ? integration.branch : "—"}
                   </p>
                 </div>
-                <div className="rounded-lg border border-white/[0.06] bg-white/[0.015] px-2.5 py-2">
-                  <p className="text-slate-600">Вебхуки</p>
-                  <p className="mt-0.5 font-mono text-slate-300">
+                <div className="rounded-lg border border-border bg-muted/20 px-2.5 py-2">
+                  <p className="text-muted-foreground/70">Вебхуки</p>
+                  <p className="mt-0.5 font-mono text-foreground/90">
                     {isConnected || isPaused ? integration.webhooks : 0}
                   </p>
                 </div>
-                <div className="col-span-2 rounded-lg border border-white/[0.06] bg-white/[0.015] px-2.5 py-2">
-                  <p className="flex items-center gap-1.5 text-slate-600">
+                <div className="col-span-2 rounded-lg border border-border bg-muted/20 px-2.5 py-2">
+                  <p className="flex items-center gap-1.5 text-muted-foreground/70">
                     <Clock className="size-2.5" />
                     Последняя синхронизация
                   </p>
-                  <p className="mt-0.5 text-slate-300">
+                  <p className="mt-0.5 text-foreground/90">
                     {lastSync[integration.id] ?? "—"}
                   </p>
                 </div>
@@ -291,7 +285,7 @@ export function IntegrationsClient() {
                       type="button"
                       onClick={() => syncIntegration(integration)}
                       disabled={syncing}
-                      className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] text-[10px] text-slate-300 transition hover:border-cyan-400/30 hover:text-white disabled:opacity-60"
+                      className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-lg border border-border bg-muted/30 text-[10px] text-foreground/90 transition hover:border-cyan-400/30 hover:text-foreground disabled:opacity-60"
                     >
                       {syncing ? (
                         <Loader2 className="size-3 animate-spin" />
@@ -303,7 +297,7 @@ export function IntegrationsClient() {
                     <button
                       type="button"
                       onClick={() => toggleConnection(integration)}
-                      className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-[10px] text-slate-400 transition hover:border-white/20 hover:text-white"
+                      className="inline-flex h-8 items-center justify-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3 text-[10px] text-muted-foreground transition hover:border-border hover:text-foreground"
                     >
                       {isConnected ? (
                         <>
@@ -322,10 +316,10 @@ export function IntegrationsClient() {
                         type="button"
                         onClick={() => copyWebhook(integration)}
                         title="Скопировать URL webhook"
-                        className="inline-flex size-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-slate-400 transition hover:border-cyan-400/30 hover:text-cyan-300"
+                        className="inline-flex size-8 items-center justify-center rounded-lg border border-border bg-muted/30 text-muted-foreground transition hover:border-cyan-400/30 hover:text-accent-cyan"
                       >
                         {copiedId === integration.id ? (
-                          <Check className="size-3 text-emerald-300" />
+                          <Check className="size-3 text-accent-emerald" />
                         ) : (
                           <Copy className="size-3" />
                         )}
@@ -336,7 +330,7 @@ export function IntegrationsClient() {
                   <button
                     type="button"
                     onClick={() => toggleConnection(integration)}
-                    className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-300 to-blue-400 text-[10px] font-semibold text-slate-950 transition hover:brightness-110"
+                    className="inline-flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-primary text-[10px] font-semibold text-primary-foreground transition hover:bg-primary/90"
                   >
                     <Play className="size-3" />
                     Подключить {integration.provider}
@@ -349,14 +343,14 @@ export function IntegrationsClient() {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+        <section className="rounded-2xl border border-border bg-card/50 p-5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-medium text-white">
-                <Link2 className="size-4 text-cyan-300" />
+              <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
+                <Link2 className="size-4 text-accent-cyan" />
                 Autolink playground
               </h2>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-muted-foreground">
                 Вставьте сообщение коммита или название ветки — ключ задачи
                 найдётся автоматически.
               </p>
@@ -368,15 +362,15 @@ export function IntegrationsClient() {
             value={webhookText}
             onChange={(event) => setWebhookText(event.target.value)}
             placeholder="feat: ... BRAIN-27"
-            className="mt-4 h-10 w-full rounded-xl border border-white/10 bg-[#060a11] px-3 font-mono text-[11px] text-slate-200 outline-none transition placeholder:text-slate-600 focus:border-cyan-400/40"
+            className="mt-4 h-10 w-full rounded-xl border border-border bg-muted/30 px-3 font-mono text-[11px] text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary/40"
           />
 
-          <div className="mt-3 min-h-[96px] rounded-xl border border-white/[0.06] bg-white/[0.015] p-3">
+          <div className="mt-3 min-h-[96px] rounded-xl border border-border bg-muted/20 p-3">
             {detectedKeys.length === 0 ? (
-              <p className="flex items-center gap-2 text-[11px] text-slate-500">
-                <Webhook className="size-3.5 text-slate-600" />
+              <p className="flex items-center gap-2 text-[11px] text-muted-foreground">
+                <Webhook className="size-3.5 text-muted-foreground/70" />
                 Ключ задачи не найден. Вебхук сохранит доставку со статусом{" "}
-                <span className="font-mono text-slate-400">ignored</span>.
+                <span className="font-mono text-muted-foreground">ignored</span>.
               </p>
             ) : (
               <div className="space-y-2">
@@ -390,16 +384,16 @@ export function IntegrationsClient() {
                         : "border-rose-400/20 bg-rose-400/[0.04]",
                     )}
                   >
-                    <span className="font-mono text-[10px] text-cyan-200">
+                    <span className="font-mono text-[10px] text-accent-cyan">
                       {key}
                     </span>
                     {node ? (
                       <>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[11px] text-slate-200">
+                          <p className="truncate text-[11px] text-foreground">
                             {node.title}
                           </p>
-                          <p className="text-[9px] text-slate-500">
+                          <p className="text-[9px] text-muted-foreground">
                             {statusLabels[node.status]}
                           </p>
                         </div>
@@ -414,7 +408,7 @@ export function IntegrationsClient() {
                         )}
                       </>
                     ) : (
-                      <p className="flex-1 text-[10px] text-rose-200/80">
+                      <p className="flex-1 text-[10px] text-accent-rose/80">
                         Задача с таким ключом не найдена в проекте BRAIN
                       </p>
                     )}
@@ -425,16 +419,16 @@ export function IntegrationsClient() {
           </div>
 
           <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-[10px] text-slate-500">
+            <p className="text-[10px] text-muted-foreground">
               Найдено: {detectedKeys.length} · привязано в demo:{" "}
-              <span className="font-mono text-slate-300">
+              <span className="font-mono text-foreground/90">
                 {linkedKeys.join(", ") || "—"}
               </span>
             </p>
             <button
               type="button"
               onClick={attachLinks}
-              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-300 to-blue-400 px-4 text-[11px] font-semibold text-slate-950 transition hover:brightness-110"
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-[11px] font-semibold text-primary-foreground transition hover:bg-primary/90"
             >
               <GitCommitHorizontal className="size-3.5" />
               Создать git_link
@@ -442,14 +436,14 @@ export function IntegrationsClient() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+        <section className="rounded-2xl border border-border bg-card/50 p-5">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="flex items-center gap-2 text-sm font-medium text-white">
-                <Webhook className="size-4 text-violet-300" />
+              <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
+                <Webhook className="size-4 text-accent-violet" />
                 Webhook deliveries
               </h2>
-              <p className="mt-1 text-[11px] text-slate-500">
+              <p className="mt-1 text-[11px] text-muted-foreground">
                 Идемпотентность по{" "}
                 <span className="font-mono">unique(provider, delivery_id)</span>
               </p>
@@ -464,26 +458,26 @@ export function IntegrationsClient() {
             {demoDeliveries.map((delivery) => (
               <div
                 key={delivery.id}
-                className="flex items-start gap-3 rounded-xl border border-white/[0.06] bg-white/[0.015] p-3"
+                className="flex items-start gap-3 rounded-xl border border-border bg-muted/20 p-3"
               >
-                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03]">
-                  <GitCommitHorizontal className="size-3 text-slate-400" />
+                <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/30">
+                  <GitCommitHorizontal className="size-3 text-muted-foreground" />
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="text-[11px] font-medium text-slate-200">
+                    <span className="text-[11px] font-medium text-foreground">
                       {delivery.provider}
                     </span>
-                    <span className="font-mono text-[9px] text-slate-500">
+                    <span className="font-mono text-[9px] text-muted-foreground">
                       {delivery.event}
                     </span>
                     {delivery.taskKey && (
-                      <span className="font-mono text-[9px] text-cyan-300">
+                      <span className="font-mono text-[9px] text-accent-cyan">
                         {delivery.taskKey}
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 truncate font-mono text-[10px] text-slate-500">
+                  <p className="mt-1 truncate font-mono text-[10px] text-muted-foreground">
                     {delivery.detail}
                   </p>
                 </div>
@@ -496,7 +490,7 @@ export function IntegrationsClient() {
                   >
                     {delivery.status}
                   </span>
-                  <span className="text-[9px] text-slate-600">
+                  <span className="text-[9px] text-muted-foreground/70">
                     {delivery.time}
                   </span>
                 </div>
@@ -506,10 +500,10 @@ export function IntegrationsClient() {
         </section>
       </div>
 
-      <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-400/15 bg-emerald-400/[0.03] p-4 text-[11px] leading-5 text-emerald-100/70">
-        <ShieldCheck className="mt-0.5 size-4 shrink-0 text-emerald-300" />
+      <div className="flex items-start gap-2.5 rounded-2xl border border-emerald-400/15 bg-emerald-400/[0.03] p-4 text-[11px] leading-5 text-accent-emerald/70">
+        <ShieldCheck className="mt-0.5 size-4 shrink-0 text-accent-emerald" />
         <span>
-          <span className="font-medium text-emerald-100">
+          <span className="font-medium text-accent-emerald">
             Секреты — только в Vault.
           </span>{" "}
           В таблице integrations хранятся лишь ссылки access_token_secret_id и
@@ -520,26 +514,18 @@ export function IntegrationsClient() {
       {toast && (
         <div
           role="status"
-          className={cn(
-            "fixed bottom-5 right-5 z-[70] flex max-w-sm items-start gap-2.5 rounded-xl border px-4 py-3 text-xs shadow-2xl backdrop-blur-xl",
-            toast.tone === "success" &&
-              "border-emerald-400/25 bg-emerald-950/90 text-emerald-100",
-            toast.tone === "error" &&
-              "border-rose-400/25 bg-rose-950/90 text-rose-100",
-            toast.tone === "info" &&
-              "border-cyan-400/25 bg-cyan-950/90 text-cyan-100",
-          )}
+          className="fixed bottom-5 right-5 z-[70] flex max-w-sm items-start gap-2.5 rounded-xl border border-border bg-popover px-4 py-3 text-xs text-popover-foreground shadow-lg backdrop-blur-xl"
         >
           {toast.tone === "success" ? (
-            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-300" />
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent-emerald" />
           ) : (
-            <Webhook className="mt-0.5 size-4 shrink-0 text-cyan-300" />
+            <Webhook className="mt-0.5 size-4 shrink-0 text-accent-cyan" />
           )}
           <span className="leading-5">{toast.message}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="ml-1 text-slate-500 hover:text-white"
+            className="ml-1 text-muted-foreground hover:text-foreground"
           >
             <X className="size-3.5" />
           </button>

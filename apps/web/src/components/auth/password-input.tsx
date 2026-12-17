@@ -32,7 +32,7 @@ export function PasswordInput({
 
   return (
     <div className="relative">
-      <LockKeyhole className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+      <LockKeyhole className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
       <input
         id={id}
         name={name}
@@ -51,7 +51,7 @@ export function PasswordInput({
         type="button"
         onClick={toggle}
         aria-label={visible ? "Скрыть пароль" : "Показать пароль"}
-        className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-500 transition hover:bg-white/5 hover:text-slate-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/40"
+        className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-muted/40 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/40"
       >
         {visible ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
       </button>

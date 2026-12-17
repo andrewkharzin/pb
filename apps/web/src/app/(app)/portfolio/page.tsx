@@ -24,7 +24,7 @@ export default function PortfolioPage() {
             </Badge>
             <Link
               href="/graph"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 text-xs text-slate-300 transition hover:border-cyan-400/30 hover:text-white"
+              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3.5 text-xs text-foreground/90 transition hover:border-cyan-400/30 hover:text-foreground"
             >
               Посмотреть доказательства
               <ArrowUpRight className="size-3" />
@@ -33,13 +33,13 @@ export default function PortfolioPage() {
         }
       />
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
         <span>
           Публичная страница читается <span className="font-mono">anon</span>{" "}
           только при <span className="font-mono">status = published</span> и{" "}
           <span className="font-mono">is_public</span>
         </span>
-        <span className="text-slate-700">·</span>
+        <span className="text-muted-foreground/50">·</span>
         <span>Попробуйте переключить тему и опубликовать черновик</span>
       </div>
 

@@ -20,17 +20,17 @@ export function PageHeader({
         className,
       )}
     >
-      <div>
+      <div className="min-w-0">
         {eyebrow && (
-          <p className="mb-2 text-[11px] font-medium uppercase tracking-[0.22em] text-cyan-300">
+          <p className="mb-2 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
             {eyebrow}
           </p>
         )}
-        <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[26px]">
           {title}
         </h1>
         {description && (
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-400">
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
             {description}
           </p>
         )}

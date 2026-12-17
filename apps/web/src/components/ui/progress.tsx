@@ -11,7 +11,10 @@ export function Progress({
 }) {
   return (
     <div
-      className={cn("h-1.5 overflow-hidden rounded-full bg-white/10", className)}
+      className={cn(
+        "h-1.5 overflow-hidden rounded-full bg-muted",
+        className,
+      )}
       role="progressbar"
       aria-valuenow={Math.round(value)}
       aria-valuemin={0}
@@ -19,7 +22,7 @@ export function Progress({
     >
       <div
         className={cn(
-          "h-full rounded-full bg-gradient-to-r from-cyan-400 to-violet-400 transition-all duration-500",
+          "h-full rounded-full bg-primary transition-all duration-500",
           barClassName,
         )}
         style={{ width: `${Math.min(100, Math.max(0, value))}%` }}

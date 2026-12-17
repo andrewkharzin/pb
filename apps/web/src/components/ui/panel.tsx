@@ -10,7 +10,7 @@ export function Panel({
   return (
     <section
       className={cn(
-        "relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.025]",
+        "relative overflow-hidden rounded-xl border border-border bg-card/50",
         className,
       )}
     >

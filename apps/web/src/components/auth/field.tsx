@@ -21,17 +21,17 @@ export function Field({
     <div className={cn("space-y-2", className)}>
       <label
         htmlFor={htmlFor}
-        className="block text-sm font-medium text-slate-200"
+        className="block text-sm font-medium text-foreground"
       >
         {label}
       </label>
       {children}
       {error ? (
-        <p id={`${htmlFor}-error`} className="text-xs text-rose-300" role="alert">
+        <p id={`${htmlFor}-error`} className="text-xs text-accent-rose" role="alert">
           {error}
         </p>
       ) : hint ? (
-        <p id={`${htmlFor}-hint`} className="text-xs text-slate-500">
+        <p id={`${htmlFor}-hint`} className="text-xs text-muted-foreground">
           {hint}
         </p>
       ) : null}
@@ -40,4 +40,4 @@ export function Field({
 }
 
 export const inputClassName =
-  "h-11 w-full rounded-xl border border-white/10 bg-white/[0.04] px-3.5 text-sm text-white outline-none transition placeholder:text-slate-500 focus:border-cyan-400/60 focus:bg-white/[0.06] focus:ring-4 focus:ring-cyan-400/10";
+  "h-11 w-full rounded-xl border border-border bg-muted/40 px-3.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-cyan-400/60 focus:bg-muted/50 focus:ring-4 focus:ring-cyan-400/10";

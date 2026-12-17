@@ -9,13 +9,18 @@ type LogoProps = {
 
 export function Logo({ className, href = "/", compact = false }: LogoProps) {
   const content = (
-    <span className={cn("inline-flex items-center gap-3", className)}>
-      <span className="relative flex size-9 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-cyan-300 via-cyan-400 to-blue-500 text-sm font-bold text-slate-950 shadow-[0_0_30px_rgba(34,211,238,0.35)]">
-        <span className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.8),transparent_45%)]" />
+    <span className={cn("inline-flex items-center gap-2.5", className)}>
+      <span
+        className={cn(
+          "relative flex shrink-0 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground shadow-[0_0_0_1px_oklch(0.78_0.135_205/20%)]",
+          compact ? "size-8 text-xs" : "size-8 text-[13px]",
+        )}
+      >
+        <span className="absolute inset-0 rounded-lg bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.22),transparent_55%)]" />
         <span className="relative">PB</span>
       </span>
       {!compact && (
-        <span className="text-base font-semibold tracking-tight text-white">
+        <span className="truncate text-sm font-semibold tracking-tight text-foreground">
           Project Brain
         </span>
       )}
@@ -25,7 +30,7 @@ export function Logo({ className, href = "/", compact = false }: LogoProps) {
   if (!href) return content;
 
   return (
-    <Link href={href} className="inline-flex">
+    <Link href={href} className="inline-flex min-w-0">
       {content}
     </Link>
   );

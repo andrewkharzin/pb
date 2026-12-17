@@ -38,6 +38,14 @@ const assigneeOptions = [
   { value: "none", label: "Без исполнителя" },
 ];
 
+const flowColors: Record<DemoStatus, string> = {
+  backlog: "bg-slate-400/70",
+  todo: "bg-cyan-400/80",
+  in_progress: "bg-amber-400/85",
+  review: "bg-violet-400/80",
+  done: "bg-emerald-400/80",
+};
+
 type Toast = {
   message: string;
   tone: "success" | "error" | "info";
@@ -99,6 +107,14 @@ export function BoardClient() {
   const blockedCount = items.filter(
     (node) => getOpenBlockers(node.id, items).length > 0,
   ).length;
+
+  const flowStats = demoColumns.map((column) => ({
+    ...column,
+    count: items.filter((node) => node.status === column.key).length,
+  }));
+
+  const isFiltered =
+    query.trim().length > 0 || assignee !== "all" || onlyBlocked;
 
   function moveNode(nodeId: string, nextStatus: DemoStatus) {
     const node = items.find((item) => item.id === nodeId);
@@ -213,22 +229,62 @@ export function BoardClient() {
   }
 
   return (
-    <div className="mt-6 space-y-4">
-      <div className="flex flex-col gap-3 rounded-2xl border border-white/[0.08] bg-white/[0.025] p-3 lg:flex-row lg:items-center lg:justify-between">
+    <div className="mt-6 space-y-3">
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card/50 px-4 py-3 sm:flex-row sm:items-center sm:gap-5">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <span className="hidden shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground/70 lg:inline">
+            Поток спринта
+          </span>
+          <div className="flex h-2 max-w-md flex-1 gap-0.5 overflow-hidden rounded-full bg-muted/60">
+            {flowStats.map((column) =>
+              column.count > 0 ? (
+                <span
+                  key={column.key}
+                  title={`${column.label}: ${column.count}`}
+                  className={cn("h-full rounded-full", flowColors[column.key])}
+                  style={{ width: `${(column.count / items.length) * 100}%` }}
+                />
+              ) : null,
+            )}
+          </div>
+          <div className="hidden items-center gap-3 text-[10px] tabular-nums text-muted-foreground md:flex">
+            {flowStats.map((column) => (
+              <span key={column.key} className="inline-flex items-center gap-1.5">
+                <span className={cn("size-1.5 rounded-full", column.dotClass)} />
+                {column.label}
+                <span className="font-medium text-foreground/80">
+                  {column.count}
+                </span>
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-2 text-[10px] tabular-nums text-muted-foreground">
+          <span className="font-medium text-foreground/80">
+            {items.length} задач
+          </span>
+          <span className="text-muted-foreground/40">·</span>
+          <span className={cn(blockedCount > 0 && "text-accent-rose")}>
+            {blockedCount} заблокировано
+          </span>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card/50 p-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-1 flex-col gap-2 sm:flex-row sm:items-center">
           <div className="relative flex-1 sm:max-w-xs">
-            <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-500" />
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Найти задачу, тег или ключ…"
-              className="h-9 w-full rounded-lg border border-white/10 bg-white/[0.03] pl-9 pr-3 text-xs text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/40"
+              className="h-9 w-full rounded-lg border border-border bg-muted/30 pl-9 pr-3 text-xs text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary/40"
             />
           </div>
           <select
             value={assignee}
             onChange={(event) => setAssignee(event.target.value)}
-            className="h-9 rounded-lg border border-white/10 bg-[#0a0f18] px-2.5 text-xs text-slate-300 outline-none focus:border-cyan-400/40"
+            className="h-9 rounded-lg border border-border bg-muted/30 px-2.5 text-xs text-foreground/90 outline-none transition focus:border-primary/40"
           >
             {assigneeOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -239,36 +295,58 @@ export function BoardClient() {
           <button
             type="button"
             onClick={() => setOnlyBlocked((current) => !current)}
+            aria-pressed={onlyBlocked}
             className={cn(
               "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-xs transition",
               onlyBlocked
-                ? "border-rose-400/30 bg-rose-400/10 text-rose-200"
-                : "border-white/10 bg-white/[0.02] text-slate-400 hover:bg-white/5 hover:text-white",
+                ? "border-rose-400/30 bg-rose-400/10 text-accent-rose"
+                : "border-border bg-muted/20 text-muted-foreground hover:bg-muted/40 hover:text-foreground",
             )}
           >
             <AlertTriangle className="size-3.5" />
             Только заблокированные
             {blockedCount > 0 && (
-              <span className="rounded-full bg-rose-400/15 px-1.5 py-0.5 text-[9px] text-rose-200">
+              <span
+                className={cn(
+                  "rounded-md px-1.5 py-0.5 font-mono text-[9px] tabular-nums",
+                  onlyBlocked
+                    ? "bg-rose-400/15 text-accent-rose"
+                    : "bg-muted text-muted-foreground",
+                )}
+              >
                 {blockedCount}
               </span>
             )}
           </button>
+          {isFiltered && (
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setAssignee("all");
+                setOnlyBlocked(false);
+              }}
+              className="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-[10px] text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
+            >
+              <X className="size-3" />
+              Сбросить
+            </button>
+          )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 text-[10px] text-slate-500">
+        <div className="flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground">
           <Badge variant="emerald">
             <ShieldCheck className="size-3" />
             Guardrails ON
           </Badge>
-          <span className="hidden sm:inline">
+          <span className="hidden xl:inline">
             drag & drop · блокеры проверяются до перехода в Done
           </span>
         </div>
       </div>
 
-      <div className="flex gap-3 overflow-x-auto pb-2">
-        {demoColumns.map((column) => {
+      <div className="flex items-start gap-3 overflow-x-auto pb-3">
+        {demoColumns.map((column, columnIndex) => {
           const columnItems = filtered.filter(
             (node) => node.status === column.key,
           );
@@ -277,6 +355,7 @@ export function BoardClient() {
           return (
             <section
               key={column.key}
+              aria-label={column.label}
               onDragOver={(event) => {
                 event.preventDefault();
                 setDragOver(column.key);
@@ -287,23 +366,28 @@ export function BoardClient() {
                 handleDrop(column.key);
               }}
               className={cn(
-                "flex w-[286px] shrink-0 flex-col rounded-2xl border bg-white/[0.02] transition",
+                "flex w-[300px] shrink-0 flex-col rounded-xl border transition-colors",
                 isOver
-                  ? "border-cyan-400/40 bg-cyan-400/[0.05]"
-                  : "border-white/[0.07]",
+                  ? "border-primary/50 bg-primary/[0.04]"
+                  : "border-border bg-muted/20",
               )}
             >
-              <div className="flex items-center gap-2 border-b border-white/[0.06] px-3 py-3">
-                <span className={cn("size-2 rounded-full", column.dotClass)} />
+              <div className="flex items-center gap-2.5 border-b border-border px-3 py-2.5">
+                <span className="font-mono text-[9px] tabular-nums text-muted-foreground/50">
+                  {String(columnIndex + 1).padStart(2, "0")}
+                </span>
+                <span className={cn("size-1.5 rounded-full", column.dotClass)} />
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-xs font-medium text-slate-200">
+                  <h2 className="text-xs font-semibold tracking-tight text-foreground">
                     {column.label}
                   </h2>
-                  <p className="text-[9px] text-slate-600">{column.hint}</p>
+                  <p className="text-[9px] text-muted-foreground/70">
+                    {column.hint}
+                  </p>
                 </div>
                 <span
                   className={cn(
-                    "rounded-full border px-1.5 py-0.5 text-[9px]",
+                    "rounded-md border px-1.5 py-0.5 font-mono text-[9px] tabular-nums",
                     column.borderClass,
                     column.softClass,
                     column.textClass,
@@ -313,7 +397,7 @@ export function BoardClient() {
                 </span>
               </div>
 
-              <div className="flex min-h-[240px] flex-1 flex-col gap-2 p-2">
+              <div className="flex min-h-[260px] flex-1 flex-col gap-2 p-2.5">
                 {columnItems.map((node) => {
                   const blockers = getOpenBlockers(node.id, items);
                   const isBlocked = blockers.length > 0;
@@ -333,39 +417,48 @@ export function BoardClient() {
                         setDragOver(null);
                       }}
                       className={cn(
-                        "group cursor-grab rounded-xl border border-white/[0.08] bg-[#0a0f18]/80 p-3 transition hover:border-white/20 hover:bg-[#0c121c] active:cursor-grabbing",
+                        "group relative cursor-grab overflow-hidden rounded-lg border border-border bg-card p-3 transition-[border-color,box-shadow,opacity] hover:border-primary/30 hover:shadow-sm active:cursor-grabbing",
                         isDragged && "opacity-40",
-                        isBlocked && "border-rose-400/20",
+                        isBlocked && "border-rose-400/25",
                       )}
                     >
+                      {isBlocked && (
+                        <span
+                          aria-hidden
+                          className="absolute inset-y-0 left-0 w-[2.5px] bg-rose-400/80"
+                        />
+                      )}
+
                       <div className="flex items-center gap-1.5">
-                        <GripVertical className="size-3 text-slate-700" />
-                        <span className="font-mono text-[9px] text-slate-500">
+                        <GripVertical className="size-3 shrink-0 text-muted-foreground/30 transition group-hover:text-muted-foreground/60" />
+                        <span className="font-mono text-[9px] tabular-nums text-muted-foreground">
                           {node.key}
                         </span>
                         <span
                           className={cn(
-                            "ml-auto text-[9px]",
+                            "ml-auto inline-flex items-center gap-1 rounded-md bg-muted/50 px-1.5 py-0.5 text-[9px] font-medium",
                             priorityMeta[node.priority].className,
                           )}
                         >
+                          <span className="size-1 rounded-full bg-current opacity-80" />
                           {priorityMeta[node.priority].label}
                         </span>
                         <button
                           type="button"
                           onClick={() => copyCapsule(node)}
                           title="Скопировать контекстную капсулу"
-                          className="flex size-6 items-center justify-center rounded-md text-slate-600 transition hover:bg-white/5 hover:text-cyan-300"
+                          aria-label={`Скопировать контекстную капсулу ${node.key}`}
+                          className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground/70 transition hover:bg-muted/50 hover:text-accent-cyan"
                         >
                           {copiedId === node.id ? (
-                            <Check className="size-3 text-emerald-300" />
+                            <Check className="size-3 text-accent-emerald" />
                           ) : (
                             <Copy className="size-3" />
                           )}
                         </button>
                       </div>
 
-                      <h3 className="mt-1.5 text-[12px] font-medium leading-5 text-slate-200 group-hover:text-white">
+                      <h3 className="mt-1.5 text-[12px] font-medium leading-5 tracking-[-0.01em] text-foreground">
                         {node.title}
                       </h3>
 
@@ -374,7 +467,7 @@ export function BoardClient() {
                           {node.tags.slice(0, 3).map((tag) => (
                             <span
                               key={tag}
-                              className="rounded border border-white/[0.07] bg-white/[0.03] px-1.5 py-0.5 text-[8px] text-slate-500"
+                              className="rounded border border-border bg-muted/30 px-1.5 py-0.5 text-[8px] text-muted-foreground"
                             >
                               #{tag}
                             </span>
@@ -383,7 +476,7 @@ export function BoardClient() {
                       )}
 
                       {isBlocked && (
-                        <div className="mt-2 flex items-start gap-1.5 rounded-lg border border-rose-400/15 bg-rose-400/[0.06] px-2 py-1.5 text-[9px] leading-4 text-rose-200/90">
+                        <div className="mt-2 flex items-start gap-1.5 rounded-md border border-rose-400/20 bg-rose-400/[0.06] px-2 py-1.5 text-[9px] leading-4 text-accent-rose">
                           <AlertTriangle className="mt-0.5 size-3 shrink-0" />
                           <span>
                             Блокер:{" "}
@@ -393,20 +486,17 @@ export function BoardClient() {
                       )}
 
                       {node.progress > 0 && node.status !== "done" && (
-                        <div className="mt-2">
+                        <div className="mt-2.5">
                           <Progress
                             value={node.progress}
-                            barClassName={
-                              isBlocked
-                                ? "from-rose-400 to-amber-300"
-                                : undefined
-                            }
+                            className="h-1"
+                            barClassName={isBlocked ? "bg-rose-400/80" : undefined}
                           />
                         </div>
                       )}
 
-                      <div className="mt-2.5 flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-[9px] text-slate-600">
+                      <div className="mt-2.5 flex items-center justify-between border-t border-border/60 pt-2">
+                        <div className="flex items-center gap-2 text-[9px] tabular-nums text-muted-foreground/70">
                           {node.git && node.git.length > 0 && (
                             <span className="inline-flex items-center gap-1">
                               <GitBranch className="size-3" />
@@ -418,7 +508,7 @@ export function BoardClient() {
                             {node.comments}
                           </span>
                           {node.aiGenerated && (
-                            <span className="inline-flex items-center gap-1 text-violet-300">
+                            <span className="inline-flex items-center gap-1 text-accent-violet">
                               <Sparkles className="size-3" />
                               AI
                             </span>
@@ -427,7 +517,7 @@ export function BoardClient() {
                         {node.assignee ? (
                           <Avatar person={node.assignee} size="sm" />
                         ) : (
-                          <span className="flex size-6 items-center justify-center rounded-full border border-dashed border-white/15 text-[8px] text-slate-600">
+                          <span className="flex size-6 items-center justify-center rounded-full border border-dashed border-border text-[8px] text-muted-foreground/70">
                             +
                           </span>
                         )}
@@ -437,15 +527,15 @@ export function BoardClient() {
                 })}
 
                 {columnItems.length === 0 && (
-                  <div className="flex flex-1 items-center justify-center rounded-xl border border-dashed border-white/[0.07] px-3 py-8 text-center text-[10px] text-slate-600">
-                    {query || onlyBlocked || assignee !== "all"
+                  <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-border px-3 py-8 text-center text-[10px] text-muted-foreground/70">
+                    {isFiltered
                       ? "Ничего не найдено"
                       : "Перетащите задачу сюда"}
                   </div>
                 )}
               </div>
 
-              <div className="border-t border-white/[0.06] p-2">
+              <div className="border-t border-border p-2">
                 {addingColumn === column.key ? (
                   <form
                     onSubmit={(event) => {
@@ -459,12 +549,12 @@ export function BoardClient() {
                       value={newTitle}
                       onChange={(event) => setNewTitle(event.target.value)}
                       placeholder="Название задачи…"
-                      className="h-8 w-full rounded-lg border border-cyan-400/30 bg-white/[0.04] px-2.5 text-[11px] text-white outline-none placeholder:text-slate-600"
+                      className="h-8 w-full rounded-lg border border-primary/30 bg-card px-2.5 text-[11px] text-foreground outline-none placeholder:text-muted-foreground/70 focus:border-primary/50"
                     />
                     <div className="flex items-center gap-1.5">
                       <button
                         type="submit"
-                        className="inline-flex h-7 flex-1 items-center justify-center gap-1 rounded-md bg-cyan-400 text-[10px] font-semibold text-slate-950"
+                        className="inline-flex h-7 flex-1 items-center justify-center gap-1 rounded-md bg-primary text-[10px] font-semibold text-primary-foreground transition hover:bg-primary/90"
                       >
                         <Plus className="size-3" />
                         Создать
@@ -475,7 +565,8 @@ export function BoardClient() {
                           setAddingColumn(null);
                           setNewTitle("");
                         }}
-                        className="flex size-7 items-center justify-center rounded-md border border-white/10 text-slate-500 hover:text-white"
+                        aria-label="Отменить добавление"
+                        className="flex size-7 items-center justify-center rounded-md border border-border text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
                       >
                         <X className="size-3" />
                       </button>
@@ -488,7 +579,7 @@ export function BoardClient() {
                       setAddingColumn(column.key);
                       setNewTitle("");
                     }}
-                    className="flex h-8 w-full items-center gap-1.5 rounded-lg px-2 text-[10px] text-slate-500 transition hover:bg-white/[0.04] hover:text-slate-200"
+                    className="flex h-8 w-full items-center gap-1.5 rounded-lg px-2 text-[10px] text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
                   >
                     <Plus className="size-3" />
                     Добавить задачу
@@ -503,28 +594,21 @@ export function BoardClient() {
       {toast && (
         <div
           role="status"
-          className={cn(
-            "fixed bottom-5 right-5 z-[70] flex max-w-sm items-start gap-2.5 rounded-xl border px-4 py-3 text-xs shadow-2xl backdrop-blur-xl",
-            toast.tone === "success" &&
-              "border-emerald-400/25 bg-emerald-950/90 text-emerald-100",
-            toast.tone === "error" &&
-              "border-rose-400/25 bg-rose-950/90 text-rose-100",
-            toast.tone === "info" &&
-              "border-cyan-400/25 bg-cyan-950/90 text-cyan-100",
-          )}
+          className="fixed bottom-5 right-5 z-[70] flex max-w-sm items-start gap-2.5 rounded-xl border border-border bg-popover px-4 py-3 text-xs text-popover-foreground shadow-lg backdrop-blur-xl"
         >
           {toast.tone === "success" ? (
-            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-300" />
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent-emerald" />
           ) : toast.tone === "error" ? (
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-rose-300" />
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent-rose" />
           ) : (
-            <Sparkles className="mt-0.5 size-4 shrink-0 text-cyan-300" />
+            <Sparkles className="mt-0.5 size-4 shrink-0 text-accent-cyan" />
           )}
           <span className="leading-5">{toast.message}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="ml-1 text-slate-500 hover:text-white"
+            aria-label="Закрыть уведомление"
+            className="ml-1 text-muted-foreground transition hover:text-foreground"
           >
             <X className="size-3.5" />
           </button>

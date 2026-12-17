@@ -35,7 +35,7 @@ export default async function RegisterPage({
           Уже есть аккаунт?{" "}
           <Link
             href="/login"
-            className="font-medium text-slate-200 transition hover:text-cyan-300"
+            className="font-medium text-foreground transition hover:text-accent-cyan"
           >
             Войти
           </Link>

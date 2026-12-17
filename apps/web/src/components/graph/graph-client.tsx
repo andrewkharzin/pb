@@ -202,15 +202,15 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
   return (
     <div className="space-y-4">
       <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="overflow-hidden rounded-2xl border border-white/[0.08] bg-[#070b12]">
-          <div className="flex flex-col gap-3 border-b border-white/[0.07] p-3 sm:flex-row sm:items-center sm:justify-between">
+        <section className="overflow-hidden rounded-2xl border border-border bg-card/50">
+          <div className="flex flex-col gap-3 border-b border-border p-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full sm:max-w-xs">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-slate-500" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Найти узел: ключ, тег, название…"
-                className="h-9 w-full rounded-lg border border-white/10 bg-white/[0.03] pl-9 pr-3 text-xs text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400/40"
+                className="h-9 w-full rounded-lg border border-border bg-muted/30 pl-9 pr-3 text-xs text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-cyan-400/40"
               />
             </div>
 
@@ -226,8 +226,8 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                     className={cn(
                       "inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] transition",
                       active
-                        ? "border-white/15 bg-white/[0.05] text-slate-300"
-                        : "border-white/[0.05] bg-transparent text-slate-700 line-through",
+                        ? "border-border bg-muted/40 text-foreground/90"
+                        : "border-border bg-transparent text-muted-foreground/50 line-through",
                     )}
                   >
                     <span
@@ -430,11 +430,11 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
             </svg>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.07] px-4 py-2.5 text-[10px] text-slate-500">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-2.5 text-[10px] text-muted-foreground">
             <div className="flex flex-wrap items-center gap-3">
               <span>{demoNodes.length} узлов</span>
               <span>{visibleEdges.length} связей</span>
-              <span className="text-rose-300">
+              <span className="text-accent-rose">
                 {demoNodes.filter((node) => getOpenBlockers(node.id).length > 0).length}{" "}
                 заблокировано
               </span>
@@ -443,11 +443,11 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
           </div>
         </section>
 
-        <aside className="rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5">
+        <aside className="rounded-2xl border border-border bg-card/50 p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-mono text-[10px] text-cyan-300">
+                <span className="font-mono text-[10px] text-accent-cyan">
                   {selected.key}
                 </span>
                 <Badge variant="default">{typeLabels[selected.type]}</Badge>
@@ -465,25 +465,25 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                   {statusLabels[selected.status]}
                 </Badge>
               </div>
-              <h2 className="mt-3 text-lg font-semibold leading-6 tracking-tight text-white">
+              <h2 className="mt-3 text-lg font-semibold leading-6 tracking-tight text-foreground">
                 {selected.title}
               </h2>
             </div>
           </div>
 
-          <p className="mt-3 text-xs leading-5 text-slate-400">
+          <p className="mt-3 text-xs leading-5 text-muted-foreground">
             {selected.summary}
           </p>
 
           {selected.content && (
-            <div className="mt-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3 text-[11px] leading-5 text-slate-500">
+            <div className="mt-3 rounded-xl border border-border bg-muted/20 p-3 text-[11px] leading-5 text-muted-foreground">
               {selected.content}
             </div>
           )}
 
           {blockers.length > 0 && (
             <div className="mt-4 rounded-xl border border-rose-400/20 bg-rose-400/[0.05] p-3">
-              <p className="flex items-center gap-1.5 text-[11px] font-medium text-rose-200">
+              <p className="flex items-center gap-1.5 text-[11px] font-medium text-accent-rose">
                 <AlertTriangle className="size-3.5" />
                 Открытые блокеры
               </p>
@@ -493,15 +493,15 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                     key={blocker.id}
                     type="button"
                     onClick={() => setSelectedId(blocker.id)}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg bg-white/[0.03] px-2.5 py-2 text-left text-[10px] text-slate-300 transition hover:bg-white/[0.06] hover:text-white"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg bg-muted/30 px-2.5 py-2 text-left text-[10px] text-foreground/90 transition hover:bg-muted/50 hover:text-foreground"
                   >
                     <span className="min-w-0 truncate">
-                      <span className="font-mono text-rose-300">
+                      <span className="font-mono text-accent-rose">
                         {blocker.key}
                       </span>{" "}
                       {blocker.title}
                     </span>
-                    <ArrowRight className="size-3 shrink-0 text-slate-600" />
+                    <ArrowRight className="size-3 shrink-0 text-muted-foreground/70" />
                   </button>
                 ))}
               </div>
@@ -509,13 +509,13 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
           )}
 
           <div className="mt-4">
-            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">
+            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
               <Layers className="size-3" />
               Связи узла
             </p>
             <div className="mt-2 space-y-1.5">
               {relatedEdges.length === 0 ? (
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-muted-foreground">
                   Пока нет связей — AI предложит их при анализе.
                 </p>
               ) : (
@@ -530,7 +530,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                       key={edge.id}
                       type="button"
                       onClick={() => setSelectedId(other.id)}
-                      className="flex w-full items-center gap-2 rounded-lg border border-white/[0.05] bg-white/[0.015] px-2.5 py-2 text-left transition hover:border-white/15 hover:bg-white/[0.04]"
+                      className="flex w-full items-center gap-2 rounded-lg border border-border bg-muted/20 px-2.5 py-2 text-left transition hover:border-border hover:bg-muted/40"
                     >
                       <span
                         className="size-1.5 shrink-0 rounded-full"
@@ -538,11 +538,11 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                           backgroundColor: relationColors[edge.relation],
                         }}
                       />
-                      <span className="shrink-0 text-[9px] text-slate-500">
+                      <span className="shrink-0 text-[9px] text-muted-foreground">
                         {relationLabels[edge.relation]}
                       </span>
-                      <span className="min-w-0 flex-1 truncate text-[10px] text-slate-300">
-                        <span className="font-mono text-slate-400">
+                      <span className="min-w-0 flex-1 truncate text-[10px] text-foreground/90">
+                        <span className="font-mono text-muted-foreground">
                           {other.key}
                         </span>{" "}
                         {other.title}
@@ -556,7 +556,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
 
           {selected.git && selected.git.length > 0 && (
             <div className="mt-4">
-              <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-600">
+              <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
                 <GitBranch className="size-3" />
                 Git-связи
               </p>
@@ -564,14 +564,14 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                 {selected.git.map((link) => (
                   <div
                     key={link.label}
-                    className="flex items-center gap-2 rounded-lg border border-white/[0.05] bg-white/[0.015] px-2.5 py-2 text-[10px] text-slate-300"
+                    className="flex items-center gap-2 rounded-lg border border-border bg-muted/20 px-2.5 py-2 text-[10px] text-foreground/90"
                   >
                     {link.type === "commit" ? (
-                      <GitCommitHorizontal className="size-3 text-amber-300" />
+                      <GitCommitHorizontal className="size-3 text-accent-amber" />
                     ) : link.type === "branch" ? (
-                      <GitBranch className="size-3 text-cyan-300" />
+                      <GitBranch className="size-3 text-accent-cyan" />
                     ) : (
-                      <FileText className="size-3 text-violet-300" />
+                      <FileText className="size-3 text-accent-violet" />
                     )}
                     <span className="truncate font-mono">{link.label}</span>
                   </div>
@@ -584,23 +584,23 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
             <button
               type="button"
               onClick={copyCapsule}
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] text-xs text-slate-200 transition hover:border-cyan-400/30 hover:bg-cyan-400/[0.06]"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-border bg-muted/30 text-xs text-foreground transition hover:border-cyan-400/30 hover:bg-cyan-400/[0.06]"
             >
               {copied ? (
                 <>
-                  <Check className="size-3.5 text-emerald-300" />
+                  <Check className="size-3.5 text-accent-emerald" />
                   Капсула скопирована
                 </>
               ) : (
                 <>
-                  <Copy className="size-3.5 text-cyan-300" />
+                  <Copy className="size-3.5 text-accent-cyan" />
                   Скопировать капсулу
                 </>
               )}
             </button>
             <Link
               href={`/brain?task=${selected.key}`}
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-400 to-cyan-300 text-xs font-semibold text-slate-950 transition hover:brightness-110"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-lg bg-primary text-xs font-semibold text-primary-foreground transition hover:bg-primary/90"
             >
               <Sparkles className="size-3.5" />
               Разобрать с AI
@@ -608,8 +608,8 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
             </Link>
           </div>
 
-          <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.04] p-2.5 text-[10px] leading-4 text-emerald-100/70">
-            <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-emerald-300" />
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-emerald-400/15 bg-emerald-400/[0.04] p-2.5 text-[10px] leading-4 text-accent-emerald/70">
+            <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-accent-emerald" />
             Граф читается из одного источника: nodes + edges. AI не может
             сослаться на узел чужого проекта.
           </div>

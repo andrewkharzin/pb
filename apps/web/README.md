@@ -1,6 +1,25 @@
 # Project Brain — web
 
-Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS 4.
+Next.js 15 (App Router) + React 19 + TypeScript + Tailwind CSS 4, UI на shadcn.
+
+## Дизайн-система
+
+Компоненты — shadcn (`components.json`, `src/components/ui/*`), тема — «precision»:
+две палитры — светлая «paper» (по умолчанию в `:root`) и тёмная «graphite»
+(`.dark`): нейтральные поверхности, hairline-границы, один accent-токен, плотные
+отступы, компактные радиусы, табличные цифры, без декоративных свечений. Токены
+объявлены в `src/app/globals.css` (`--background`, `--card`, `--primary`,
+`--accent-*`, `--sidebar*` и т.д.) и используются через утилиты Tailwind
+(`bg-card`, `text-muted-foreground`, `border-border`, `text-accent-cyan`).
+
+Переключатель темы (`src/components/theme/theme-toggle.tsx`) — светлая / тёмная /
+системная, хранится в `localStorage` (`pb-theme`), по умолчанию тёмная. Инлайн-скрипт
+в `src/app/layout.tsx` применяет тему до первой отрисовки, поэтому вспышки нет.
+
+Сайдбар построен на `Sidebar` из shadcn: сворачивается до иконок (`collapsible="icon"`),
+состояние сохраняется в cookie, `⌘B` — свернуть/развернуть, `⌘K` — командная
+палитра. Переключение проекта и профиль — через `DropdownMenu`; на мобильных
+сайдбар превращается в `Sheet`.
 
 ## Запуск
 
@@ -58,9 +77,11 @@ src/
 │   ├── graph/                # SVG-граф, фильтры, инспектор
 │   ├── integrations/         # провайдеры, autolink, доставки
 │   ├── portfolio/            # темы, DAG-генерация, публикация
-│   ├── workspace/            # sidebar, topbar, command palette ⌘K
-│   ├── ui/                   # badge, panel, page-header, avatar, progress
+│   ├── workspace/            # shadcn sidebar (icon-collapse), topbar, ⌘K палитра
+│   ├── ui/                   # shadcn primitives + badge, panel, page-header, avatar, progress
 │   └── brand/logo.tsx
+├── hooks/
+│   └── use-mobile.ts         # определение мобильного вьюпорта для сайдбара
 ├── lib/
 │   ├── auth/                 # schemas, actions, errors, redirect, types
 │   ├── demo/data.ts          # demo-граф, AI-прогоны, портфолио, интеграции

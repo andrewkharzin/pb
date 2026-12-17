@@ -34,7 +34,7 @@ export function RegisterForm({ error }: RegisterFormProps) {
 
       <Field label="Как вас зовут?" htmlFor="displayName" error={displayNameError}>
         <div className="relative">
-          <UserRound className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+          <UserRound className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             id="displayName"
             name="displayName"
@@ -56,7 +56,7 @@ export function RegisterForm({ error }: RegisterFormProps) {
 
       <Field label="Email" htmlFor="email" error={emailError}>
         <div className="relative">
-          <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-slate-500" />
+          <Mail className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <input
             id="email"
             name="email"
@@ -118,16 +118,16 @@ export function RegisterForm({ error }: RegisterFormProps) {
         <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
       </SubmitButton>
 
-      <p className="text-center text-[11px] leading-5 text-slate-500">
+      <p className="text-center text-[11px] leading-5 text-muted-foreground">
         Создавая аккаунт, вы соглашаетесь с правилами сервиса и политикой
         конфиденциальности.
       </p>
 
-      <p className="text-center text-xs text-slate-400">
+      <p className="text-center text-xs text-muted-foreground">
         Уже есть аккаунт?{" "}
         <Link
           href="/login"
-          className="font-medium text-slate-200 transition hover:text-cyan-300"
+          className="font-medium text-foreground transition hover:text-accent-cyan"
         >
           Войти
         </Link>

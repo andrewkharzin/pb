@@ -25,9 +25,9 @@ export default function BoardPage() {
             </Badge>
             <Link
               href="/brain"
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 text-xs text-slate-300 transition hover:border-violet-400/30 hover:text-white"
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-muted/30 px-3.5 text-xs text-foreground/90 transition hover:border-primary/30 hover:text-foreground"
             >
-              <Sparkles className="size-3.5 text-violet-300" />
+              <Sparkles className="size-3.5 text-accent-violet" />
               AI-диспетчер
               <ArrowUpRight className="size-3" />
             </Link>
@@ -35,18 +35,18 @@ export default function BoardPage() {
         }
       />
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
         <span>
           Проект:{" "}
-          <span className="font-medium text-slate-300">{demoProject.name}</span>{" "}
-          <span className="font-mono text-[10px] text-slate-600">
+          <span className="font-medium text-foreground/90">{demoProject.name}</span>{" "}
+          <span className="font-mono text-[10px] text-muted-foreground/70">
             {demoProject.key}
           </span>
         </span>
-        <span className="text-slate-700">·</span>
+        <span className="text-muted-foreground/50">·</span>
         <span>{demoProject.sprint}</span>
-        <span className="text-slate-700">·</span>
-        <span className="text-slate-400">
+        <span className="text-muted-foreground/50">·</span>
+        <span className="text-muted-foreground">
           Попробуйте перетащить BRAIN-27 или BRAIN-31 в «Готово»
         </span>
       </div>
