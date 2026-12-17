@@ -20,8 +20,6 @@ import { Badge } from "@/components/ui/badge";
 import {
   demoEdges,
   demoNodes,
-  getNodeByKey,
-  getNodeById,
   getOpenBlockers,
   getRelatedEdges,
   graphPositions,
@@ -33,6 +31,7 @@ import {
   type DemoEdgeRelation,
   type DemoNode,
 } from "@/lib/demo/data";
+import { useOnboarding } from "@/lib/onboarding/store";
 import { cn } from "@/lib/utils";
 
 const allRelations = Object.keys(relationLabels) as DemoEdgeRelation[];
@@ -99,8 +98,20 @@ function edgeIsVisible(edge: DemoEdge, relations: Set<DemoEdgeRelation>) {
 }
 
 export function GraphClient({ initialKey }: { initialKey?: string }) {
-  const initialNode = initialKey ? getNodeByKey(initialKey) : undefined;
-  const [selectedId, setSelectedId] = useState(initialNode?.id ?? "n24");
+  const { plan } = useOnboarding();
+  const nodes = plan?.tasks ?? demoNodes;
+  const edges = plan?.edges ?? demoEdges;
+  const positions = plan?.positions ?? graphPositions;
+
+  const findById = (id: string) => nodes.find((node) => node.id === id);
+  const findByKey = (key: string) => nodes.find((node) => node.key === key);
+  const openBlockers = (id: string) => getOpenBlockers(id, nodes, edges);
+  const related = (id: string) => getRelatedEdges(id, edges);
+
+  const initialNode = initialKey ? findByKey(initialKey) : undefined;
+  const [selectedId, setSelectedId] = useState(
+    initialNode?.id ?? nodes[0]?.id ?? "",
+  );
   const [activeRelations, setActiveRelations] = useState<
     Set<DemoEdgeRelation>
   >(new Set(allRelations));
@@ -113,21 +124,21 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
     return () => window.clearTimeout(timeout);
   }, [copied]);
 
-  const selected = getNodeById(selectedId) ?? demoNodes[0];
+  const selected = findById(selectedId) ?? nodes[0];
   const neighbors = useMemo(() => {
     const result = new Set<string>();
-    for (const edge of getRelatedEdges(selectedId)) {
+    for (const edge of getRelatedEdges(selectedId, edges)) {
       result.add(edge.sourceId === selectedId ? edge.targetId : edge.sourceId);
     }
     return result;
-  }, [selectedId]);
+  }, [edges, selectedId]);
 
   const searchMatches = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     if (!normalized) return null;
 
     return new Set(
-      demoNodes
+      nodes
         .filter((node) =>
           `${node.key} ${node.title} ${node.tags.join(" ")}`
             .toLowerCase()
@@ -135,13 +146,13 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
         )
         .map((node) => node.id),
     );
-  }, [query]);
+  }, [nodes, query]);
 
-  const visibleEdges = demoEdges.filter((edge) =>
+  const visibleEdges = edges.filter((edge) =>
     edgeIsVisible(edge, activeRelations),
   );
-  const blockers = getOpenBlockers(selectedId);
-  const relatedEdges = getRelatedEdges(selectedId);
+  const blockers = openBlockers(selectedId);
+  const relatedEdges = related(selectedId);
 
   function toggleRelation(relation: DemoEdgeRelation) {
     setActiveRelations((current) => {
@@ -185,7 +196,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
           .map((edge) => {
             const otherId =
               edge.sourceId === selectedId ? edge.targetId : edge.sourceId;
-            return `${relationLabels[edge.relation]} → ${getNodeById(otherId)?.key ?? otherId}`;
+            return `${relationLabels[edge.relation]} → ${findById(otherId)?.key ?? otherId}`;
           })
           .join("; ") || "нет"
       }`,
@@ -284,8 +295,8 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
 
               <g>
                 {visibleEdges.map((edge) => {
-                  const source = graphPositions[edge.sourceId];
-                  const target = graphPositions[edge.targetId];
+                  const source = positions[edge.sourceId];
+                  const target = positions[edge.targetId];
                   if (!source || !target) return null;
 
                   const points = getEdgePoints(source, target);
@@ -331,15 +342,15 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
               </g>
 
               <g>
-                {demoNodes.map((node) => {
-                  const position = graphPositions[node.id];
+                {nodes.map((node) => {
+                  const position = positions[node.id];
                   if (!position) return null;
 
                   const palette = nodePalette(node);
                   const active = node.id === selectedId;
                   const focused = isFocusNode(node.id);
                   const lines = shortLines(node.title);
-                  const blocked = getOpenBlockers(node.id).length > 0;
+                  const blocked = openBlockers(node.id).length > 0;
 
                   return (
                     <g
@@ -432,10 +443,10 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-2.5 text-[10px] text-muted-foreground">
             <div className="flex flex-wrap items-center gap-3">
-              <span>{demoNodes.length} узлов</span>
+              <span>{nodes.length} узлов</span>
               <span>{visibleEdges.length} связей</span>
               <span className="text-accent-rose">
-                {demoNodes.filter((node) => getOpenBlockers(node.id).length > 0).length}{" "}
+                {nodes.filter((node) => openBlockers(node.id).length > 0).length}{" "}
                 заблокировано
               </span>
             </div>
@@ -522,7 +533,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                 relatedEdges.map((edge) => {
                   const outgoing = edge.sourceId === selectedId;
                   const otherId = outgoing ? edge.targetId : edge.sourceId;
-                  const other = getNodeById(otherId);
+                  const other = findById(otherId);
                   if (!other) return null;
 
                   return (

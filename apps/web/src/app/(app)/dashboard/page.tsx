@@ -21,6 +21,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import Link from "next/link";
+import { DashboardPlanBanner } from "@/components/onboarding/dashboard-plan-banner";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
 import { Panel } from "@/components/ui/panel";
@@ -91,6 +92,8 @@ export default function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      <DashboardPlanBanner />
+
       <PageHeader
         eyebrow="Пульт проекта"
         title="Контекст важнее статуса"

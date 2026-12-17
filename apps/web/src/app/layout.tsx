@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Exo_2, Inter, Orbitron } from "next/font/google";
+import { OnboardingProvider } from "@/lib/onboarding/store";
 import { ThemeProvider, themeScript } from "@/components/theme/theme-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
@@ -61,7 +62,9 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <ThemeProvider>
-          <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
+          <OnboardingProvider>
+            <TooltipProvider delayDuration={200}>{children}</TooltipProvider>
+          </OnboardingProvider>
         </ThemeProvider>
       </body>
     </html>

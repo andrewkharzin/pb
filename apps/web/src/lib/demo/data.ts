@@ -660,8 +660,12 @@ export function getNodeLabel(id: string) {
   return getNodeById(id)?.key ?? id;
 }
 
-export function getOpenBlockers(nodeId: string, nodes: DemoNode[] = demoNodes) {
-  const blockers = demoEdges
+export function getOpenBlockers(
+  nodeId: string,
+  nodes: DemoNode[] = demoNodes,
+  edges: DemoEdge[] = demoEdges,
+) {
+  const blockers = edges
     .filter((edge) => edge.relation === "blocks" && edge.targetId === nodeId)
     .map((edge) => edge.sourceId);
 
@@ -670,24 +674,28 @@ export function getOpenBlockers(nodeId: string, nodes: DemoNode[] = demoNodes) {
   );
 }
 
-export function getBlockingTargets(nodeId: string, nodes: DemoNode[] = demoNodes) {
-  const targets = demoEdges
+export function getBlockingTargets(
+  nodeId: string,
+  nodes: DemoNode[] = demoNodes,
+  edges: DemoEdge[] = demoEdges,
+) {
+  const targets = edges
     .filter((edge) => edge.relation === "blocks" && edge.sourceId === nodeId)
     .map((edge) => edge.targetId);
 
   return nodes.filter((node) => targets.includes(node.id));
 }
 
-export function getRelatedEdges(nodeId: string) {
-  return demoEdges.filter(
+export function getRelatedEdges(nodeId: string, edges: DemoEdge[] = demoEdges) {
+  return edges.filter(
     (edge) => edge.sourceId === nodeId || edge.targetId === nodeId,
   );
 }
 
-export function getNodeNeighbors(nodeId: string) {
+export function getNodeNeighbors(nodeId: string, edges: DemoEdge[] = demoEdges) {
   const ids = new Set<string>();
 
-  for (const edge of getRelatedEdges(nodeId)) {
+  for (const edge of getRelatedEdges(nodeId, edges)) {
     ids.add(edge.sourceId === nodeId ? edge.targetId : edge.sourceId);
   }
 

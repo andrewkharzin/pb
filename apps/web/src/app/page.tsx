@@ -56,9 +56,9 @@ const signals = [
 ];
 
 const pipeline = [
-  { key: "01", title: "Соберите", text: "Задачи, документы и коммиты связаны в граф с типизированными рёбрами.", accent: "text-accent-cyan" },
-  { key: "02", title: "Оцените", text: "AI-диспетчер видит подграф: блокеры, ADR, Git-ссылки — и не выдумывает.", accent: "text-accent-violet" },
-  { key: "03", title: "Докажите", text: "Portfolio Forge превращает результат в кейс со ссылками на доказательства.", accent: "text-accent-magenta" },
+  { key: "01", title: "Опишите идею", text: "Одной фразой своими словами. Без канбана, графов и технических терминов.", accent: "text-accent-cyan" },
+  { key: "02", title: "Диспетчеры соберут", text: "Стадии, задачи, связи и AI-помощники появляются автоматически и синхронно.", accent: "text-accent-violet" },
+  { key: "03", title: "Работайте и доказывайте", text: "Ведите работу на доске и в графе, а результат собирается в портфолио.", accent: "text-accent-magenta" },
 ];
 
 export default function Home() {
@@ -87,7 +87,7 @@ export default function Home() {
               Войти
             </Link>
             <Link
-              href="/register"
+              href="/onboarding"
               className="nf-glow inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
             >
               Начать
@@ -119,10 +119,10 @@ export default function Home() {
 
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
-                href="/register"
+                href="/onboarding"
                 className="nf-glow inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
               >
-                Создать аккаунт
+                Описать идею за 30 секунд
                 <ArrowRight className="size-4" />
               </Link>
               <Link
@@ -236,7 +236,7 @@ export default function Home() {
             три шага
           </p>
           <h2 className="mt-3 font-display text-2xl font-semibold tracking-tight sm:text-3xl">
-            От задачи — к доказанному результату
+            От идеи — к доказанному результату
           </h2>
           <div className="mt-7 grid gap-4 md:grid-cols-3">
             {pipeline.map((step) => (
@@ -273,10 +273,10 @@ export default function Home() {
               </div>
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row lg:flex-col">
                 <Link
-                  href="/register"
+                  href="/onboarding"
                   className="nf-glow inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
                 >
-                  Начать бесплатно
+                  Описать идею
                   <ArrowRight className="size-4" />
                 </Link>
                 <Link

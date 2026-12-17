@@ -19,6 +19,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Logo } from "@/components/brand/logo";
+import { OnboardingGate } from "@/components/onboarding/onboarding-gate";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -62,6 +63,7 @@ import {
 import { signOutAction } from "@/lib/auth/actions";
 import { demoProject } from "@/lib/demo/data";
 import type { DemoPerson } from "@/lib/demo/data";
+import { useOnboarding } from "@/lib/onboarding/store";
 import { cn } from "@/lib/utils";
 
 const primaryNav = [
@@ -70,6 +72,13 @@ const primaryNav = [
     label: "Обзор",
     hint: "Пульт проекта",
     icon: LayoutDashboard,
+  },
+  {
+    href: "/onboarding",
+    label: "Сборка проекта",
+    hint: "Опишите идею",
+    icon: Sparkles,
+    badge: "new",
   },
   {
     href: "/board",
@@ -145,6 +154,7 @@ export function WorkspaceShell({
         </div>
       </SidebarInset>
       <CommandMenu />
+      <OnboardingGate />
     </SidebarProvider>
   );
 }
@@ -158,7 +168,12 @@ function AppSidebar({
 }) {
   const pathname = usePathname();
   const { state, isMobile } = useSidebar();
+  const { plan } = useOnboarding();
   const collapsed = state === "collapsed" && !isMobile;
+
+  const projectKey = plan?.project.key ?? demoProject.key;
+  const projectName = plan?.project.name ?? demoProject.name;
+  const projectSprint = plan?.project.sprint ?? demoProject.sprint;
 
   return (
     <Sidebar variant="sidebar" collapsible="icon">
@@ -192,16 +207,16 @@ function AppSidebar({
               )}
             >
               <span className="flex size-7 items-center justify-center rounded-md border border-primary/25 bg-primary/10 font-mono text-[10px] font-semibold text-primary">
-                {demoProject.key}
+                {projectKey}
               </span>
               {!collapsed && (
                 <>
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[13px] font-medium text-foreground">
-                      {demoProject.name}
+                      {projectName}
                     </span>
                     <span className="block truncate text-[11px] text-muted-foreground">
-                      {demoProject.sprint}
+                      {projectSprint}
                     </span>
                   </span>
                   <ChevronsUpDown className="size-3.5 text-muted-foreground" />
@@ -219,9 +234,9 @@ function AppSidebar({
             </DropdownMenuLabel>
             <DropdownMenuItem>
               <span className="flex size-5 items-center justify-center rounded border border-primary/25 bg-primary/10 font-mono text-[9px] font-semibold text-primary">
-                {demoProject.key}
+                {projectKey}
               </span>
-              NodiFly
+              {projectName}
               <span className="ml-auto size-1.5 rounded-full bg-emerald-400" />
             </DropdownMenuItem>
             <DropdownMenuSeparator />
@@ -229,6 +244,12 @@ function AppSidebar({
               <Link href="/integrations">
                 <GitBranch />
                 Подключить репозиторий
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuItem asChild>
+              <Link href="/onboarding">
+                <Sparkles />
+                Собрать новый проект
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem asChild>
@@ -277,7 +298,9 @@ function AppSidebar({
                           "h-4 min-w-4 rounded px-1 text-[9px] font-semibold",
                           item.badge === "AI"
                             ? "bg-violet-400/15 text-accent-violet"
-                            : "bg-rose-400/15 text-accent-rose",
+                            : item.badge === "new"
+                              ? "bg-primary/15 text-primary lowercase"
+                              : "bg-rose-400/15 text-accent-rose",
                         )}
                       >
                         {item.badge}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BrainCircuit, ShieldCheck, Workflow } from "lucide-react";
 import { BrainClient } from "@/components/brain/brain-client";
+import { DispatcherExplainer } from "@/components/brain/dispatcher-explainer";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
 
@@ -20,8 +21,8 @@ export default async function BrainPage({ searchParams }: BrainPageProps) {
     <>
       <PageHeader
         eyebrow="AI-диспетчер"
-        title="AI, который видит подграф, а не карточку"
-        description="Соберите контекстную капсулу из задачи, блокеров, документов и Git-связей. Запустите разбор — и получите план со ссылками на доказательства, а не общие советы."
+        title="Помощники, которые следят за проектом"
+        description="AI-диспетчеры — это небольшие автоматические помощники. Каждый следит за своей частью работы: блокерами, связями, качеством или сроками. Не нужно быть техническим специалистом, чтобы ими пользоваться."
         actions={
           <>
             <Badge variant="violet">
@@ -45,7 +46,8 @@ export default async function BrainPage({ searchParams }: BrainPageProps) {
         <span>Демо-режим: разбор имитируется на клиенте</span>
       </div>
 
-      <div className="mt-5">
+      <div className="mt-5 space-y-6">
+        <DispatcherExplainer />
         <BrainClient initialTaskKey={taskParam} />
       </div>
     </>

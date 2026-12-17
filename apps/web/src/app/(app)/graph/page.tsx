@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight, Network, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { GraphClient } from "@/components/graph/graph-client";
+import { ProjectMetaLine } from "@/components/onboarding/project-meta-line";
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/ui/page-header";
 
@@ -42,13 +43,13 @@ export default async function GraphPage({ searchParams }: GraphPageProps) {
         }
       />
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
+      <ProjectMetaLine hint="Нажмите на соседний узел, чтобы пройти по цепочке" />
+
+      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <ShieldCheck className="size-3.5 text-accent-emerald" />
           Связи проверяются триггерами: циклы в blocks и parent_id невозможны
         </span>
-        <span className="text-muted-foreground/50">·</span>
-        <span>Нажмите на соседний узел, чтобы пройти по цепочке</span>
       </div>
 
       <div className="mt-5">

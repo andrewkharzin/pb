@@ -19,7 +19,7 @@ import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import {
-  demoColumns,
+  demoEdges,
   demoNodes,
   demoPeople,
   getOpenBlockers,
@@ -28,6 +28,7 @@ import {
   type DemoNode,
   type DemoStatus,
 } from "@/lib/demo/data";
+import { useOnboarding } from "@/lib/onboarding/store";
 import { cn } from "@/lib/utils";
 
 const assigneeOptions = [
@@ -52,10 +53,13 @@ type Toast = {
 };
 
 export function BoardClient() {
+  const { plan, columns } = useOnboarding();
   const [items, setItems] = useState<DemoNode[]>(() =>
-    demoNodes.filter((node) =>
-      ["task", "bug", "story"].includes(node.type),
-    ),
+    plan
+      ? plan.tasks
+      : demoNodes.filter((node) =>
+          ["task", "bug", "story"].includes(node.type),
+        ),
   );
   const [query, setQuery] = useState("");
   const [assignee, setAssignee] = useState("all");
@@ -66,6 +70,13 @@ export function BoardClient() {
   const [newTitle, setNewTitle] = useState("");
   const [toast, setToast] = useState<Toast | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+
+  const edges = plan?.edges ?? demoEdges;
+
+  // Если план собрали в онбординге после первого рендера — подхватываем его.
+  useEffect(() => {
+    if (plan) setItems(plan.tasks);
+  }, [plan]);
 
   useEffect(() => {
     if (!toast) return;
@@ -98,17 +109,17 @@ export function BoardClient() {
               demoPeople[assignee as keyof typeof demoPeople]?.name;
 
       const matchesBlocked =
-        !onlyBlocked || getOpenBlockers(node.id, items).length > 0;
+        !onlyBlocked || getOpenBlockers(node.id, items, edges).length > 0;
 
       return matchesQuery && matchesAssignee && matchesBlocked;
     });
-  }, [assignee, items, onlyBlocked, query]);
+  }, [assignee, edges, items, onlyBlocked, query]);
 
   const blockedCount = items.filter(
-    (node) => getOpenBlockers(node.id, items).length > 0,
+    (node) => getOpenBlockers(node.id, items, edges).length > 0,
   ).length;
 
-  const flowStats = demoColumns.map((column) => ({
+  const flowStats = columns.map((column) => ({
     ...column,
     count: items.filter((node) => node.status === column.key).length,
   }));
@@ -121,7 +132,7 @@ export function BoardClient() {
     if (!node || node.status === nextStatus) return;
 
     if (nextStatus === "done") {
-      const blockers = getOpenBlockers(node.id, items);
+      const blockers = getOpenBlockers(node.id, items, edges);
 
       if (blockers.length > 0) {
         setToast({
@@ -198,7 +209,7 @@ export function BoardClient() {
   }
 
   async function copyCapsule(node: DemoNode) {
-    const blockers = getOpenBlockers(node.id, items);
+    const blockers = getOpenBlockers(node.id, items, edges);
     const text = [
       `# ${node.key} — ${node.title}`,
       `Статус: ${statusLabels[node.status]} · приоритет: ${priorityMeta[node.priority].label}`,
@@ -346,12 +357,11 @@ export function BoardClient() {
       </div>
 
       <div className="flex items-start gap-3 overflow-x-auto pb-3">
-        {demoColumns.map((column, columnIndex) => {
+        {columns.map((column, columnIndex) => {
           const columnItems = filtered.filter(
             (node) => node.status === column.key,
           );
           const isOver = dragOver === column.key;
-
           return (
             <section
               key={column.key}
@@ -399,7 +409,7 @@ export function BoardClient() {
 
               <div className="flex min-h-[260px] flex-1 flex-col gap-2 p-2.5">
                 {columnItems.map((node) => {
-                  const blockers = getOpenBlockers(node.id, items);
+                  const blockers = getOpenBlockers(node.id, items, edges);
                   const isBlocked = blockers.length > 0;
                   const isDragged = draggedId === node.id;
 

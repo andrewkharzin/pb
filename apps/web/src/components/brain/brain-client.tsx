@@ -21,10 +21,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import {
   demoAiRuns,
+  demoEdges,
   demoNodes,
   getBlockingTargets,
-  getNodeByKey,
-  getNodeById,
   getNodeNeighbors,
   getOpenBlockers,
   getRelatedEdges,
@@ -34,6 +33,7 @@ import {
   type DemoAiRun,
   type DemoNode,
 } from "@/lib/demo/data";
+import { useOnboarding } from "@/lib/onboarding/store";
 import { cn } from "@/lib/utils";
 
 type IncludeKey = "docs" | "git" | "blockers" | "related" | "history";
@@ -87,15 +87,11 @@ const includedTone: Record<
   emerald: { dot: "bg-emerald-300", badge: "emerald" },
 };
 
-const tasks = demoNodes.filter((node) =>
-  ["task", "bug", "story"].includes(node.type),
-);
+const taskTypes = ["task", "bug", "story"];
 
-function initialTask(input?: string) {
-  const found = input ? getNodeByKey(input) : undefined;
-  return found && tasks.some((node) => node.id === found.id)
-    ? found
-    : tasks[0];
+function initialTask(input: string | undefined, tasks: DemoNode[]) {
+  const found = input ? tasks.find((node) => node.key === input) : undefined;
+  return found && taskTypes.includes(found.type) ? found : tasks[0];
 }
 
 function buildAnalysis(
@@ -159,8 +155,13 @@ function buildAnalysis(
 }
 
 export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
+  const { plan } = useOnboarding();
+  const allNodes = plan?.tasks ?? demoNodes;
+  const allEdges = plan?.edges ?? demoEdges;
+  const tasks = allNodes.filter((node) => taskTypes.includes(node.type));
+
   const [selectedId, setSelectedId] = useState(
-    () => initialTask(initialTaskKey).id,
+    () => initialTask(initialTaskKey, tasks).id,
   );
   const [taskQuery, setTaskQuery] = useState("");
   const [includes, setIncludes] =
@@ -181,11 +182,15 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
     return () => window.clearTimeout(timeout);
   }, [copied]);
 
-  const selected = getNodeById(selectedId) ?? tasks[0];
-  const neighbors = useMemo(() => getNodeNeighbors(selected.id), [selected.id]);
-  const neighborNodes = demoNodes.filter((node) => neighbors.has(node.id));
-  const blockers = getOpenBlockers(selected.id);
-  const targets = getBlockingTargets(selected.id);
+  const findById = (id: string) => allNodes.find((node) => node.id === id);
+  const selected = findById(selectedId) ?? tasks[0];
+  const neighbors = useMemo(
+    () => getNodeNeighbors(selected.id, allEdges),
+    [allEdges, selected.id],
+  );
+  const neighborNodes = allNodes.filter((node) => neighbors.has(node.id));
+  const blockers = getOpenBlockers(selected.id, allNodes, allEdges);
+  const targets = getBlockingTargets(selected.id, allNodes, allEdges);
   const docs = neighborNodes.filter((node) => node.type === "doc");
   const gitNodes = neighborNodes.filter((node) =>
     ["commit", "merge_request"].includes(node.type),
@@ -272,7 +277,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
 
     if (includes.related) {
       for (const node of relatedNodes) {
-        const edge = getRelatedEdges(selected.id).find(
+        const edge = getRelatedEdges(selected.id, allEdges).find(
           (item) =>
             item.sourceId === node.id || item.targetId === node.id,
         );
@@ -298,6 +303,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
 
     return items;
   }, [
+    allEdges,
     blockers,
     docs,
     gitNodes,
@@ -449,7 +455,7 @@ export function BrainClient({ initialTaskKey }: { initialTaskKey?: string }) {
           <div className="mt-2 max-h-[330px] space-y-1 overflow-y-auto pr-1">
             {filteredTasks.map((node) => {
               const active = node.id === selectedId;
-              const blocked = getOpenBlockers(node.id).length > 0;
+              const blocked = getOpenBlockers(node.id, allNodes, allEdges).length > 0;
 
               return (
                 <button

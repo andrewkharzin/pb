@@ -4,6 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { ZodError } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { hasSupabaseEnv } from "@/lib/supabase/env";
 import { mapAuthError } from "./errors";
 import { safeNextPath } from "./redirect";
 import { loginSchema, registerSchema } from "./schemas";
@@ -82,6 +83,11 @@ export async function registerAction(
     process.env.NEXT_PUBLIC_SITE_URL ??
     "http://localhost:3000";
 
+  // В демо-режиме (без Supabase) регистрация всё равно ведёт в онбординг.
+  if (!hasSupabaseEnv()) {
+    redirect("/onboarding");
+  }
+
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email: parsed.data.email,
@@ -103,7 +109,7 @@ export async function registerAction(
   }
 
   if (data.session) {
-    redirect("/dashboard");
+    redirect("/onboarding");
   }
 
   redirect("/login?registered=1");
