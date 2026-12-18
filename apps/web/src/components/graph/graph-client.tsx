@@ -16,16 +16,18 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { buildAgentModel } from "@/lib/agents/model";
 import { Badge } from "@/components/ui/badge";
 import {
   demoEdges,
   demoNodes,
+  demoProject,
   getOpenBlockers,
   getRelatedEdges,
   graphPositions,
   relationLabels,
   statusLabels,
-  typeLabels,
+  typeLabels as demoTypeLabels,
   type DemoEdge,
   type DemoEdgeRelation,
   type DemoNode,
@@ -48,6 +50,23 @@ const NODE_HALF_H = 31;
 const VIEW_W = 1090;
 const VIEW_H = 640;
 
+const typeLabels = { ...demoTypeLabels, agent: "AI-агент" };
+const agentType = "agent" as DemoNode["type"];
+const agentNodes = buildAgentModel(demoNodes, demoEdges, demoProject).agents.map(
+  (agent, index): DemoNode => ({
+    id: `agent-${agent.role}`, key: `AI-${agent.role}`, type: agentType,
+    title: agent.name, summary: `${agent.roleLabel} · ${agent.scopeLabel}`,
+    number: index + 1, position: demoNodes.length + index, status: "in_progress",
+    priority: "medium", progress: agent.autonomy, tags: [agent.scopeLabel],
+    assignee: null, comments: 0, updatedAt: "—",
+  }),
+);
+const graphNodes = [...demoNodes, ...agentNodes];
+const demoPositions: typeof graphPositions = {
+  ...graphPositions,
+  ...Object.fromEntries(agentNodes.map((node, i) => [node.id, { x: 170 + i * 250, y: 645 }])),
+};
+
 type Point = { x: number; y: number };
 
 function getEdgePoints(source: Point, target: Point) {
@@ -68,6 +87,7 @@ function getEdgePoints(source: Point, target: Point) {
 }
 
 function nodePalette(node: DemoNode) {
+  if (node.type === agentType) return { stroke: "var(--accent-violet)", fill: "var(--card)" };
   if (node.type === "doc") return { stroke: "var(--accent-violet)", fill: "var(--card)" };
   if (node.type === "commit" || node.type === "merge_request")
     return { stroke: "var(--accent-amber)", fill: "var(--card)" };
@@ -107,9 +127,9 @@ function edgeIsVisible(edge: DemoEdge, relations: Set<DemoEdgeRelation>) {
 
 export function GraphClient({ initialKey }: { initialKey?: string }) {
   const { plan } = useOnboarding();
-  const nodes = plan?.tasks ?? demoNodes;
+  const nodes = plan?.tasks ?? graphNodes;
   const edges = plan?.edges ?? demoEdges;
-  const positions = plan?.positions ?? graphPositions;
+  const positions = plan?.positions ?? demoPositions;
 
   const findById = (id: string) => nodes.find((node) => node.id === id);
   const findByKey = (key: string) => nodes.find((node) => node.key === key);
@@ -289,7 +309,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
           <div className="nf-no-scrollbar relative overflow-x-auto">
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_40%_35%,color-mix(in_oklab,var(--accent-cyan)_6%,transparent),transparent_55%)]" />
             <svg
-              viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
+              viewBox={`0 0 ${VIEW_W} ${plan ? VIEW_H : 700}`}
               className="h-auto min-h-[520px] w-full min-w-[720px] sm:min-w-[880px]"
               role="img"
               aria-label="Интерактивный граф контекста проекта"

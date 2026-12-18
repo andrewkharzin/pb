@@ -30,6 +30,7 @@ import {
   getOpenBlockers,
   statusLabels,
 } from "@/lib/demo/data";
+import { buildSnapshots, detectStall } from "@/lib/trends/snapshots";
 import { cn } from "@/lib/utils";
 import { useOnboarding } from "@/lib/onboarding/store";
 
@@ -108,6 +109,11 @@ export function DashboardPulse() {
     (node) => node.status === "in_progress",
   ).length;
   const inReview = tasks.filter((node) => node.status === "review").length;
+  const snapshots = buildSnapshots(tasks, { key: plan?.project.key ?? demoProject.key, progress }, edges);
+  const trend = detectStall(snapshots);
+  const bars = snapshots.flatMap(({ progress }, i) =>
+    i ? [(snapshots[i - 1].progress + progress) / 2, progress] : [progress],
+  );
   return (
     <>
       <PageHeader
@@ -218,6 +224,20 @@ export function DashboardPulse() {
                 <p className="text-[10px] text-muted-foreground">{label}</p>
               </div>
             ))}
+          </div>
+          <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-border pt-4">
+            <div className="flex-1 basis-52">
+              <h3 className="text-sm font-semibold">Тренд</h3>
+              <p className={cn("mt-1 text-sm", trend.stalled ? "text-accent-amber" : "text-accent-emerald")}>
+                {trend.message}
+              </p>
+              <p className="mt-1 text-xs text-muted-foreground">Снапшоты: прогресс · блокеры · стоимость</p>
+            </div>
+            <div aria-hidden="true" className="flex h-14 w-32 items-end gap-1">
+              {bars.map((height, i) => (
+                <div key={i} className="min-h-0.5 flex-1 rounded-t bg-accent-cyan" style={{ height: `${height}%` }} />
+              ))}
+            </div>
           </div>
         </Panel>
 

@@ -7,6 +7,7 @@ import {
   Columns3,
   GitBranch,
   GitFork,
+  Bot,
   Gem,
   LayoutDashboard,
   LogIn,
@@ -113,6 +114,7 @@ const primaryNav = [
     icon: Sparkles,
     badge: "AI",
   },
+  { href: "/agents", label: "AI-агенты", hint: "Правами и журналом", icon: Bot },
   {
     href: "/portfolio",
     label: "Portfolio Forge",

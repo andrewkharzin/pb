@@ -20,6 +20,7 @@ import {
 import { DashboardPlanBanner } from "@/components/onboarding/dashboard-plan-banner";
 import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/ui/panel";
+import { AgentStrip } from "@/components/agents/agent-strip";
 import { ValueStrip } from "@/components/value/value-strip";
 import { demoActivity, demoAiRuns } from "@/lib/demo/data";
 import { cn } from "@/lib/utils";
@@ -75,6 +76,7 @@ export default function DashboardPage() {
       <div className="space-y-6">
         <DashboardPlanBanner />
         <ValueStrip />
+        <AgentStrip />
 
         <DashboardPulse />
 
