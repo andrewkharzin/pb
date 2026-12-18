@@ -7,14 +7,15 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 
 const inter = Inter({
-  subsets: ["latin", "cyrillic"],
+  // latin-ext carries the ruble sign (₽) and other typographic currency glyphs.
+  subsets: ["latin", "latin-ext", "cyrillic"],
   variable: "--font-sans",
   display: "swap",
 });
 
 // Sci-fi display face — supports cyrillic + latin for headings.
 const exo = Exo_2({
-  subsets: ["latin", "cyrillic"],
+  subsets: ["latin", "latin-ext", "cyrillic"],
   variable: "--font-display",
   display: "swap",
 });

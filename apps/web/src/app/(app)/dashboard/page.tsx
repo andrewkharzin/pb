@@ -20,6 +20,7 @@ import {
 import { DashboardPlanBanner } from "@/components/onboarding/dashboard-plan-banner";
 import { Badge } from "@/components/ui/badge";
 import { Panel } from "@/components/ui/panel";
+import { ValueStrip } from "@/components/value/value-strip";
 import { demoActivity, demoAiRuns } from "@/lib/demo/data";
 import { cn } from "@/lib/utils";
 
@@ -36,6 +37,12 @@ const toneClasses = {
 };
 
 const quickLinks = [
+  {
+    href: "/value",
+    icon: TrendingUp,
+    title: "Value OS",
+    text: "Деньги и репутация: воронка, импульс и следующее лучшее действие.",
+  },
   {
     href: "/board",
     icon: Columns3,
@@ -67,10 +74,11 @@ export default function DashboardPage() {
     <PulseProvider>
       <div className="space-y-6">
         <DashboardPlanBanner />
+        <ValueStrip />
 
         <DashboardPulse />
 
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           {quickLinks.map(({ href, icon: Icon, title, text }, index) => (
             <Link
               key={href}

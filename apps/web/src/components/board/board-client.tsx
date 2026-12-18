@@ -29,6 +29,7 @@ import {
   type DemoStatus,
 } from "@/lib/demo/data";
 import { useOnboarding } from "@/lib/onboarding/store";
+import { rubles, useValueModel } from "@/lib/value/use-value-model";
 import { ContextBanner } from "@/components/onboarding/context-banner";
 import { openDeployGate } from "@/components/onboarding/deploy-gate";
 import { cn } from "@/lib/utils";
@@ -56,6 +57,8 @@ type Toast = {
 
 export function BoardClient() {
   const { plan, columns } = useOnboarding();
+  const { tasks } = useValueModel();
+  const values = useMemo(() => new Map(tasks.map((task) => [task.taskId, task])), [tasks]);
   const [items, setItems] = useState<DemoNode[]>(() =>
     plan
       ? plan.tasks
@@ -414,6 +417,7 @@ export function BoardClient() {
 
               <div className="flex min-h-[260px] flex-1 flex-col gap-2 p-2.5">
                 {columnItems.map((node) => {
+                  const value = values.get(node.id);
                   const blockers = getOpenBlockers(node.id, items, edges);
                   const isBlocked = blockers.length > 0;
                   const isDragged = draggedId === node.id;
@@ -510,7 +514,7 @@ export function BoardClient() {
                         </div>
                       )}
 
-                      <div className="mt-2.5 flex items-center justify-between border-t border-border/60 pt-2">
+                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 border-t border-border/60 pt-2">
                         <div className="flex items-center gap-2 text-[9px] tabular-nums text-muted-foreground/70">
                           {node.git && node.git.length > 0 && (
                             <span className="inline-flex items-center gap-1">
@@ -529,6 +533,11 @@ export function BoardClient() {
                             </span>
                           )}
                         </div>
+                        {value && (
+                          <Badge variant={value.kind === "money" ? "emerald" : "violet"} className="whitespace-nowrap text-[10px]">
+                            {value.kind === "money" ? rubles(value.amount) : `+${value.amount} реп`}
+                          </Badge>
+                        )}
                         {node.assignee ? (
                           <Avatar person={node.assignee} size="sm" />
                         ) : (

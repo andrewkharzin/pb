@@ -516,7 +516,7 @@ body {
 @keyframes nf-page-in {
   from { opacity: 0; transform: translateY(8px); }
 }
-.nf-workspace > :not(script, style) {
+.nf-page-in, .nf-workspace > :not(script, style) {
   min-width: 0;
   animation: nf-page-in 320ms var(--ease-decelerate) backwards;
 }
@@ -565,7 +565,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nf-workspace > *, .nf-graph-node, .nf-workspace a, .nf-workspace a::after,
+  .nf-page-in, .nf-workspace > *, .nf-graph-node, .nf-workspace a, .nf-workspace a::after,
   .nf-workspace-dialog, .nf-workspace-dialog [data-slot="button"] {
     animation: none !important;
     transition: none !important;

@@ -7,6 +7,7 @@ import {
   Columns3,
   GitBranch,
   GitFork,
+  Gem,
   LayoutDashboard,
   LogIn,
   LogOut,
@@ -78,6 +79,7 @@ const primaryNav = [
     hint: "Пульт проекта",
     icon: LayoutDashboard,
   },
+  { href: "/value", label: "Ценность", hint: "Деньги и репутация", icon: Gem },
   {
     href: "/onboarding",
     label: "Сборка проекта",
