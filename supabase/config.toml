@@ -53,3 +53,9 @@ port = 54327
 [edge_runtime]
 enabled = true
 policy = "per_worker"
+
+# MCP server for external AI clients (read-only, RLS-scoped). No JWT
+# verification at the gateway: the function itself requires the caller's
+# Authorization header and performs all reads with that JWT, so RLS applies.
+[functions.mcp]
+verify_jwt = false

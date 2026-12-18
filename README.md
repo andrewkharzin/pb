@@ -25,10 +25,13 @@ nodifly/
 │       └── .env.example
 ├── docs/
 │   ├── architecture.md
-│   └── flows.md
+│   ├── flows.md
+│   └── mcp.md
 └── supabase/
     ├── config.toml
     ├── seed.sql
+    ├── functions/
+    │   └── mcp/                  # MCP-сервер (Edge Function, только чтение)
     └── migrations/
         ├── 20261216000001_extensions.sql
         ├── 20261216000002_core_identity.sql
@@ -125,7 +128,7 @@ npm run web:lint
 ## Что ещё не реализовано
 
 - Broadcast-триггеры Realtime и политики `realtime.messages`;
-- pgflow-флоу и Edge Functions (`git-webhook`, `ai-dispatcher`, `portfolio-forge`);
+- pgflow-флоу и Edge Functions (`git-webhook`, `ai-dispatcher`, `portfolio-forge`); MCP-сервер (`functions/mcp`) — исключение, уже задеплоен и работает (см. `docs/mcp.md`);
 - подключение экранов к реальным таблицам Supabase вместо demo-фикстур (сейчас интерактив и guardrails имитируются на клиенте);
 - редакторы документов и полноценные CRUD-экраны проектов/досок;
 - наполнение seed для новых таблиц (интеграции, портфолио, комментарии).
