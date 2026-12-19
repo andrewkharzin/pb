@@ -19,6 +19,8 @@ import {
 } from "@/components/dashboard/dashboard-pulse";
 import { DashboardPlanBanner } from "@/components/onboarding/dashboard-plan-banner";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/ui/page-header";
 import { Panel } from "@/components/ui/panel";
 import { AgentStrip } from "@/components/agents/agent-strip";
 import { ValueStrip } from "@/components/value/value-strip";
@@ -74,6 +76,25 @@ export default function DashboardPage() {
   return (
     <PulseProvider>
       <div className="space-y-6">
+        <PageHeader
+          eyebrow="Обзор"
+          title="Пульт проекта"
+          description="Ценность, критическая цепочка, AI-прогоны и контекст — всё рабочее пространство на одном экране."
+          actions={
+            <>
+              <Badge variant="emerald">
+                <span className="size-1.5 rounded-full bg-accent-emerald" />
+                live demo
+              </Badge>
+              <Button asChild variant="secondary">
+                <Link href="/onboarding">
+                  <Sparkles className="text-accent-violet" />
+                  Собрать проект
+                </Link>
+              </Button>
+            </>
+          }
+        />
         <DashboardPlanBanner />
         <ValueStrip />
         <AgentStrip />

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { BoardClient } from "@/components/board/board-client";
 import { ProjectMetaLine } from "@/components/onboarding/project-meta-line";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { ProjectViewTabs } from "@/components/workspace/project-view-tabs";
 
@@ -24,14 +25,13 @@ export default function BoardPage() {
               <ShieldCheck className="size-3" />
               Инварианты БД
             </Badge>
-            <Link
-              href="/brain"
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-muted/30 px-3.5 text-xs text-foreground/90 transition hover:border-primary/30 hover:text-foreground"
-            >
-              <Sparkles className="size-3.5 text-accent-violet" />
-              AI-диспетчер
-              <ArrowUpRight className="size-3" />
-            </Link>
+            <Button asChild variant="secondary">
+              <Link href="/brain">
+                <Sparkles className="text-accent-violet" />
+                AI-диспетчер
+                <ArrowUpRight className="size-3" />
+              </Link>
+            </Button>
           </>
         }
       />

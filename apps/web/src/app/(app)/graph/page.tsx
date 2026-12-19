@@ -4,6 +4,7 @@ import Link from "next/link";
 import { GraphClient } from "@/components/graph/graph-client";
 import { ProjectMetaLine } from "@/components/onboarding/project-meta-line";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { ProjectViewTabs } from "@/components/workspace/project-view-tabs";
 
@@ -33,13 +34,12 @@ export default async function GraphPage({ searchParams }: GraphPageProps) {
               <Network className="size-3" />
               nodes + edges
             </Badge>
-            <Link
-              href="/why"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3.5 text-xs text-foreground/90 hover:border-accent-violet/30 hover:text-foreground"
-            >
-              Зачем это
-              <ArrowUpRight className="size-3" />
-            </Link>
+            <Button asChild variant="secondary">
+              <Link href="/why">
+                Зачем это
+                <ArrowUpRight className="size-3" />
+              </Link>
+            </Button>
           </>
         }
       />

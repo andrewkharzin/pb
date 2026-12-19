@@ -15,8 +15,9 @@ import {
   Zap,
 } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/brand/logo";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { SiteShell } from "@/components/site/site-shell";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Почему NodiFly — не ещё один трекер",
@@ -149,49 +150,27 @@ const differentiators = [
   },
 ];
 
+const primaryCta = cn(
+  buttonVariants({ size: "lg" }),
+  "nf-glow h-11 rounded-xl px-5",
+);
+const secondaryCta = cn(
+  buttonVariants({ variant: "outline", size: "lg" }),
+  "h-11 rounded-xl px-5",
+);
+
 export default function WhyPage() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
-      <div className="pointer-events-none absolute inset-0 opacity-70 bg-[radial-gradient(circle_at_15%_0%,color-mix(in_oklab,var(--primary)_12%,transparent),transparent_34%),radial-gradient(circle_at_88%_12%,color-mix(in_oklab,var(--chart-2)_9%,transparent),transparent_32%)]" />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.18] [background-image:linear-gradient(to_right,rgba(148,163,184,0.3)_1px,transparent_1px),linear-gradient(to_bottom,rgba(148,163,184,0.3)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:radial-gradient(ellipse_at_top,black_10%,transparent_65%)]" />
-
-      <header className="relative border-b border-border">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6">
-          <Logo />
-          <nav className="flex items-center gap-2">
-            <Link
-              href="/"
-              className="hidden h-9 items-center rounded-lg px-3 text-sm text-muted-foreground transition hover:bg-muted/40 hover:text-foreground sm:inline-flex"
-            >
-              На главную
-            </Link>
-            <ThemeToggle />
-            <Link
-              href="/login"
-              className="inline-flex h-9 items-center rounded-lg px-3 text-sm text-foreground/90 transition hover:bg-muted/40 hover:text-foreground"
-            >
-              Войти
-            </Link>
-            <Link
-              href="/register"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
-            >
-              Создать аккаунт
-              <ArrowRight className="size-3.5" />
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      <main className="relative mx-auto max-w-6xl px-5 sm:px-6">
+    <SiteShell active="/why">
+      <div className="nf-container">
         <section className="py-16 sm:py-24">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1 text-xs text-accent-cyan">
+          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1 text-xs font-medium text-accent-cyan">
             <Sparkles className="size-3.5" />
             Манифест NodiFly
           </div>
-          <h1 className="mt-5 max-w-4xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
+          <h1 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-6xl">
             Не ещё один трекер.{" "}
-            <span className="text-primary">Операционная система контекста.</span>
+            <span className="nf-brand-gradient">Операционная система контекста.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-7 text-muted-foreground">
             Jira, Linear и Notion отлично считают статусы. Но они не знают, что
@@ -200,17 +179,11 @@ export default function WhyPage() {
             портфолио.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/dashboard"
-              className="inline-flex h-11 items-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
-            >
+            <Link href="/dashboard" className={primaryCta}>
               Открыть рабочее пространство
               <ArrowRight className="size-4" />
             </Link>
-            <Link
-              href="/board"
-              className="inline-flex h-11 items-center gap-2 rounded-xl border border-border px-5 text-sm text-foreground/90 transition hover:border-border hover:bg-muted/40 hover:text-foreground"
-            >
+            <Link href="/board" className={secondaryCta}>
               Попробовать guardrail на канбане
             </Link>
           </div>
@@ -234,9 +207,7 @@ export default function WhyPage() {
         </section>
 
         <section className="border-t border-border py-14">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-accent-cyan">
-            Знакомая боль
-          </p>
+          <p className="nf-eyebrow">Знакомая боль</p>
           <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
             Почему обычные трекеры буксуют, когда приходит AI
           </h2>
@@ -244,7 +215,7 @@ export default function WhyPage() {
             {problems.map(({ icon: Icon, title, text }) => (
               <article
                 key={title}
-                className="rounded-2xl border border-border bg-card/50 p-5"
+                className="nf-card-interactive rounded-2xl border border-border bg-card/50 p-5"
               >
                 <span className="flex size-9 items-center justify-center rounded-xl border border-border bg-muted/30">
                   <Icon className="size-4 text-foreground/90" />
@@ -257,9 +228,7 @@ export default function WhyPage() {
         </section>
 
         <section className="border-t border-border py-14">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-accent-cyan">
-            Сравнение
-          </p>
+          <p className="nf-eyebrow">Сравнение</p>
           <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
             Карточка против узла графа
           </h2>
@@ -299,9 +268,7 @@ export default function WhyPage() {
         </section>
 
         <section className="border-t border-border py-14">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-accent-cyan">
-            Фишки, которые можно потрогать
-          </p>
+          <p className="nf-eyebrow">Фишки, которые можно потрогать</p>
           <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
             Не слайды — живые интерактивные экраны
           </h2>
@@ -311,7 +278,7 @@ export default function WhyPage() {
               <Link
                 key={title}
                 href={href}
-                className="group rounded-2xl border border-border bg-card/50 p-5 transition hover:border-primary/25 hover:bg-muted/40"
+                className="nf-card-interactive group rounded-2xl border border-border bg-card/50 p-5"
               >
                 <div className="flex items-center justify-between">
                   <Icon className={`size-4 ${accent}`} />
@@ -327,12 +294,11 @@ export default function WhyPage() {
         </section>
 
         <section className="pb-20">
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card/60 p-7 sm:p-10">
+          <div className="relative overflow-hidden rounded-2xl border border-border bg-card/60 p-7 sm:p-10">
+            <div className="pointer-events-none absolute inset-0 nf-nebula opacity-20" />
             <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-accent-cyan">
-                  Попробуйте сами
-                </p>
+                <p className="nf-eyebrow">Попробуйте сами</p>
                 <h2 className="mt-3 max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">
                   Откройте демо и сломайте пару инвариантов
                 </h2>
@@ -343,41 +309,18 @@ export default function WhyPage() {
                 </p>
               </div>
               <div className="flex shrink-0 flex-col gap-2 sm:flex-row lg:flex-col">
-                <Link
-                  href="/board"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
-                >
+                <Link href="/board" className={primaryCta}>
                   Открыть канбан
                   <ArrowRight className="size-4" />
                 </Link>
-                <Link
-                  href="/register"
-                  className="inline-flex h-11 items-center justify-center rounded-xl border border-border px-5 text-sm text-foreground transition hover:border-border hover:bg-muted/40"
-                >
+                <Link href="/register" className={secondaryCta}>
                   Создать аккаунт
                 </Link>
               </div>
             </div>
           </div>
         </section>
-      </main>
-
-      <footer className="relative border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-6 text-[11px] text-muted-foreground/70 sm:px-6">
-          <span>NodiFly · граф задач, кода и документации</span>
-          <div className="flex gap-4">
-            <Link href="/" className="hover:text-foreground">
-              Главная
-            </Link>
-            <Link href="/login" className="hover:text-foreground">
-              Вход
-            </Link>
-            <Link href="/dashboard" className="hover:text-foreground">
-              Демо
-            </Link>
-          </div>
-        </div>
-      </footer>
-    </div>
+      </div>
+    </SiteShell>
   );
 }

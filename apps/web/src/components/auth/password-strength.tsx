@@ -17,11 +17,11 @@ const checks = [
 ];
 
 const levels = [
-  { label: "Слишком простой", color: "bg-rose-400", text: "text-accent-rose" },
-  { label: "Слабый", color: "bg-orange-400", text: "text-accent-amber" },
-  { label: "Средний", color: "bg-amber-300", text: "text-accent-amber" },
-  { label: "Хороший", color: "bg-cyan-300", text: "text-accent-cyan" },
-  { label: "Надёжный", color: "bg-emerald-400", text: "text-accent-emerald" },
+  { label: "Слишком простой", color: "bg-accent-rose", text: "text-accent-rose" },
+  { label: "Слабый", color: "bg-accent-rose/70", text: "text-accent-amber" },
+  { label: "Средний", color: "bg-accent-amber", text: "text-accent-amber" },
+  { label: "Хороший", color: "bg-accent-cyan", text: "text-accent-cyan" },
+  { label: "Надёжный", color: "bg-accent-emerald", text: "text-accent-emerald" },
 ];
 
 export function PasswordStrength({ password }: PasswordStrengthProps) {

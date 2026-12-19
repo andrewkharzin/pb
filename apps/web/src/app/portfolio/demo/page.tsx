@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { Logo } from "@/components/brand/logo";
-import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { SiteShell } from "@/components/site/site-shell";
+import { Button } from "@/components/ui/button";
 import { demoPortfolios, type PortfolioAccent } from "@/lib/demo/portfolios";
 import { cn } from "@/lib/utils";
 
@@ -15,41 +15,33 @@ export const metadata: Metadata = {
 
 const accentStyles: Record<
   PortfolioAccent,
-  { text: string; chip: string; solid: string; ring: string }
+  { text: string; chip: string; solid: string }
 > = {
   cyan: {
-    text: "text-cyan-700 dark:text-cyan-300",
-    chip: "border-cyan-600/20 bg-cyan-500/[0.07] text-cyan-800 dark:border-cyan-300/20 dark:bg-cyan-400/10 dark:text-cyan-200",
-    solid:
-      "bg-cyan-600 text-white group-hover:bg-cyan-700 dark:bg-cyan-400 dark:text-slate-950 dark:group-hover:bg-cyan-300",
-    ring: "hover:border-cyan-600/30 dark:hover:border-cyan-300/30",
+    text: "text-accent-cyan",
+    chip: "border-accent-cyan/20 bg-accent-cyan/[0.07] text-accent-cyan",
+    solid: "bg-accent-cyan text-background group-hover:opacity-90",
   },
   violet: {
-    text: "text-violet-700 dark:text-violet-300",
-    chip: "border-violet-600/20 bg-violet-500/[0.07] text-violet-800 dark:border-violet-300/20 dark:bg-violet-400/10 dark:text-violet-200",
-    solid:
-      "bg-violet-600 text-white group-hover:bg-violet-700 dark:bg-violet-400 dark:text-slate-950 dark:group-hover:bg-violet-300",
-    ring: "hover:border-violet-600/30 dark:hover:border-violet-300/30",
+    text: "text-accent-violet",
+    chip: "border-accent-violet/20 bg-accent-violet/[0.07] text-accent-violet",
+    solid: "bg-accent-violet text-background group-hover:opacity-90",
   },
   emerald: {
-    text: "text-emerald-700 dark:text-emerald-300",
-    chip: "border-emerald-600/20 bg-emerald-500/[0.07] text-emerald-800 dark:border-emerald-300/20 dark:bg-emerald-400/10 dark:text-emerald-200",
-    solid:
-      "bg-emerald-600 text-white group-hover:bg-emerald-700 dark:bg-emerald-400 dark:text-slate-950 dark:group-hover:bg-emerald-300",
-    ring: "hover:border-emerald-600/30 dark:hover:border-emerald-300/30",
+    text: "text-accent-emerald",
+    chip: "border-accent-emerald/20 bg-accent-emerald/[0.07] text-accent-emerald",
+    solid: "bg-accent-emerald text-background group-hover:opacity-90",
   },
   amber: {
-    text: "text-amber-700 dark:text-amber-300",
-    chip: "border-amber-600/25 bg-amber-500/[0.08] text-amber-800 dark:border-amber-300/20 dark:bg-amber-400/10 dark:text-amber-200",
-    solid:
-      "bg-amber-600 text-white group-hover:bg-amber-700 dark:bg-amber-400 dark:text-slate-950 dark:group-hover:bg-amber-300",
-    ring: "hover:border-amber-600/30 dark:hover:border-amber-300/30",
+    text: "text-accent-amber",
+    chip: "border-accent-amber/25 bg-accent-amber/[0.08] text-accent-amber",
+    solid: "bg-accent-amber text-background group-hover:opacity-90",
   },
 };
 
 export default function DemoPortfolioGalleryPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <SiteShell active="/portfolio/demo">
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
@@ -57,56 +49,14 @@ export default function DemoPortfolioGalleryPage() {
         К содержанию
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 supports-[backdrop-filter]:bg-background/70 supports-[backdrop-filter]:backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-          <Logo href="/" brand />
-
-          <nav
-            aria-label="Навигация по демо"
-            className="hidden items-center gap-7 text-sm text-muted-foreground md:flex"
-          >
-            <Link href="/portfolio" className="transition hover:text-foreground">
-              Portfolio Forge
-            </Link>
-            <Link
-              href="/portfolio/demo"
-              className="font-medium text-foreground"
-              aria-current="page"
-            >
-              Демо-портфолио
-            </Link>
-            <Link href="/why" className="transition hover:text-foreground">
-              Почему NodiFly
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-2">
-            <Link
-              href="/portfolio"
-              className="hidden h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-xs font-medium text-muted-foreground transition hover:bg-muted/50 hover:text-foreground sm:inline-flex"
-            >
-              <ArrowLeft className="size-3.5" />
-              Portfolio Forge
-            </Link>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
-
-      <main id="content">
-        <section className="relative overflow-hidden border-b border-border/60">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:64px_64px] opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_76%)]"
-          />
-          <div className="relative mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20 lg:py-24">
-            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-cyan-700 dark:text-cyan-300">
-              Демо-галерея · 4 портфолио
-            </p>
-            <h1 className="mt-4 max-w-4xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-foreground sm:text-5xl lg:text-6xl">
+      <div id="content">
+        <section className="relative border-b border-border/60">
+          <div className="nf-container py-14 sm:py-20">
+            <p className="nf-eyebrow">Демо-галерея · 4 портфолио</p>
+            <h1 className="mt-4 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Портфолио, которые можно прочитать за минуту.
             </h1>
-            <p className="mt-6 max-w-2xl text-pretty text-base leading-7 text-foreground/75 sm:text-lg sm:leading-8">
+            <p className="mt-6 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
               Четыре самостоятельные публичные страницы для разных ролей.
               В каждой — изометрические экраны продуктов, кейсы с задачей,
               решением и измеримым результатом, а также доказательства из графа
@@ -115,18 +65,26 @@ export default function DemoPortfolioGalleryPage() {
 
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-2">
-                <Sparkles className="size-4 text-cyan-600 dark:text-cyan-300" />
+                <Sparkles className="size-4 text-accent-cyan" />
                 Работают в светлой и тёмной теме
               </span>
               <span className="text-border">/</span>
               <span>Каждый блок можно сверить с исходным узлом</span>
+            </div>
+            <div className="mt-8">
+              <Button asChild variant="secondary">
+                <Link href="/portfolio">
+                  <ArrowLeft />
+                  Portfolio Forge
+                </Link>
+              </Button>
             </div>
           </div>
         </section>
 
         <section
           aria-label="Список демо-портфолио"
-          className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-20"
+          className="nf-container py-14 sm:py-20"
         >
           <div className="grid gap-6 lg:grid-cols-2">
             {demoPortfolios.map((portfolio, index) => {
@@ -135,13 +93,10 @@ export default function DemoPortfolioGalleryPage() {
                 <Link
                   key={portfolio.slug}
                   href={`/portfolio/demo/${portfolio.slug}`}
-                  className={cn(
-                    "group flex flex-col overflow-hidden rounded-[28px] border border-border/70 bg-card/60 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                    a.ring,
-                  )}
+                  className="nf-card-interactive group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="p-2.5 pb-0 sm:p-3 sm:pb-0">
-                    <div className="overflow-hidden rounded-[20px] border border-border/60 bg-[#eaf1f8]">
+                    <div className="overflow-hidden rounded-xl border border-border/60 bg-muted">
                       <Image
                         src={portfolio.heroImage}
                         alt={portfolio.heroAlt}
@@ -218,8 +173,9 @@ export default function DemoPortfolioGalleryPage() {
             })}
           </div>
 
-          <aside className="mt-12 flex flex-col gap-4 rounded-3xl border border-border/70 bg-muted/30 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div>
+          <aside className="relative mt-12 flex flex-col gap-4 overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div className="pointer-events-none absolute inset-0 nf-nebula opacity-20" />
+            <div className="relative">
               <h2 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
                 Хотите собрать такое же из своих доказательств?
               </h2>
@@ -228,39 +184,15 @@ export default function DemoPortfolioGalleryPage() {
                 коммитов и документов, а вы проверяете каждый тезис по графу.
               </p>
             </div>
-            <Link
-              href="/portfolio"
-              className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-border bg-background px-5 text-sm font-medium text-foreground transition hover:bg-muted/60"
-            >
-              Открыть Portfolio Forge
-              <ArrowUpRight className="size-4 text-muted-foreground" />
-            </Link>
+            <Button asChild variant="outline" className="relative h-11 shrink-0 rounded-xl px-5">
+              <Link href="/portfolio">
+                Открыть Portfolio Forge
+                <ArrowUpRight className="size-4 text-muted-foreground" />
+              </Link>
+            </Button>
           </aside>
         </section>
-      </main>
-
-      <footer className="border-t border-border/60">
-        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-7 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
-          <p>© 2026 NodiFly. Демонстрационные портфолио.</p>
-          <nav
-            aria-label="Навигация в подвале"
-            className="flex flex-wrap items-center gap-x-5 gap-y-2"
-          >
-            <Link href="/" className="transition hover:text-foreground">
-              NodiFly
-            </Link>
-            <Link
-              href="/portfolio"
-              className="transition hover:text-foreground"
-            >
-              Portfolio Forge
-            </Link>
-            <Link href="/why" className="transition hover:text-foreground">
-              Возможности
-            </Link>
-          </nav>
-        </div>
-      </footer>
-    </div>
+      </div>
+    </SiteShell>
   );
 }

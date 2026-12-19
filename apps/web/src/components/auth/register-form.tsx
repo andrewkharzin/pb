@@ -47,7 +47,7 @@ export function RegisterForm({ error }: RegisterFormProps) {
             className={cn(
               inputClassName,
               "pl-10",
-              displayNameError && "border-rose-400/60",
+              displayNameError && "border-destructive/60",
             )}
             required
           />
@@ -70,7 +70,7 @@ export function RegisterForm({ error }: RegisterFormProps) {
             className={cn(
               inputClassName,
               "pl-10",
-              emailError && "border-rose-400/60",
+              emailError && "border-destructive/60",
             )}
             required
           />

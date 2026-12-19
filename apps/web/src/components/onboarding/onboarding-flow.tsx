@@ -26,11 +26,11 @@ import { GenerationAnimation } from "./generation-animation";
 type Stage = "idea" | "generating" | "result";
 
 const stageTaskTone: Record<string, string> = {
-  backlog: "border-slate-400/25 bg-slate-400/10 text-foreground/70",
-  todo: "border-primary/25 bg-primary/10 text-accent-cyan",
-  in_progress: "border-amber-400/25 bg-amber-400/10 text-accent-amber",
-  review: "border-violet-400/25 bg-violet-400/10 text-accent-violet",
-  done: "border-emerald-400/25 bg-emerald-400/10 text-accent-emerald",
+  backlog: "border-border bg-muted/40 text-foreground/70",
+  todo: "border-accent-cyan/25 bg-accent-cyan/10 text-accent-cyan",
+  in_progress: "border-accent-amber/25 bg-accent-amber/10 text-accent-amber",
+  review: "border-accent-violet/25 bg-accent-violet/10 text-accent-violet",
+  done: "border-accent-emerald/25 bg-accent-emerald/10 text-accent-emerald",
 };
 
 export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
@@ -150,7 +150,7 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
   return (
     <div className="mx-auto w-full max-w-5xl">
       <div className="mb-6 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-medium text-accent-emerald">
+        <span className="inline-flex items-center gap-2 rounded-full border border-accent-emerald/30 bg-accent-emerald/10 px-3 py-1 text-xs font-medium text-accent-emerald">
           <Sparkles className="size-3.5" />
           Готово за несколько секунд
         </span>

@@ -10,6 +10,7 @@ import { PortfolioClient } from "@/components/portfolio/portfolio-client";
 import { DeviceShot } from "@/components/portfolio/product-shot";
 import { shotKind } from "@/lib/demo/shot-kind";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { demoPortfolios } from "@/lib/demo/portfolios";
 
@@ -30,13 +31,12 @@ export default function PortfolioPage() {
               <ShieldCheck className="size-3" />
               evidence-first
             </Badge>
-            <Link
-              href="/graph"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3.5 text-xs text-foreground/90 transition hover:border-cyan-400/30 hover:text-foreground"
-            >
-              Посмотреть доказательства
-              <ArrowUpRight className="size-3" />
-            </Link>
+            <Button asChild variant="secondary">
+              <Link href="/graph">
+                Посмотреть доказательства
+                <ArrowUpRight className="size-3" />
+              </Link>
+            </Button>
           </>
         }
       />
@@ -72,13 +72,12 @@ export default function PortfolioPage() {
               </label>
             ))}
           </fieldset>
-          <Link
-            href="/portfolio/demo"
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3.5 text-xs font-medium text-foreground/90 transition hover:border-cyan-400/30 hover:text-foreground"
-          >
-            Открыть галерею
-            <ArrowUpRight className="size-3.5" />
-          </Link>
+          <Button asChild variant="secondary">
+            <Link href="/portfolio/demo">
+              Открыть галерею
+              <ArrowUpRight className="size-3.5" />
+            </Link>
+          </Button>
         </div>
 
         <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -108,7 +107,7 @@ export default function PortfolioPage() {
                     {portfolio.role}
                   </p>
                 </div>
-                <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition group-hover:text-cyan-500" />
+                <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition group-hover:text-accent-cyan" />
               </div>
             </Link>
           ))}

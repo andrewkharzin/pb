@@ -9,19 +9,17 @@ type AuthAlertProps = {
 
 const styles = {
   error: {
-    wrapper:
-      "border-rose-400/25 bg-rose-500/10 text-accent-rose",
+    wrapper: "border-accent-rose/25 bg-accent-rose/10 text-accent-rose",
     icon: "text-accent-rose",
     Icon: AlertCircle,
   },
   success: {
-    wrapper:
-      "border-emerald-400/25 bg-emerald-500/10 text-accent-emerald",
+    wrapper: "border-accent-emerald/25 bg-accent-emerald/10 text-accent-emerald",
     icon: "text-accent-emerald",
     Icon: CheckCircle2,
   },
   info: {
-    wrapper: "border-cyan-400/25 bg-cyan-500/10 text-accent-cyan",
+    wrapper: "border-accent-cyan/25 bg-accent-cyan/10 text-accent-cyan",
     icon: "text-accent-cyan",
     Icon: Info,
   },

@@ -126,17 +126,17 @@ export const demoPeople: Record<string, DemoPerson> = {
   alex: {
     name: "Алексей",
     initials: "АК",
-    color: "from-cyan-300 to-blue-500",
+    color: "from-accent-cyan to-accent-violet",
   },
   mira: {
     name: "Мира",
     initials: "МС",
-    color: "from-violet-300 to-fuchsia-500",
+    color: "from-accent-violet to-accent-magenta",
   },
   oleg: {
     name: "Олег",
     initials: "ОП",
-    color: "from-amber-300 to-orange-500",
+    color: "from-accent-amber to-accent-rose",
   },
 };
 

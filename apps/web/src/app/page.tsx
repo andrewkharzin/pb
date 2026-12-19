@@ -1,9 +1,12 @@
 import { ArrowRight, ArrowUpRight, Check, GitBranch, LayoutGrid, Minus, Network, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { Logo } from "@/components/brand/logo";
 import { ContextPreview } from "@/components/landing/context-preview";
 import { LandingNav } from "@/components/landing/landing-nav";
 import { Reveal } from "@/components/landing/landing-reveal";
+import { SiteBackdrop } from "@/components/site/site-backdrop";
+import { SiteFooter } from "@/components/site/site-footer";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const features = [
   {
@@ -42,15 +45,22 @@ const dispatchers = [
 
 const container = "mx-auto max-w-6xl px-5 sm:px-6";
 const heading = "text-balance font-display text-3xl font-semibold tracking-tight sm:text-4xl";
-const eyebrow = "mb-3 font-mono text-xs uppercase tracking-[0.16em] text-accent-cyan";
-const primary = "nf-glow inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground hover:underline underline-offset-4";
-const secondary = "inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border px-4 text-sm font-medium hover:border-primary/40 hover:bg-muted";
+const eyebrow = "nf-eyebrow mb-3";
+const primary = cn(
+  buttonVariants({ size: "lg" }),
+  "nf-glow h-11 rounded-xl px-4 text-sm font-semibold",
+);
+const secondary = cn(
+  buttonVariants({ variant: "outline", size: "lg" }),
+  "h-11 rounded-xl px-4 text-sm font-medium",
+);
 
 export default function Home() {
   return (
-    <div className="nf-landing bg-background text-foreground">
+    <div className="nf-shell nf-landing">
+      <SiteBackdrop className="opacity-70" />
       <LandingNav />
-      <main>
+      <main className="relative">
         <section id="product" className={`${container} grid scroll-mt-16 grid-cols-1 items-center gap-12 py-20 sm:py-28 lg:grid-cols-2 lg:gap-8`}>
           <div>
             <p className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/5 px-3 py-1.5 text-xs font-medium">
@@ -190,14 +200,7 @@ export default function Home() {
         </div>
       </main>
 
-      <footer className={`${container} flex flex-wrap items-center justify-between gap-5 border-t py-8 text-xs text-muted-foreground`}>
-        <div className="flex items-center gap-3"><Logo brand compact href="" />NodiFly · Next.js 15 · Supabase</div>
-        <nav aria-label="Дополнительные ссылки" className="flex gap-5">
-          <Link href="/why" className="hover:text-foreground">Почему мы</Link>
-          <Link href="/portfolio/demo" className="hover:text-foreground">Демо-портфолио</Link>
-          <Link href="/dashboard" className="hover:text-foreground">Демо</Link>
-        </nav>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

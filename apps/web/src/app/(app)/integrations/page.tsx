@@ -24,14 +24,13 @@ export default function IntegrationsPage() {
               <ShieldCheck className="size-3" />
               Vault secrets
             </Badge>
-            <Link
-              href="/graph"
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3.5 text-xs text-foreground/90 transition hover:border-cyan-400/30 hover:text-foreground"
-            >
-              <Webhook className="size-3.5 text-accent-cyan" />
-              Связи в графе
-              <ArrowUpRight className="size-3" />
-            </Link>
+            <Button asChild variant="secondary">
+              <Link href="/graph">
+                <Webhook className="text-accent-cyan" />
+                Связи в графе
+                <ArrowUpRight className="size-3" />
+              </Link>
+            </Button>
           </>
         }
       />
@@ -84,7 +83,7 @@ export default function IntegrationsPage() {
               </div>
             </div>
           </div>
-          <span className="rounded-md border border-emerald-400/20 bg-emerald-400/10 px-2 py-1 text-[11px] text-accent-emerald">
+          <span className="rounded-md border border-accent-emerald/20 bg-accent-emerald/10 px-2 py-1 text-[11px] text-accent-emerald">
             работает · /functions/v1/mcp
           </span>
         </div>

@@ -18,7 +18,7 @@ export default function ImportPage() {
         description="Укажите ссылку на GitHub, GitLab или Gitea и получите образ проекта с задачами, канбаном и графом связей."
         actions={<>
           <Badge variant="cyan"><GitFork className="size-3" /> import</Badge>
-          <Button asChild variant="secondary" size="sm"><Link href="/integrations">Интеграции</Link></Button>
+          <Button asChild variant="secondary"><Link href="/integrations">Интеграции</Link></Button>
         </>}
       />
       <ProjectMetaLine hint="Демо-анализ: структура строится на клиенте" />

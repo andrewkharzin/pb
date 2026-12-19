@@ -11,12 +11,12 @@ type BadgeVariant =
 
 const variants: Record<BadgeVariant, string> = {
   default: "border-border bg-muted/50 text-muted-foreground",
-  cyan: "border-primary/25 bg-primary/10 text-primary",
-  violet: "border-violet-400/25 bg-violet-400/10 text-accent-violet",
-  emerald: "border-emerald-400/25 bg-emerald-400/10 text-accent-emerald",
-  amber: "border-amber-400/25 bg-amber-400/10 text-accent-amber",
-  rose: "border-rose-400/25 bg-rose-400/10 text-accent-rose",
-  slate: "border-slate-400/20 bg-slate-400/10 text-foreground/90",
+  cyan: "border-accent-cyan/25 bg-accent-cyan/10 text-accent-cyan",
+  violet: "border-accent-violet/25 bg-accent-violet/10 text-accent-violet",
+  emerald: "border-accent-emerald/25 bg-accent-emerald/10 text-accent-emerald",
+  amber: "border-accent-amber/25 bg-accent-amber/10 text-accent-amber",
+  rose: "border-accent-rose/25 bg-accent-rose/10 text-accent-rose",
+  slate: "border-border bg-muted/50 text-foreground/80",
 };
 
 export function Badge({

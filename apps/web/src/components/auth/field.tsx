@@ -40,4 +40,4 @@ export function Field({
 }
 
 export const inputClassName =
-  "h-11 w-full rounded-xl border border-border bg-muted/40 px-3.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-cyan-400/60 focus:bg-muted/50 focus:ring-4 focus:ring-cyan-400/10";
+  "h-11 w-full rounded-xl border border-border bg-muted/40 px-3.5 text-sm text-foreground outline-none transition placeholder:text-muted-foreground focus:border-primary/60 focus:bg-muted/50 focus:ring-4 focus:ring-primary/10";

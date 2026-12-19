@@ -6,6 +6,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
+import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { AuthBackground } from "./auth-background";
 
 type AuthShellProps = {
@@ -47,10 +48,14 @@ export function AuthShell({
   footer,
 }: AuthShellProps) {
   return (
-      <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
+      <div className="nf-shell nf-landing">
       <AuthBackground />
 
-      <div className="relative mx-auto grid min-h-screen w-full max-w-7xl lg:grid-cols-[1.06fr_0.94fr]">
+      <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-5">
+        <ThemeToggle />
+      </div>
+
+      <div className="relative mx-auto grid min-h-screen w-full max-w-6xl lg:grid-cols-[1.06fr_0.94fr]">
         <aside className="hidden flex-col justify-between p-10 lg:flex xl:p-14">
           <Logo />
 
@@ -62,7 +67,7 @@ export function AuthShell({
 
             <h1 className="text-4xl font-semibold leading-[1.08] tracking-tight xl:text-5xl">
               Задачи, код и документация —{" "}
-              <span className="text-primary">в одном графе.</span>
+              <span className="nf-brand-gradient">в одном графе.</span>
             </h1>
 
             <p className="mt-5 max-w-lg text-base leading-7 text-muted-foreground">
@@ -74,7 +79,7 @@ export function AuthShell({
               {features.map(({ icon: Icon, title: featureTitle, text }) => (
                 <div
                   key={featureTitle}
-                  className="rounded-2xl border border-border bg-card/50 p-4 backdrop-blur-sm"
+                  className="nf-card-interactive rounded-2xl border border-border bg-card/50 p-4 backdrop-blur-sm"
                 >
                   <Icon className="size-4 text-accent-cyan" />
                   <p className="mt-3 text-sm font-medium text-foreground">
@@ -102,8 +107,8 @@ export function AuthShell({
               <div className="mt-4 flex items-center justify-between text-[11px] text-muted-foreground">
                 <span>2 коммита · 1 MR</span>
                 <div className="flex -space-x-1.5">
-                  <span className="size-5 rounded-full border-2 border-card bg-gradient-to-br from-cyan-300 to-blue-500" />
-                  <span className="size-5 rounded-full border-2 border-card bg-gradient-to-br from-violet-300 to-fuchsia-500" />
+                  <span className="size-5 rounded-full border-2 border-card bg-gradient-to-br from-accent-cyan to-accent-indigo" />
+                  <span className="size-5 rounded-full border-2 border-card bg-gradient-to-br from-accent-violet to-accent-magenta" />
                   <span className="flex size-5 items-center justify-center rounded-full border-2 border-card bg-muted text-[8px] text-muted-foreground">
                     +2
                   </span>
@@ -125,9 +130,9 @@ export function AuthShell({
             </div>
 
             <div className="relative">
-              <div className="relative rounded-[1.75rem] border border-border bg-card/85 p-6 shadow-xl shadow-black/[0.04] backdrop-blur-xl sm:p-8">
+              <div className="relative rounded-2xl border border-border bg-card/85 p-6 shadow-xl shadow-black/[0.04] backdrop-blur-xl sm:p-8">
                 <div className="mb-7">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-accent-cyan">
+                  <p className="nf-eyebrow">
                     {mode === "login" ? "С возвращением" : "Новый аккаунт"}
                   </p>
                   <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">

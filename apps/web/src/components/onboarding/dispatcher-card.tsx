@@ -6,11 +6,11 @@ import type { Dispatcher, DispatcherTone } from "@/lib/onboarding/plan";
 import { cn } from "@/lib/utils";
 
 const toneClasses: Record<DispatcherTone, string> = {
-  cyan: "text-accent-cyan border-primary/25 bg-primary/10",
-  violet: "text-accent-violet border-violet-400/25 bg-violet-400/10",
-  emerald: "text-accent-emerald border-emerald-400/25 bg-emerald-400/10",
-  amber: "text-accent-amber border-amber-400/25 bg-amber-400/10",
-  rose: "text-accent-rose border-rose-400/25 bg-rose-400/10",
+  cyan: "text-accent-cyan border-accent-cyan/25 bg-accent-cyan/10",
+  violet: "text-accent-violet border-accent-violet/25 bg-accent-violet/10",
+  emerald: "text-accent-emerald border-accent-emerald/25 bg-accent-emerald/10",
+  amber: "text-accent-amber border-accent-amber/25 bg-accent-amber/10",
+  rose: "text-accent-rose border-accent-rose/25 bg-accent-rose/10",
 };
 
 export function DispatcherCard({

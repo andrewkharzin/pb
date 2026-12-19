@@ -4,9 +4,9 @@ export function AuthBackground() {
       <div className="absolute inset-0 bg-background" />
       <div className="auth-grid absolute inset-0" />
 
-      <div className="auth-orb auth-orb-cyan absolute -left-40 top-[-10%] size-[34rem] rounded-full bg-cyan-400/20 blur-[120px]" />
-      <div className="auth-orb auth-orb-violet absolute -right-48 top-1/3 size-[30rem] rounded-full bg-violet-500/20 blur-[130px]" />
-      <div className="auth-orb auth-orb-blue absolute bottom-[-20%] left-1/3 size-[26rem] rounded-full bg-blue-500/15 blur-[120px]" />
+      <div className="auth-orb auth-orb-cyan absolute -left-40 top-[-10%] size-[34rem] rounded-full bg-accent-cyan/20 blur-[120px]" />
+      <div className="auth-orb auth-orb-violet absolute -right-48 top-1/3 size-[30rem] rounded-full bg-accent-violet/20 blur-[130px]" />
+      <div className="auth-orb auth-orb-blue absolute bottom-[-20%] left-1/3 size-[26rem] rounded-full bg-accent-indigo/15 blur-[120px]" />
 
       <svg
         className="absolute inset-0 h-full w-full opacity-20 dark:opacity-35"
@@ -16,12 +16,12 @@ export function AuthBackground() {
       >
         <defs>
           <linearGradient id="auth-line" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.7" />
-            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.25" />
+            <stop offset="0%" stopColor="var(--accent-cyan)" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="var(--accent-violet)" stopOpacity="0.25" />
           </linearGradient>
           <radialGradient id="auth-node">
-            <stop offset="0%" stopColor="#a5f3fc" />
-            <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--accent-cyan)" />
+            <stop offset="100%" stopColor="var(--accent-cyan)" stopOpacity="0" />
           </radialGradient>
         </defs>
 
@@ -49,7 +49,7 @@ export function AuthBackground() {
           <circle cx="1010" cy="140" r="16" />
         </g>
 
-        <g fill="#cffafe">
+        <g fill="var(--accent-cyan)">
           <circle cx="260" cy="560" r="3" />
           <circle cx="620" cy="470" r="3" />
           <circle cx="390" cy="260" r="3" />

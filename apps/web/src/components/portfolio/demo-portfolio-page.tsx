@@ -11,6 +11,7 @@ import { DeviceShot, ProductShot } from "./product-shot";
 import { shotKind } from "@/lib/demo/shot-kind";
 import Link from "next/link";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { SiteBackdrop } from "@/components/site/site-backdrop";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import type { DemoPortfolio, PortfolioAccent } from "@/lib/demo/portfolio-types";
 import { cn } from "@/lib/utils";
@@ -73,7 +74,8 @@ export function DemoPortfolioPage({
   const caseCovers = `portfolio / ${portfolio.initials}`;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="nf-shell nf-landing">
+      <SiteBackdrop className="opacity-60" />
       <a
         href="#content"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
@@ -123,14 +125,14 @@ export function DemoPortfolioPage({
           <div className="flex items-center gap-2">
             <Link
               href="/portfolio/demo"
-              className="hidden h-9 items-center rounded-full border border-border px-3.5 text-xs font-medium text-muted-foreground transition hover:bg-muted/50 hover:text-foreground lg:inline-flex"
+              className="hidden h-9 items-center rounded-lg border border-border px-3.5 text-xs font-medium text-muted-foreground transition hover:bg-muted/50 hover:text-foreground lg:inline-flex"
             >
               Все демо
             </Link>
             <div className="hidden md:block"><ThemeToggle /></div>
             <Sheet>
               <SheetTrigger asChild>
-                <button type="button" aria-label="Открыть меню" className="grid size-9 place-items-center rounded-full border border-border md:hidden">
+                <button type="button" aria-label="Открыть меню" className="grid size-9 place-items-center rounded-lg border border-border md:hidden">
                   <Menu className="size-4" />
                 </button>
               </SheetTrigger>
@@ -148,7 +150,7 @@ export function DemoPortfolioPage({
             <a
               href={`mailto:${portfolio.email}`}
               className={cn(
-                "inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-[13px] font-semibold transition-colors",
+                "inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-[13px] font-semibold transition-colors",
                 a.solid,
               )}
             >
@@ -159,12 +161,8 @@ export function DemoPortfolioPage({
         </div>
       </header>
 
-      <main id="content">
+      <main id="content" className="relative">
         <section className="relative overflow-hidden border-b border-border/60">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:64px_64px] opacity-50 [mask-image:radial-gradient(ellipse_at_center,black,transparent_76%)]"
-          />
           <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:py-24">
             <div className="min-w-0 lg:col-span-2">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-medium text-muted-foreground">
@@ -172,7 +170,7 @@ export function DemoPortfolioPage({
                 {portfolio.availability}
               </div>
 
-              <h1 className="mt-6 max-w-[18ch] text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.04em] text-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-[18ch] text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 {portfolio.headline}
               </h1>
 
@@ -184,7 +182,7 @@ export function DemoPortfolioPage({
                 <a
                   href="#cases"
                   className={cn(
-                    "inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors",
+                    "inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors",
                     a.solid,
                   )}
                 >
@@ -193,7 +191,7 @@ export function DemoPortfolioPage({
                 </a>
                 <a
                   href={`mailto:${portfolio.email}`}
-                  className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-card/70 px-5 text-sm font-medium text-foreground transition hover:bg-muted/60"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card/70 px-5 text-sm font-medium text-foreground transition hover:bg-muted/60"
                 >
                   <Mail className="size-4 text-muted-foreground" />
                   Обсудить проект
@@ -220,11 +218,11 @@ export function DemoPortfolioPage({
             <figure className="relative min-w-0">
               <div
                 className={cn(
-                  "rounded-[32px] border bg-card/70 p-2.5 shadow-[0_30px_70px_-52px_color-mix(in_oklab,var(--foreground)_35%,transparent)] sm:p-3",
+                  "rounded-2xl border bg-card/70 p-2.5 shadow-[0_30px_70px_-52px_color-mix(in_oklab,var(--foreground)_35%,transparent)] sm:p-3",
                   a.border,
                 )}
               >
-                <div className="overflow-hidden rounded-[24px] border border-border/60 bg-muted">
+                <div className="overflow-hidden rounded-xl border border-border/60 bg-muted">
                   <Image
                     src={portfolio.heroImage}
                     alt={portfolio.heroAlt}
@@ -244,8 +242,8 @@ export function DemoPortfolioPage({
               </figcaption>
             </figure>
             <figure className="min-w-0">
-              <div className={cn("rounded-[32px] border bg-card/70 p-2.5 sm:p-3", a.border)}>
-                <DeviceShot device="laptop" kind={shotKind(portfolio.slug)} accent={portfolio.accent} className="rounded-[24px] border border-border/60" />
+              <div className={cn("rounded-2xl border bg-card/70 p-2.5 sm:p-3", a.border)}>
+                <DeviceShot device="laptop" kind={shotKind(portfolio.slug)} accent={portfolio.accent} className="rounded-xl border border-border/60" />
               </div>
               <figcaption className="mt-3 px-1 text-xs text-muted-foreground">Реальный интерфейс · сгенерирован из кода</figcaption>
             </figure>
@@ -330,8 +328,8 @@ export function DemoPortfolioPage({
                         reversed && "lg:order-2",
                       )}
                     >
-                      <div className="overflow-hidden rounded-[28px] border border-border/70 bg-card p-2.5 shadow-[0_24px_60px_-50px_color-mix(in_oklab,var(--foreground)_35%,transparent)]">
-                        <div className="overflow-hidden rounded-[20px] border border-border/60 bg-muted">
+                      <div className="overflow-hidden rounded-2xl border border-border/70 bg-card p-2.5 shadow-[0_24px_60px_-50px_color-mix(in_oklab,var(--foreground)_35%,transparent)]">
+                        <div className="overflow-hidden rounded-xl border border-border/60 bg-muted">
                           <Image
                             src={item.image}
                             alt={item.imageAlt}
@@ -569,18 +567,18 @@ export function DemoPortfolioPage({
         >
           <div
             className={cn(
-              "relative overflow-hidden rounded-[32px] border p-7 sm:p-12 lg:p-14",
+              "relative overflow-hidden rounded-2xl border p-7 sm:p-12 lg:p-14",
               a.border,
               a.soft,
             )}
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-24 -right-16 size-64 rotate-45 rounded-[32px] border border-foreground/10"
+              className="pointer-events-none absolute -bottom-24 -right-16 size-64 rotate-45 rounded-2xl border border-foreground/10"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-16 -right-8 size-64 rotate-45 rounded-[32px] border border-foreground/10"
+              className="pointer-events-none absolute -bottom-16 -right-8 size-64 rotate-45 rounded-2xl border border-foreground/10"
             />
             <p
               className={cn(
@@ -600,14 +598,14 @@ export function DemoPortfolioPage({
               <a
                 href={`mailto:${portfolio.email}`}
                 className={cn(
-                  "inline-flex h-11 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors",
+                  "inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors",
                   a.solid,
                 )}
               >
                 <Mail className="size-4" />
                 {portfolio.email}
               </a>
-              <span className="inline-flex h-11 items-center gap-2 rounded-full border border-border bg-background/70 px-4 text-sm text-muted-foreground">
+              <span className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-background/70 px-4 text-sm text-muted-foreground">
                 <MapPin className="size-4" />
                 {portfolio.location}
               </span>
@@ -616,7 +614,7 @@ export function DemoPortfolioPage({
         </section>
       </main>
 
-      <footer className="border-t border-border/60">
+      <footer className="relative border-t border-border/60">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-7 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
             © 2026 {portfolio.name}. Демо-портфолио NodiFly.

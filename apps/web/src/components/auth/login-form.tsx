@@ -49,7 +49,7 @@ export function LoginForm({ notice, error, next }: LoginFormProps) {
             className={cn(
               inputClassName,
               "pl-10",
-              emailError && "border-rose-400/60",
+              emailError && "border-destructive/60",
             )}
             required
           />

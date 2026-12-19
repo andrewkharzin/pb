@@ -28,7 +28,7 @@ export default async function AppLayout({
   let person: DemoPerson = {
     name: "Алексей",
     initials: "АК",
-    color: "from-cyan-300 to-blue-500",
+    color: "from-accent-cyan to-accent-violet",
   };
   let email = "demo@nodifly.dev";
   let username: string | undefined = "alexey";
@@ -53,7 +53,7 @@ export default async function AppLayout({
     person = {
       name,
       initials: initialsFrom(name),
-      color: "from-cyan-300 to-blue-500",
+      color: "from-accent-cyan to-accent-violet",
     };
     email = user.email ?? "email скрыт";
     username = profile?.username ?? undefined;

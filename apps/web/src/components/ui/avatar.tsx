@@ -20,7 +20,7 @@ export function Avatar({
     <span
       title={person.name}
       className={cn(
-        "inline-flex shrink-0 items-center justify-center rounded-full border border-border bg-gradient-to-br font-semibold text-slate-950",
+        "inline-flex shrink-0 items-center justify-center rounded-full border border-border bg-gradient-to-br font-semibold text-primary-foreground",
         person.color,
         sizes[size],
         className,
