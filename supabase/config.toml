@@ -73,3 +73,10 @@ verify_jwt = true
 
 [functions.embed-nodes]
 verify_jwt = true
+
+# Project intake requires a user JWT and project write access.
+[functions.idea-to-project]
+verify_jwt = true
+
+[functions.repo-audit]
+verify_jwt = true

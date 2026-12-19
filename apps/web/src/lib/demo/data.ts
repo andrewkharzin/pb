@@ -30,6 +30,7 @@ export type DemoPerson = {
 };
 
 export type DemoNode = {
+  parentId?: string;
   id: string;
   key: string;
   number: number;

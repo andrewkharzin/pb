@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { generatePlanFromRepo, type GeneratedPlan } from "@/lib/onboarding/plan";
 import { useOnboarding } from "@/lib/onboarding/store";
+import { fromRepo, withInspection } from "@/lib/project/blueprint";
 import { analyzeRepo, parseRepoUrl, repoProfile, type RepoAnalysis } from "@/lib/repo/analyze";
 
 const examples = ["github.com/vercel/next.js", "gitlab.com/gitlab-org/gitlab", "acme/api"];
@@ -37,7 +38,7 @@ export function ImportFlow() {
   if (stage.step === "scanning") {
     return (
       <section className={panel} role="status">
-        <h2 className="font-medium">Читаю структуру…</h2>
+        <h2 className="font-medium tracking-tight">Собираю пример структуры…</h2>
         <ul className="mt-4 space-y-3">
           {stage.analysis.areas.map((area, index) => (
             <li key={area.kind} className="nf-reveal flex items-center gap-2 text-sm motion-reduce:animate-none"
@@ -93,7 +94,10 @@ export function ImportFlow() {
 
 function Result({ analysis, restart }: { analysis: RepoAnalysis; restart: () => void }) {
   const { savePlan } = useOnboarding();
-  const [plan] = useState(() => generatePlanFromRepo(repoProfile(analysis.source, analysis)));
+  const [plan] = useState(() => {
+    const generated = generatePlanFromRepo(repoProfile(analysis.source, analysis));
+    return withInspection(generated, fromRepo(analysis, generated));
+  });
   const saved = useRef(false);
   useEffect(() => {
     if (saved.current) return;
@@ -109,6 +113,7 @@ function Result({ analysis, restart }: { analysis: RepoAnalysis; restart: () => 
           <Button variant="secondary" className={buttonWidth} onClick={restart}>Другой репозиторий</Button>
         </div>
         <p className="mt-2 text-sm text-muted-foreground">{analysis.summary}</p>
+        <p className="mt-2 text-xs text-muted-foreground wrap-anywhere">{analysis.source.url} · Пример по адресу, без чтения файлов. <Link className="text-accent-ink underline" href="/audit">Находки ({plan.inspection?.findings.length})</Link></p>
         <div className="my-3 flex flex-wrap gap-2">
           {analysis.stack.map((tech) => <Badge key={tech} variant="cyan">{tech}</Badge>)}
         </div>

@@ -29,6 +29,9 @@ import {
   type DemoStatus,
 } from "@/lib/demo/data";
 import { useOnboarding } from "@/lib/onboarding/store";
+import { demoBlueprint } from "@/lib/demo/blueprint";
+import { parentProgress, subtaskTree } from "@/lib/project/blueprint";
+import { NodeDrawer } from "./node-drawer";
 import { rubles, useValueModel } from "@/lib/value/use-value-model";
 import { ContextBanner } from "@/components/onboarding/context-banner";
 import { openDeployGate } from "@/components/onboarding/deploy-gate";
@@ -56,16 +59,12 @@ type Toast = {
 };
 
 export function BoardClient() {
-  const { plan, columns } = useOnboarding();
+  const { plan, columns, boardTasks: items, saveTasks } = useOnboarding();
   const { tasks } = useValueModel();
   const values = useMemo(() => new Map(tasks.map((task) => [task.taskId, task])), [tasks]);
-  const [items, setItems] = useState<DemoNode[]>(() =>
-    plan
-      ? plan.tasks
-      : demoNodes.filter((node) =>
-          ["task", "bug", "story"].includes(node.type),
-        ),
-  );
+  const { parents, children } = useMemo(() => subtaskTree(items), [items]);
+  const [drawer, setDrawer] = useState<{ id: string; add?: boolean } | null>(null);
+  const selected = items.find(n => n.id === drawer?.id);
   const [query, setQuery] = useState("");
   const [assignee, setAssignee] = useState("all");
   const [onlyBlocked, setOnlyBlocked] = useState(false);
@@ -78,10 +77,16 @@ export function BoardClient() {
 
   const edges = plan?.edges ?? demoEdges;
 
-  // Если план собрали в онбординге после первого рендера — подхватываем его.
-  useEffect(() => {
-    if (plan) setItems(plan.tasks);
-  }, [plan]);
+  function addChild(parent: DemoNode, title: string) {
+    const index = (children.get(parent.id)?.length ?? 0) + 1;
+    const number = Math.max(...items.map(t => t.number)) + 1;
+    saveTasks([...items, {
+      id: `${parent.id}.${index}`, key: `${parent.key}.${index}`, parentId: parent.id,
+      number, position: index - 1, title, type: "task", summary: parent.title,
+      status: parent.status, progress: parent.status === "done" ? 100 : 0,
+      priority: parent.priority, assignee: parent.assignee, tags: [], comments: 0, updatedAt: "только что",
+    }]);
+  }
 
   useEffect(() => {
     if (!toast) return;
@@ -98,10 +103,10 @@ export function BoardClient() {
   const filtered = useMemo(() => {
     const normalized = query.trim().toLowerCase();
 
-    return items.filter((node) => {
+    return parents.filter((node) => {
       const matchesQuery =
         !normalized ||
-        `${node.key} ${node.title} ${node.tags.join(" ")}`
+        `${node.key} ${node.title} ${node.tags.join(" ")} ${children.get(node.id)?.map(t => `${t.key} ${t.title}`).join(" ") ?? ""}`
           .toLowerCase()
           .includes(normalized);
 
@@ -118,7 +123,7 @@ export function BoardClient() {
 
       return matchesQuery && matchesAssignee && matchesBlocked;
     });
-  }, [assignee, edges, items, onlyBlocked, query]);
+  }, [assignee, edges, items, onlyBlocked, query, parents, children]);
 
   const blockedCount = items.filter(
     (node) => getOpenBlockers(node.id, items, edges).length > 0,
@@ -126,7 +131,7 @@ export function BoardClient() {
 
   const flowStats = columns.map((column) => ({
     ...column,
-    count: items.filter((node) => node.status === column.key).length,
+    count: parents.filter((node) => node.status === column.key).length,
   }));
 
   const isFiltered =
@@ -151,9 +156,9 @@ export function BoardClient() {
       }
     }
 
-    setItems((current) =>
-      current.map((item) =>
-        item.id === nodeId
+    saveTasks(
+      items.map((item) =>
+        item.id === nodeId || (item.parentId === nodeId && (item.status !== "done" || node.status === "done"))
           ? {
               ...item,
               status: nextStatus,
@@ -162,7 +167,7 @@ export function BoardClient() {
                   ? 100
                   : nextStatus === "in_progress"
                     ? Math.max(item.progress, 20)
-                    : item.progress,
+            : item.status === "done" ? 0 : item.progress,
               updatedAt: "только что",
             }
           : item,
@@ -190,8 +195,8 @@ export function BoardClient() {
       Math.max(...items.map((item) => item.number), 0) + 1;
 
     const node: DemoNode = {
-      id: `new-${Date.now()}`,
-      key: `NF-${nextNumber}`,
+      id: `new-${nextNumber}`,
+      key: `${plan?.project.key ?? "NF"}-${nextNumber}`,
       number: nextNumber,
       type: "task",
       title,
@@ -206,7 +211,7 @@ export function BoardClient() {
       position: items.filter((item) => item.status === column).length,
     };
 
-    setItems((current) => [...current, node]);
+    saveTasks([...items, node]);
     setNewTitle("");
     setAddingColumn(null);
     setToast({
@@ -261,7 +266,7 @@ export function BoardClient() {
                   key={column.key}
                   title={`${column.label}: ${column.count}`}
                   className={cn("h-full rounded-full", flowColors[column.key])}
-                  style={{ width: `${(column.count / items.length) * 100}%` }}
+                  style={{ width: `${(column.count / parents.length) * 100}%` }}
                 />
               ) : null,
             )}
@@ -280,7 +285,7 @@ export function BoardClient() {
         </div>
         <div className="flex shrink-0 items-center gap-2 text-[10px] tabular-nums text-muted-foreground">
           <span className="font-medium text-foreground/80">
-            {items.length} задач
+            {parents.length} задач
           </span>
           <span className="text-muted-foreground/40">·</span>
           <span className={cn(blockedCount > 0 && "text-accent-rose")}>
@@ -418,6 +423,8 @@ export function BoardClient() {
               <div className="flex min-h-[260px] flex-1 flex-col gap-2 p-2.5">
                 {columnItems.map((node) => {
                   const value = values.get(node.id);
+                  const subtasks = children.get(node.id) ?? [];
+                  const progress = parentProgress(subtasks);
                   const blockers = getOpenBlockers(node.id, items, edges);
                   const isBlocked = blockers.length > 0;
                   const isDragged = draggedId === node.id;
@@ -426,6 +433,9 @@ export function BoardClient() {
                     <article
                       key={node.id}
                       draggable
+                      onClick={event => {
+                        if (!(event.target as Element).closest("button,details")) setDrawer({ id: node.id });
+                      }}
                       onDragStart={(event) => {
                         setDraggedId(node.id);
                         event.dataTransfer.effectAllowed = "move";
@@ -478,7 +488,7 @@ export function BoardClient() {
                       </div>
 
                       <h3 className="mt-1.5 text-[12px] font-medium leading-5 tracking-[-0.01em] text-foreground">
-                        {node.title}
+                        <button className="text-left hover:underline" onClick={() => setDrawer({ id: node.id })}>{node.title}</button>
                       </h3>
 
                       {node.tags.length > 0 && (
@@ -504,7 +514,15 @@ export function BoardClient() {
                         </div>
                       )}
 
-                      {node.progress > 0 && node.status !== "done" && (
+                      {progress.total > 0 && <div className="mt-2 space-y-2 text-[11px]">
+                        <details>
+                          <summary className="cursor-pointer">Подзадачи · {progress.done}/{progress.total}</summary>
+                          {subtasks.map(t => <p className="mt-1 text-muted-foreground" key={t.id}>{t.status === "done" ? "✓" : "·"} {t.key} {t.title}</p>)}
+                        </details>
+                        <Progress value={progress.percent} className="h-1" />
+                      </div>}
+                      <button onClick={() => setDrawer({ id: node.id, add: true })} className="mt-2 flex items-center gap-1 rounded-lg text-[11px] text-muted-foreground hover:text-foreground"><Plus className="size-3" />Добавить подзадачу</button>
+                      {!progress.total && node.progress > 0 && node.status !== "done" && (
                         <div className="mt-2.5">
                           <Progress
                             value={node.progress}
@@ -615,6 +633,11 @@ export function BoardClient() {
         })}
       </div>
 
+      {selected && <NodeDrawer key={selected.id} node={selected} add={drawer?.add} subtasks={children.get(selected.id) ?? []}
+        nodes={plan ? items : [...items, ...demoNodes.filter(n => !items.some(t => t.id === n.id))]} edges={edges}
+        findings={(plan ? plan.inspection?.findings ?? [] : demoBlueprint.findings).filter(f => f.nodeKey === selected.key || selected.id === `finding-${f.id}`)}
+        onAdd={title => addChild(selected, title)} onClose={() => setDrawer(null)}
+        onEdit={content => saveTasks(items.map(t => t.id === selected.id ? { ...t, content } : t))} />}
       {toast && (
         <div
           role="status"

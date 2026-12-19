@@ -43,7 +43,8 @@ export type Dispatcher = {
 };
 
 export type GeneratedPlan = {
-  version: 1;
+  version: 1 | 2;
+  inspection?: Pick<import("@/lib/project/blueprint").Blueprint, "source" | "findings" | "dependencies" | "reality">;
   idea: string;
   createdAt: number;
   domain: { id: string; label: string; blurb: string };
@@ -507,6 +508,16 @@ function buildPlan(idea: string, domain: DomainDef, project: GeneratedPlan["proj
 
   // Раскладываем задачи по сетке: колонка = стадия, ряд = порядок в колонке.
   const positions: Record<string, { x: number; y: number }> = {};
+  for (const parent of tasks.filter(t => t.status !== "done").slice(0, 2)) {
+    ["Согласовать критерии готовности", "Проверить основной сценарий"].forEach((title, i) => {
+      const id = `${parent.id}.${i + 1}`;
+      const completed = i === 0 && ["in_progress", "review"].includes(parent.status);
+      tasks.push({ ...parent, id, title, type: "task", parentId: parent.id, number: tasks.length + 1,
+        key: `${parent.key}.${i + 1}`, status: completed ? "done" : parent.status,
+        progress: completed ? 100 : 0, position: i });
+      edges.push({ id: `child-${id}`, sourceId: parent.id, targetId: id, relation: "relates_to" });
+    });
+  }
   const columnIndex = new Map(stages.map((stage, index) => [stage.key, index]));
   const rowCounters = new Map<DemoStatus, number>();
 
@@ -521,7 +532,7 @@ function buildPlan(idea: string, domain: DomainDef, project: GeneratedPlan["proj
   }
 
   return {
-    version: 1,
+    version: 2,
     idea,
     createdAt: Date.now(),
     domain: { id: domain.id, label: domain.label, blurb: domain.blurb },

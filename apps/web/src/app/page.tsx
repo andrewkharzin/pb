@@ -80,11 +80,12 @@ export default function Home() {
               </span>
             </h1>
             <p className="mt-6 max-w-xl leading-7 text-muted-foreground">
-              NodiFly превращает одну фразу в рабочее пространство: стадии, задачи, связи и AI-диспетчеры собираются автоматически — доска и граф всегда синхронны.
+              NodiFly — универсальный разворачиватель проектов. Начните с идеи или репозитория и получите рабочее пространство с задачами, связями и AI-диспетчерами.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/onboarding" className={primary}>Описать идею за 30 секунд <ArrowRight aria-hidden size={16} /></Link>
               <Link href="/dashboard" className={secondary}>Открыть живое демо <ArrowUpRight aria-hidden size={16} /></Link>
+              <Link href="/import" className={secondary}>Импорт проекта <ArrowRight aria-hidden size={16} /></Link>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-3 gap-y-2 text-xs text-muted-foreground">
               {["Без канбана и терминов", "Доска = граф", "Guardrails", "Git-автолинк NF-123"].map((item) => (

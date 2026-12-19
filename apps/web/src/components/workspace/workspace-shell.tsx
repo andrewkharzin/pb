@@ -7,6 +7,7 @@ import {
   Columns3,
   GitBranch,
   GitFork,
+  ShieldCheck,
   Bot,
   Gem,
   LayoutDashboard,
@@ -130,7 +131,8 @@ const primaryNav = [
     hint: "Gitea и вебхуки",
     icon: GitBranch,
   },
-  { href: "/import", label: "Импорт репозитория", hint: "Репозиторий → проект", icon: GitFork },
+  { href: "/import", label: "Импорт проекта", hint: "Идея · репозиторий · ссылка", icon: GitFork },
+  { href: "/audit", label: "Проверка проекта", hint: "Недоделки и уязвимости", icon: ShieldCheck },
 ];
 
 const secondaryNav = [

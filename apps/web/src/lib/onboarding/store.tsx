@@ -8,12 +8,14 @@ import {
   useMemo,
   useState,
 } from "react";
-import { demoColumns, type DemoColumn } from "@/lib/demo/data";
+import { demoColumns, demoNodes, type DemoNode, type DemoColumn } from "@/lib/demo/data";
 import { type GeneratedPlan } from "./plan";
 
 const STORAGE_KEY = "nf-plan";
 
 type OnboardingContextValue = {
+  boardTasks: DemoNode[];
+  saveTasks: (tasks: DemoNode[]) => void;
   /** План, созданный диспетчером из идеи пользователя. null — демо-проект. */
   plan: GeneratedPlan | null;
   /** true, когда localStorage прочитан. */
@@ -46,10 +48,10 @@ function readStoredPlan(): GeneratedPlan | null {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as GeneratedPlan;
-    if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.tasks)) {
+    if (!parsed || (parsed.version !== 2 && parsed.version !== 1) || !Array.isArray(parsed.tasks)) {
       return null;
     }
-    return parsed;
+    return { ...parsed, version: 2 };
   } catch {
     return null;
   }
@@ -62,13 +64,19 @@ export function OnboardingProvider({
 }) {
   const [plan, setPlan] = useState<GeneratedPlan | null>(null);
   const [hydrated, setHydrated] = useState(false);
+  const [demoTasks, setDemoTasks] = useState(() => demoNodes.filter(n => ["task", "bug", "story"].includes(n.type)));
 
   useEffect(() => {
     setPlan(readStoredPlan());
+    try {
+      const stored = JSON.parse(localStorage.getItem("nf-findings-tasks") ?? "null");
+      if (Array.isArray(stored) && stored.length && stored.every(n => typeof n?.key === "string" && Array.isArray(n.tags))) setDemoTasks(stored);
+    } catch { /* local demo */ }
     setHydrated(true);
   }, []);
 
   const savePlan = useCallback((next: GeneratedPlan) => {
+    next = { ...next, version: 2 };
     setPlan(next);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
@@ -76,6 +84,17 @@ export function OnboardingProvider({
       // private mode — план останется только в памяти
     }
   }, []);
+
+  function saveTasks(tasks: DemoNode[]) {
+    if (plan) {
+      const positions = { ...plan.positions };
+      tasks.forEach((task, i) => { positions[task.id] ??= { x: 130, y: 100 + i * 130 }; });
+      savePlan({ ...plan, tasks, positions });
+    } else {
+      setDemoTasks(tasks);
+      try { localStorage.setItem("nf-findings-tasks", JSON.stringify(tasks)); } catch { /* memory only */ }
+    }
+  }
 
   const clearPlan = useCallback(() => {
     setPlan(null);
@@ -93,7 +112,7 @@ export function OnboardingProvider({
 
   return (
     <OnboardingContext.Provider
-      value={{ plan, hydrated, savePlan, clearPlan, columns }}
+      value={{ plan, hydrated, savePlan, clearPlan, columns, boardTasks: plan?.tasks ?? demoTasks, saveTasks }}
     >
       {children}
     </OnboardingContext.Provider>
