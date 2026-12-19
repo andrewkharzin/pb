@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/ui/page-header";
 import { Panel } from "@/components/ui/panel";
 import { AgentStrip } from "@/components/agents/agent-strip";
+import { ActiveUsersStrip } from "@/components/community/active-users-strip";
 import { ValueStrip } from "@/components/value/value-strip";
 import { demoActivity, demoAiRuns } from "@/lib/demo/data";
 import { cn } from "@/lib/utils";
@@ -98,6 +99,7 @@ export default function DashboardPage() {
         <DashboardPlanBanner />
         <ValueStrip />
         <AgentStrip />
+        <ActiveUsersStrip />
 
         <DashboardPulse />
 

@@ -8,8 +8,10 @@ import { cn } from "@/lib/utils";
 const links = [
   { href: "/", label: "Главная" },
   { href: "/why", label: "Почему мы" },
+  { href: "/u", label: "Люди" },
+  { href: "/leaderboard", label: "Рейтинг" },
   { href: "/portfolio/demo", label: "Демо-портфолио" },
-];
+] as const;
 
 export type SiteNavHref = (typeof links)[number]["href"];
 
@@ -34,7 +36,7 @@ export function SiteHeader({
 
         <nav
           aria-label="Основная навигация"
-          className="hidden items-center gap-6 text-sm text-muted-foreground md:flex"
+          className="hidden items-center gap-5 text-sm text-muted-foreground lg:flex xl:gap-6"
         >
           {links.map((link) => (
             <Link
@@ -68,6 +70,25 @@ export function SiteHeader({
           )}
         </div>
       </div>
+
+      <nav
+        aria-label="Быстрая навигация"
+        className="nf-no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-border/60 px-4 py-2 text-xs text-muted-foreground sm:px-6 lg:hidden"
+      >
+        {links.map((link) => (
+          <Link
+            key={link.href}
+            href={link.href}
+            aria-current={active === link.href ? "page" : undefined}
+            className={cn(
+              "shrink-0 rounded-lg px-2.5 py-1 transition-colors hover:bg-muted/50 hover:text-foreground",
+              active === link.href && "bg-muted/60 font-medium text-foreground",
+            )}
+          >
+            {link.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

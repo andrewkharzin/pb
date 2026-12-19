@@ -4,6 +4,8 @@ import { Logo } from "@/components/brand/logo";
 const links = [
   { href: "/", label: "Главная" },
   { href: "/why", label: "Почему мы" },
+  { href: "/u", label: "Люди" },
+  { href: "/leaderboard", label: "Рейтинг" },
   { href: "/portfolio/demo", label: "Демо-портфолио" },
   { href: "/dashboard", label: "Демо" },
 ];

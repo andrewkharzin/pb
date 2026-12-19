@@ -19,6 +19,9 @@ import {
   Search,
   Sparkles,
   Target,
+  Trophy,
+  UserRound,
+  Users,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -131,6 +134,18 @@ const primaryNav = [
 ];
 
 const secondaryNav = [
+  {
+    href: "/u",
+    label: "Люди",
+    hint: "Публичные профили",
+    icon: Users,
+  },
+  {
+    href: "/leaderboard",
+    label: "Рейтинг активности",
+    hint: "Самые активные",
+    icon: Trophy,
+  },
   {
     href: "/why",
     label: "Почему NodiFly",
@@ -422,6 +437,12 @@ function AppSidebar({
                   {user.email}
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link href={`/u/${user.username ?? "alexey"}`}>
+                    <UserRound />
+                    Мой профиль
+                  </Link>
+                </DropdownMenuItem>
                 {demoMode ? (
                   <DropdownMenuItem asChild>
                     <Link href="/login">
