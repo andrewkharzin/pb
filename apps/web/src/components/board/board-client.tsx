@@ -44,9 +44,9 @@ const assigneeOptions = [
 
 const flowColors: Record<DemoStatus, string> = {
   backlog: "bg-muted",
-  todo: "bg-accent-cyan/80",
+  todo: "bg-surface-2",
   in_progress: "bg-accent-amber/85",
-  review: "bg-accent-violet/80",
+  review: "bg-surface-2",
   done: "bg-accent-emerald/80",
 };
 
@@ -249,12 +249,12 @@ export function BoardClient() {
   return (
     <div className="mt-0 min-w-0 space-y-3">
       <ContextBanner />
-      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card/50 px-4 py-3 sm:flex-row sm:items-center sm:gap-5">
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card px-4 py-3 sm:flex-row sm:items-center sm:gap-5">
         <div className="flex min-w-0 flex-1 items-center gap-3">
           <span className="hidden shrink-0 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground/70 lg:inline">
             Поток спринта
           </span>
-          <div className="flex h-2 max-w-md flex-1 gap-0.5 overflow-hidden rounded-full bg-muted/60">
+          <div className="flex h-2 max-w-md flex-1 gap-0.5 overflow-hidden rounded-full bg-surface-2">
             {flowStats.map((column) =>
               column.count > 0 ? (
                 <span
@@ -289,7 +289,7 @@ export function BoardClient() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card/50 p-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center">
           <div className="relative w-full sm:min-w-36 sm:flex-1 sm:max-w-xs">
             <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -297,13 +297,13 @@ export function BoardClient() {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="Найти задачу, тег или ключ…"
-              className="h-9 w-full rounded-lg border border-border bg-muted/30 pl-9 pr-3 text-xs text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-primary/40"
+              className="h-9 w-full rounded-lg border border-border bg-surface-2 pl-9 pr-3 text-xs text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-foreground/30"
             />
           </div>
           <select
             value={assignee}
             onChange={(event) => setAssignee(event.target.value)}
-            className="h-9 w-full rounded-lg border border-border bg-muted/30 px-2.5 sm:w-auto text-xs text-foreground/90 outline-none transition focus:border-primary/40"
+            className="h-9 w-full rounded-lg border border-border bg-surface-2 px-2.5 sm:w-auto text-xs text-foreground/90 outline-none transition focus:border-foreground/30"
           >
             {assigneeOptions.map((option) => (
               <option key={option.value} value={option.value}>
@@ -319,7 +319,7 @@ export function BoardClient() {
               "inline-flex h-9 w-full items-center justify-center gap-1.5 rounded-lg border px-3 sm:w-auto text-xs transition",
               onlyBlocked
                 ? "border-accent-rose/30 bg-accent-rose/10 text-accent-rose"
-                : "border-border bg-muted/20 text-muted-foreground hover:bg-muted/40 hover:text-foreground",
+                : "border-border bg-surface-2 text-muted-foreground hover:bg-surface-hover hover:text-foreground",
             )}
           >
             <AlertTriangle className="size-3.5" />
@@ -345,7 +345,7 @@ export function BoardClient() {
                 setAssignee("all");
                 setOnlyBlocked(false);
               }}
-              className="inline-flex h-9 w-full items-center justify-center gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:bg-muted/40 hover:text-foreground sm:w-auto"
+              className="inline-flex h-9 w-full items-center justify-center gap-1 rounded-lg px-2 text-[10px] text-muted-foreground hover:bg-surface-hover hover:text-foreground sm:w-auto"
             >
               <X className="size-3" />
               Сбросить
@@ -387,8 +387,8 @@ export function BoardClient() {
               className={cn(
                 "flex w-[280px] shrink-0 snap-start sm:w-[300px] flex-col rounded-xl border transition-colors",
                 isOver
-                  ? "border-primary/50 bg-primary/[0.04]"
-                  : "border-border bg-muted/20",
+                  ? "border-foreground/20 bg-surface-2"
+                  : "border-border bg-surface-2",
               )}
             >
               <div className="flex items-center gap-2.5 border-b border-border px-3 py-2.5">
@@ -397,7 +397,7 @@ export function BoardClient() {
                 </span>
                 <span className={cn("size-1.5 rounded-full", flowColors[column.key])} />
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-xs font-semibold tracking-tight text-foreground">
+                  <h2 className="text-xs font-medium tracking-tight text-foreground">
                     {column.label}
                   </h2>
                   <p className="text-[9px] text-muted-foreground/70">
@@ -407,7 +407,7 @@ export function BoardClient() {
                 <span
                   className={cn(
                     "rounded-md border px-1.5 py-0.5 font-mono text-[9px] tabular-nums",
-                    "border-border bg-muted/40",
+                    "border-border bg-surface-2",
                     column.textClass,
                   )}
                 >
@@ -455,7 +455,7 @@ export function BoardClient() {
                         </span>
                         <span
                           className={cn(
-                            "ml-auto inline-flex items-center gap-1 rounded-md bg-muted/50 px-1.5 py-0.5 text-[9px] font-medium",
+                            "ml-auto inline-flex items-center gap-1 rounded-md bg-surface-2 px-1.5 py-0.5 text-[9px] font-medium",
                             priorityMeta[node.priority].className,
                           )}
                         >
@@ -467,7 +467,7 @@ export function BoardClient() {
                           onClick={() => copyCapsule(node)}
                           title="Скопировать контекстную капсулу"
                           aria-label={`Скопировать контекстную капсулу ${node.key}`}
-                          className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground/70 transition hover:bg-muted/50 hover:text-accent-cyan"
+                          className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground/70 transition hover:bg-surface-hover hover:text-muted-foreground"
                         >
                           {copiedId === node.id ? (
                             <Check className="size-3 text-accent-emerald" />
@@ -486,7 +486,7 @@ export function BoardClient() {
                           {node.tags.slice(0, 3).map((tag) => (
                             <span
                               key={tag}
-                              className="rounded border border-border bg-muted/30 px-1.5 py-0.5 text-[8px] text-muted-foreground"
+                              className="rounded border border-border bg-surface-2 px-1.5 py-0.5 text-[8px] text-muted-foreground"
                             >
                               #{tag}
                             </span>
@@ -514,7 +514,7 @@ export function BoardClient() {
                         </div>
                       )}
 
-                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 border-t border-border/60 pt-2">
+                      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-1 border-t border-border pt-2">
                         <div className="flex items-center gap-2 text-[9px] tabular-nums text-muted-foreground/70">
                           {node.git && node.git.length > 0 && (
                             <span className="inline-flex items-center gap-1">
@@ -527,7 +527,7 @@ export function BoardClient() {
                             {node.comments}
                           </span>
                           {node.aiGenerated && (
-                            <span className="inline-flex items-center gap-1 text-accent-violet">
+                            <span className="inline-flex items-center gap-1 text-muted-foreground">
                               <Sparkles className="size-3" />
                               AI
                             </span>
@@ -541,7 +541,7 @@ export function BoardClient() {
                         {node.assignee ? (
                           <Avatar person={node.assignee} size="sm" />
                         ) : (
-                          <span className="flex size-6 items-center justify-center rounded-full border border-dashed border-border text-[8px] text-muted-foreground/70">
+                          <span className="flex size-6 items-center justify-center rounded border border-dashed border-border text-[8px] text-muted-foreground/70">
                             +
                           </span>
                         )}
@@ -573,12 +573,12 @@ export function BoardClient() {
                       value={newTitle}
                       onChange={(event) => setNewTitle(event.target.value)}
                       placeholder="Название задачи…"
-                      className="h-8 w-full rounded-lg border border-primary/30 bg-card px-2.5 text-[11px] text-foreground outline-none placeholder:text-muted-foreground/70 focus:border-primary/50"
+                      className="h-8 w-full rounded-lg border border-foreground/20 bg-card px-2.5 text-[11px] text-foreground outline-none placeholder:text-muted-foreground/70 focus:border-foreground/30"
                     />
                     <div className="flex items-center gap-1.5">
                       <button
                         type="submit"
-                        className="inline-flex h-7 flex-1 items-center justify-center gap-1 rounded-md bg-primary text-[10px] font-semibold text-primary-foreground transition hover:bg-primary/90"
+                        className="inline-flex h-7 flex-1 items-center justify-center gap-1 rounded-md bg-primary text-[10px] font-medium text-primary-foreground transition hover:bg-primary-hover"
                       >
                         <Plus className="size-3" />
                         Создать
@@ -590,7 +590,7 @@ export function BoardClient() {
                           setNewTitle("");
                         }}
                         aria-label="Отменить добавление"
-                        className="flex size-7 items-center justify-center rounded-md border border-border text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
+                        className="flex size-7 items-center justify-center rounded-md border border-border text-muted-foreground transition hover:bg-surface-hover hover:text-foreground"
                       >
                         <X className="size-3" />
                       </button>
@@ -603,7 +603,7 @@ export function BoardClient() {
                       setAddingColumn(column.key);
                       setNewTitle("");
                     }}
-                    className="flex h-8 w-full items-center gap-1.5 rounded-lg px-2 text-[10px] text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
+                    className="flex h-8 w-full items-center gap-1.5 rounded-lg px-2 text-[10px] text-muted-foreground transition hover:bg-surface-hover hover:text-foreground"
                   >
                     <Plus className="size-3" />
                     Добавить задачу
@@ -625,7 +625,7 @@ export function BoardClient() {
           ) : toast.tone === "error" ? (
             <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent-rose" />
           ) : (
-            <Sparkles className="mt-0.5 size-4 shrink-0 text-accent-cyan" />
+            <Sparkles className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
           )}
           <span className="leading-5">{toast.message}</span>
           <button

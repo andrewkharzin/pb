@@ -33,11 +33,11 @@ export const metadata: Metadata = {
 };
 
 const toneClasses = {
-  cyan: "border-accent-cyan/20 bg-accent-cyan/10 text-accent-cyan",
-  violet: "border-accent-violet/20 bg-accent-violet/10 text-accent-violet",
-  rose: "border-accent-rose/20 bg-accent-rose/10 text-accent-rose",
-  amber: "border-accent-amber/20 bg-accent-amber/10 text-accent-amber",
-  emerald: "border-accent-emerald/20 bg-accent-emerald/10 text-accent-emerald",
+  cyan: "border-border bg-surface-2 text-muted-foreground",
+  violet: "border-border bg-surface-2 text-muted-foreground",
+  rose: "border-border bg-surface-2 text-accent-rose",
+  amber: "border-border bg-surface-2 text-accent-amber",
+  emerald: "border-border bg-surface-2 text-accent-emerald",
 };
 
 const quickLinks = [
@@ -89,7 +89,7 @@ export default function DashboardPage() {
               </Badge>
               <Button asChild variant="secondary">
                 <Link href="/onboarding">
-                  <Sparkles className="text-accent-violet" />
+                  <Sparkles className="text-muted-foreground" />
                   Собрать проект
                 </Link>
               </Button>
@@ -108,11 +108,11 @@ export default function DashboardPage() {
             <Link
               key={href}
               href={href}
-              className="group nf-feature relative [--ease-standard:ease-out] hover:border-primary/40 rounded-2xl border border-border bg-card/50 p-4 hover:bg-muted/40"
+              className="group nf-feature relative rounded-xl border border-border bg-card p-4 hover:border-foreground/15"
             >
               <div className="relative flex items-center justify-between">
-                <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-muted/40">
-                  <Icon className="size-4 text-accent-cyan" />
+                <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-surface-2">
+                  <Icon className="size-4 text-muted-foreground" />
                 </span>
                 <span
                   aria-hidden
@@ -140,7 +140,7 @@ export default function DashboardPage() {
               <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
                 <span
                   aria-hidden
-                  className="font-mono text-[11px] text-primary"
+                  className="font-mono text-[11px] text-muted-foreground"
                 >
                   01
                 </span>
@@ -151,14 +151,14 @@ export default function DashboardPage() {
                 live demo
               </span>
             </div>
-            <div className="nf-hairline-divider mt-3 text-primary/35" />
+            <div className="nf-hairline-divider mt-3 text-border" />
 
             <div className="mt-4 space-y-3">
               {demoActivity.map((item) => (
                 <div key={item.id} className="flex items-start gap-3">
                   <span
                     className={cn(
-                      "mt-1 flex size-6 shrink-0 items-center justify-center rounded-full border",
+                      "mt-1 flex size-6 shrink-0 items-center justify-center rounded-md border",
                       toneClasses[item.tone],
                     )}
                   >
@@ -170,7 +170,7 @@ export default function DashboardPage() {
                         {item.actor}
                       </span>{" "}
                       {item.action}{" "}
-                      <span className="font-mono text-[10px] text-accent-cyan">
+                      <span className="font-mono text-[10px] text-muted-foreground">
                         {item.target}
                       </span>
                     </p>
@@ -190,29 +190,29 @@ export default function DashboardPage() {
               <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
                 <span
                   aria-hidden
-                  className="font-mono text-[11px] text-primary"
+                  className="font-mono text-[11px] text-muted-foreground"
                 >
                   01
                 </span>
-                <TrendingUp className="size-4 text-accent-cyan" />
+                <TrendingUp className="size-4 text-muted-foreground" />
                 Последние AI-прогоны
               </h2>
               <Link
                 href="/brain"
-                className="text-[11px] text-accent-cyan hover:text-accent-cyan"
+                className="text-[11px] text-muted-foreground hover:text-foreground"
               >
                 Все прогоны
               </Link>
             </div>
-            <div className="nf-hairline-divider mt-3 text-primary/35" />
+            <div className="nf-hairline-divider mt-3 text-border" />
             <div className="mt-4 space-y-2">
               {demoAiRuns.slice(0, 3).map((run) => (
                 <div
                   key={run.id}
-                  className="flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3"
+                  className="flex items-center gap-3 rounded-xl border border-border bg-surface-2 p-3"
                 >
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/30">
-                    <Sparkles className="size-3.5 text-accent-violet" />
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2">
+                    <Sparkles className="size-3.5 text-muted-foreground" />
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-xs font-medium text-foreground">
@@ -245,7 +245,7 @@ export default function DashboardPage() {
           <ContextCapsule />
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-muted/20 px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface-2 px-5 py-4">
           <p className="text-[11px] leading-5 text-muted-foreground">
             <span className="font-medium text-foreground/90">
               Не ещё один трекер.
@@ -254,7 +254,7 @@ export default function DashboardPage() {
           </p>
           <Link
             href="/why"
-            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-accent-cyan hover:text-accent-cyan"
+            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground hover:text-foreground"
           >
             Чем NodiFly отличается
             <ArrowRight className="size-3.5" />

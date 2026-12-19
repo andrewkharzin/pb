@@ -25,8 +25,8 @@ export default function OnboardingPage() {
       }
     >
       <div className="nf-container py-10 sm:py-14">
-        <div className="mb-8 inline-flex items-center gap-2 rounded-full border border-accent-violet/25 bg-accent-violet/[0.08] px-3 py-1 text-xs text-accent-violet">
-          <Sparkles className="size-3.5" />
+        <div className="mb-8 inline-flex items-center rounded-md border border-border bg-surface-2 px-3 py-1 font-mono text-[11px] font-medium text-muted-foreground">
+          <Sparkles className="size-3.5 text-accent-ink" />
           Онбординг NodiFly
         </div>
         <OnboardingFlow />

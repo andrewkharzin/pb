@@ -74,7 +74,7 @@ export function LoginForm({ notice, error, next }: LoginFormProps) {
         </span>
         <Link
           href="/register"
-          className="font-medium text-foreground/90 transition hover:text-accent-cyan"
+          className="font-medium text-foreground/90 transition hover:text-muted-foreground"
         >
           Создать аккаунт
         </Link>

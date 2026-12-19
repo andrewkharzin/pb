@@ -22,7 +22,7 @@ function AgentCard({ agent }: { agent: Agent }) {
   return (
     <Panel className="min-w-0 space-y-3 p-5">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="font-semibold">{agent.name}</h3>
+        <h3 className="font-medium">{agent.name}</h3>
         <Badge variant={agent.color}>{agent.roleLabel}</Badge>
         <Badge variant={variant}>{label}</Badge>
       </div>
@@ -47,25 +47,25 @@ export function AgentsClient() {
     <div className="space-y-5 [overflow-wrap:anywhere]">
       <div className="nf-page-in grid gap-4 sm:grid-cols-3" style={{ animationDelay: "0ms" }}>
         {[
-          { label: "Нужен ответ", value: pending, color: pending ? "text-accent-violet" : "" },
+          { label: "Нужен ответ", value: pending, color: pending ? "text-muted-foreground" : "" },
           { label: "Прогонов", value: totalRuns, color: "" },
           { label: "Стоимость", value: rubles(totalCost), color: "text-accent-emerald" },
         ].map(({ label, value, color }) => (
           <Panel key={label} className="p-5">
             <p className="text-sm text-muted-foreground">{label}</p>
-            <p className={`mt-1 text-2xl font-semibold tabular-nums ${color}`}>{value}</p>
+            <p className={`mt-1 text-2xl font-medium tabular-nums ${color}`}>{value}</p>
           </Panel>
         ))}
       </div>
       <section className="nf-page-in space-y-3" style={{ animationDelay: "35ms" }}>
-        <h2 className="text-lg font-semibold">Агенты</h2>
+        <h2 className="text-lg font-medium">Агенты</h2>
         <div className="grid gap-3 md:grid-cols-2">
           {agents.map((agent) => <AgentCard key={agent.id} agent={agent} />)}
         </div>
       </section>
       <section className="nf-page-in" style={{ animationDelay: "70ms" }}>
         <Panel className="p-5">
-          <h2 className="text-lg font-semibold">Журнал действий</h2>
+          <h2 className="text-lg font-medium">Журнал действий</h2>
           {!actions.length && <p className="mt-3 text-sm text-muted-foreground">Действий пока нет.</p>}
           <ul className="divide-y divide-border">
             {actions.map((action) => {
@@ -100,7 +100,7 @@ export function AgentsClient() {
       </section>
       <section className="nf-page-in" style={{ animationDelay: "105ms" }}>
         <Panel className="p-5">
-          <h2 className="font-semibold">Права простыми словами</h2>
+          <h2 className="font-medium">Права простыми словами</h2>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             Агент действует в рамках прав пользователя, который его запустил. Действия логируются; запись и релиз требуют подтверждения.
           </p>

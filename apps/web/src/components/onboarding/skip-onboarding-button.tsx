@@ -23,7 +23,7 @@ export function SkipOnboardingButton() {
     <button
       type="button"
       onClick={skip}
-      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3 text-xs text-foreground/90 transition hover:border-primary/40 hover:text-foreground"
+      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-3 text-xs text-foreground/90 transition hover:border-foreground/15 hover:text-foreground"
     >
       Пропустить
       <ArrowUpRight className="size-3" />

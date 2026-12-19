@@ -8,10 +8,8 @@ import {
   contributionTotal,
   CONTRIBUTION_CELLS,
   CONTRIBUTION_TODAY_INDEX,
-  type UserAccent,
 } from "@/lib/demo/users";
 import { cn } from "@/lib/utils";
-import { accentClasses } from "./accent";
 
 const MONTHS = [
   "янв",
@@ -43,23 +41,22 @@ function plural(count: number, forms: [string, string, string]) {
   return forms[2];
 }
 
-function cellBackground(level: number, cssVar: string) {
+function cellBackground(level: number) {
   if (level <= 0) {
     return "color-mix(in oklab, var(--muted-foreground) 14%, transparent)";
   }
-  const percentages = [0, 26, 46, 70, 100];
-  return `color-mix(in oklab, ${cssVar} ${percentages[level]}%, transparent)`;
+  // Monochrome graphite ramp — one ink, never a per-tag rainbow.
+  const percentages = [0, 24, 44, 68, 100];
+  return `color-mix(in oklab, var(--accent-ink) ${percentages[level]}%, color-mix(in oklab, var(--foreground) 12%, transparent))`;
 }
 
 export function ContributionHeatmap({
   seed,
   intensity,
-  accent,
   streak,
 }: {
   seed: number;
   intensity: number;
-  accent: UserAccent;
   streak: { current: number; longest: number };
 }) {
   const [hovered, setHovered] = useState<number | null>(null);
@@ -67,7 +64,6 @@ export function ContributionHeatmap({
     () => buildContributions(seed, intensity),
     [seed, intensity],
   );
-  const cssVar = accentClasses[accent].cssVar;
   const total = useMemo(() => contributionTotal(cells), [cells]);
 
   const monthLabels = useMemo(() => {
@@ -90,7 +86,7 @@ export function ContributionHeatmap({
     <div className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="font-display text-base font-semibold tracking-tight text-foreground">
+          <h3 className="font-display text-base font-medium tracking-tight text-foreground">
             График вклада
           </h3>
           <p className="mt-1 min-h-5 text-xs text-muted-foreground" aria-live="polite">
@@ -113,11 +109,11 @@ export function ContributionHeatmap({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-amber/25 bg-accent-amber/10 px-2.5 py-1 text-accent-amber">
-            <Flame className="size-3" />
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-2 px-2.5 py-1 text-muted-foreground">
+            <Flame className="size-3 text-accent-amber" />
             Серия {streak.current} {plural(streak.current, ["день", "дня", "дней"])}
           </span>
-          <span className="hidden rounded-full border border-border bg-muted/30 px-2.5 py-1 sm:inline-flex">
+          <span className="hidden rounded-md border border-border bg-surface-2 px-2.5 py-1 sm:inline-flex">
             Рекорд {streak.longest}
           </span>
         </div>
@@ -175,12 +171,12 @@ export function ContributionHeatmap({
                     onMouseEnter={() => !isFuture && setHovered(index)}
                     onMouseLeave={() => setHovered(null)}
                     className={cn(
-                      "nf-heat-cell size-[10px] rounded-[3px] transition-transform duration-150 hover:z-10 hover:scale-125",
+                      "nf-heat-cell size-[10px] rounded-[3px] transition-colors duration-150 hover:z-10",
                       hovered === index && "ring-1 ring-foreground/60",
                       isFuture && "opacity-30",
                     )}
                     style={{
-                      backgroundColor: cellBackground(level, cssVar),
+                      backgroundColor: cellBackground(level),
                       animationDelay: `${Math.min(index * 1.5, 700)}ms`,
                     }}
                   />
@@ -200,7 +196,7 @@ export function ContributionHeatmap({
               key={level}
               aria-hidden
               className="size-[10px] rounded-[3px]"
-              style={{ backgroundColor: cellBackground(level, cssVar) }}
+              style={{ backgroundColor: cellBackground(level) }}
             />
           ))}
           <span>Больше</span>

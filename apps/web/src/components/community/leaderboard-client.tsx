@@ -27,7 +27,6 @@ import {
   type LeaderboardPeriod,
 } from "@/lib/demo/users";
 import { cn } from "@/lib/utils";
-import { accentClasses } from "./accent";
 import { AnimatedNumber } from "./animated-number";
 import { UserAvatar } from "./user-avatar";
 
@@ -42,18 +41,11 @@ const periodHints: Record<LeaderboardPeriod, string> = {
 function DeltaBadge({ value }: { value: number }) {
   const positive = value >= 0;
   return (
-    <span
-      className={cn(
-        "inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-medium tabular-nums",
-        positive
-          ? "bg-accent-emerald/10 text-accent-emerald"
-          : "bg-accent-rose/10 text-accent-rose",
-      )}
-    >
+    <span className="inline-flex items-center gap-1 rounded-md border border-border bg-surface-2 px-1.5 py-0.5 text-[10px] font-medium tabular-nums text-muted-foreground">
       {positive ? (
-        <TrendingUp className="size-3" />
+        <TrendingUp className="size-3 text-accent-emerald" />
       ) : (
-        <TrendingDown className="size-3" />
+        <TrendingDown className="size-3 text-accent-rose" />
       )}
       {positive ? "+" : ""}
       {value.toFixed(1)}%
@@ -72,7 +64,6 @@ function PodiumCard({
   maxScore: number;
   period: LeaderboardPeriod;
 }) {
-  const accent = accentClasses[user.accent];
   const stats = user.periods[period];
   const first = rank === 1;
   const width = Math.max(8, Math.round((stats.score / maxScore) * 100));
@@ -82,33 +73,31 @@ function PodiumCard({
       href={`/u/${user.username}`}
       style={{ animationDelay: `${(rank - 1) * 80}ms` }}
       className={cn(
-        "nf-podium-in nf-shine group relative flex flex-col rounded-2xl border p-5 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "nf-podium-in group relative flex flex-col rounded-xl border p-5 text-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         rank === 1 && "order-1 md:order-2 md:-mt-4",
         rank === 2 && "order-2 md:order-1",
         rank === 3 && "order-3 md:order-3",
         first
-          ? "nf-glow border-accent-amber/35 bg-card/75"
-          : "nf-card bg-card/55",
+          ? "border-foreground/15 bg-card"
+          : "nf-card",
       )}
     >
       {first && (
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-28 rounded-t-2xl opacity-60"
-          style={{
-            backgroundImage:
-              "radial-gradient(70% 100% at 50% 0%, color-mix(in oklab, var(--accent-amber) 26%, transparent), transparent 72%)",
-          }}
-        />
+          className="pointer-events-none absolute inset-x-0 top-0 h-24 rounded-t-xl"
+        >
+          <div className="absolute inset-0 nf-blueprint opacity-[0.04]" />
+        </div>
       )}
 
       <div className="relative flex items-center justify-between">
         <span
           className={cn(
-            "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tabular-nums",
+            "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums",
             first
-              ? "border-accent-amber/30 bg-accent-amber/10 text-accent-amber"
-              : "border-border bg-muted/40 text-muted-foreground",
+              ? "border-border bg-surface-2 text-foreground"
+              : "border-border bg-surface-2 text-muted-foreground",
           )}
         >
           {first ? <Crown className="size-3.5" /> : <Trophy className="size-3" />}
@@ -118,53 +107,47 @@ function PodiumCard({
       </div>
 
       <div className="relative mx-auto mt-5 w-fit">
-        {first && (
-          <span
-            aria-hidden
-            className="nf-ring-spin absolute -inset-2.5 rounded-full border border-dashed border-accent-amber/45"
-          />
-        )}
         <UserAvatar user={user} size="lg" online />
         {user.verified && (
           <BadgeCheck
             aria-label="Подтверждённый участник"
-            className="absolute -right-1 bottom-0 size-4 rounded-full bg-background text-accent-cyan"
+            className="absolute -right-1 bottom-0 size-4 rounded-full bg-background text-accent-ink"
           />
         )}
       </div>
 
       <div className="relative mt-3 min-w-0">
-        <h3 className="truncate font-display text-base font-semibold tracking-tight text-foreground">
+        <h3 className="truncate font-display text-base font-medium tracking-tight text-foreground">
           {user.name}
         </h3>
         <p className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground">
           @{user.username}
         </p>
-        <p className={cn("mt-1.5 truncate text-xs", accent.text)}>
+        <p className="mt-1.5 truncate text-xs text-muted-foreground">
           {user.role}
         </p>
       </div>
 
       <div className="relative mt-5">
-        <p className="font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+        <p className="font-display text-3xl font-medium tracking-tight tabular-nums text-foreground sm:text-4xl">
           <AnimatedNumber value={stats.score} duration={1100} />
         </p>
-        <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
           очков активности
         </p>
       </div>
 
       <div className="relative mt-4">
-        <div className="h-1.5 overflow-hidden rounded-full bg-muted">
+        <div className="h-1 overflow-hidden rounded-full bg-surface-2">
           <div
             key={`${period}-${user.username}`}
-            className="nf-bar-in h-full rounded-full"
-            style={{ width: `${width}%`, backgroundColor: accent.cssVar }}
+            className="nf-bar-in h-full rounded-full bg-foreground/70"
+            style={{ width: `${width}%` }}
           />
         </div>
       </div>
 
-      <dl className="relative mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-border/70 pt-4 text-left">
+      <dl className="relative mt-4 grid grid-cols-2 gap-x-3 gap-y-2 border-t border-border pt-4 text-left">
         {[
           { icon: GitCommitHorizontal, label: "Коммиты", value: stats.commits },
           { icon: CheckCircle2, label: "Задачи", value: stats.tasks },
@@ -321,7 +304,7 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
             <div
               role="tablist"
               aria-label="Период рейтинга"
-              className="inline-flex w-fit items-center gap-1 rounded-xl border border-border bg-muted/25 p-1"
+              className="inline-flex w-fit items-center gap-1 rounded-xl border border-border bg-surface-2 p-1"
             >
               {periods.map((item) => (
                 <button
@@ -363,7 +346,7 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
                   type="button"
                   aria-label="Очистить поиск"
                   onClick={() => setQuery("")}
-                  className="absolute right-2.5 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                  className="absolute right-2.5 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground"
                 >
                   <X className="size-3" />
                 </button>
@@ -378,7 +361,7 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
 
         {!filtered.length ? (
           <div className="flex flex-col items-center justify-center gap-3 p-12 text-center">
-            <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-muted/30">
+            <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2">
               <Search className="size-5 text-muted-foreground" />
             </span>
             <div>
@@ -392,14 +375,14 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="text-xs font-medium text-accent-cyan transition-opacity hover:opacity-80"
+              className="text-xs font-medium text-accent-ink transition-colors hover:text-foreground"
             >
               Сбросить поиск
             </button>
           </div>
         ) : (
           <>
-            <div className="hidden grid-cols-[2.5rem_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,12rem)_2rem] gap-3 border-b border-border bg-muted/15 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground lg:grid">
+            <div className="hidden grid-cols-[2.5rem_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,12rem)_2rem] gap-3 border-b border-border bg-surface-2 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground lg:grid">
               <span>#</span>
               <span>Участник</span>
               <span>Вклад</span>
@@ -411,7 +394,6 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
               {filtered.map((user, index) => {
                 const stats = user.periods[period];
                 const rank = rankByUser.get(user.username) ?? index + 1;
-                const accent = accentClasses[user.accent];
                 const width = Math.max(
                   6,
                   Math.round((stats.score / maxScore) * 100),
@@ -420,18 +402,16 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
                 return (
                   <li
                     key={`${period}-${user.username}`}
-                    className="nf-page-in group relative px-4 py-3.5 transition-colors hover:bg-muted/20"
+                    className="nf-page-in group relative px-4 py-3.5 transition-colors hover:bg-surface-hover/40"
                     style={{ animationDelay: `${Math.min(index * 35, 280)}ms` }}
                   >
                     <div className="grid grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2 lg:grid-cols-[2.5rem_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,12rem)_2rem] lg:gap-3">
                       <span
                         className={cn(
-                          "font-mono text-xs font-semibold tabular-nums",
-                          rank === 1
-                            ? "text-accent-amber"
-                            : rank <= 3
-                              ? "text-foreground"
-                              : "text-muted-foreground",
+                          "font-mono text-xs font-medium tabular-nums",
+                          rank <= 3
+                            ? "text-foreground"
+                            : "text-muted-foreground",
                         )}
                       >
                         {String(rank).padStart(2, "0")}
@@ -444,19 +424,17 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
                         <UserAvatar user={user} size="md" />
                         <span className="min-w-0">
                           <span className="flex items-center gap-1.5">
-                            <span className="truncate text-sm font-medium text-foreground transition-colors group-hover:text-primary">
+                            <span className="truncate text-sm font-medium text-foreground">
                               {user.name}
                             </span>
                             {user.verified && (
-                              <BadgeCheck className="size-3.5 shrink-0 text-accent-cyan" />
+                              <BadgeCheck className="size-3.5 shrink-0 text-accent-ink" />
                             )}
                           </span>
                           <span className="mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-muted-foreground">
                             <span className="font-mono">@{user.username}</span>
                             <span className="text-muted-foreground/40">·</span>
-                            <span className={cn("truncate", accent.text)}>
-                              {user.role}
-                            </span>
+                            <span className="truncate">{user.role}</span>
                           </span>
                         </span>
                       </Link>
@@ -490,19 +468,18 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
 
                       <div className="w-28 text-right sm:w-44">
                         <div className="flex items-center justify-end gap-1.5">
-                          <span className="font-display text-sm font-semibold tabular-nums text-foreground">
+                          <span className="font-display text-sm font-medium tabular-nums text-foreground">
                             <AnimatedNumber value={stats.score} duration={700} />
                           </span>
                           <span className="hidden sm:inline-flex">
                             <DeltaBadge value={stats.delta} />
                           </span>
                         </div>
-                        <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-muted">
+                        <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-surface-2">
                           <div
-                            className="nf-bar-in h-full rounded-full"
+                            className="nf-bar-in h-full rounded-full bg-foreground/60"
                             style={{
                               width: `${width}%`,
-                              backgroundColor: accent.cssVar,
                               animationDelay: `${Math.min(index * 45, 320)}ms`,
                             }}
                           />
@@ -512,7 +489,7 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
                       <Link
                         href={`/u/${user.username}`}
                         aria-label={`Открыть профиль ${user.name}`}
-                        className="hidden size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:inline-flex"
+                        className="hidden size-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground lg:inline-flex"
                       >
                         <ChevronRight className="size-4 transition-transform group-hover:translate-x-0.5" />
                       </Link>
@@ -528,30 +505,24 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
       <section className="grid gap-4 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="nf-card p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 font-display text-base font-semibold tracking-tight text-foreground">
-              <Flame className="size-4 text-accent-amber" />
+            <h2 className="flex items-center gap-2 font-display text-base font-medium tracking-tight text-foreground">
+              <Flame className="size-4 text-muted-foreground" />
               Лидеры по направлениям
             </h2>
-            <span className="text-[10px] text-muted-foreground">
+            <span className="font-mono text-[10px] text-muted-foreground">
               {periodLabels[period]}
             </span>
           </div>
           <div className="mt-4 space-y-2">
             {metricLeaders.map((leader) => {
               if (!leader.user) return null;
-              const tone = accentClasses[leader.accent];
               return (
                 <Link
                   key={leader.key}
                   href={`/u/${leader.user.username}`}
-                  className="nf-card-interactive flex items-center gap-3 rounded-xl border border-border bg-muted/15 p-3"
+                  className="nf-card-interactive flex items-center gap-3 rounded-lg border border-border bg-surface-1 p-3"
                 >
-                  <span
-                    className={cn(
-                      "flex size-8 shrink-0 items-center justify-center rounded-lg border",
-                      tone.chip,
-                    )}
-                  >
+                  <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted-foreground">
                     <leader.icon className="size-4" />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -562,7 +533,7 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
                       {leader.user.name}
                     </p>
                   </div>
-                  <span className={cn("font-display text-sm font-semibold tabular-nums", tone.text)}>
+                  <span className="font-display text-sm font-medium tabular-nums text-foreground">
                     <AnimatedNumber value={leader.value(leader.user)} />
                   </span>
                 </Link>
@@ -573,8 +544,8 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
 
         <div className="nf-card p-5 sm:p-6">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="flex items-center gap-2 font-display text-base font-semibold tracking-tight text-foreground">
-              <Trophy className="size-4 text-accent-amber" />
+            <h2 className="flex items-center gap-2 font-display text-base font-medium tracking-tight text-foreground">
+              <Trophy className="size-4 text-muted-foreground" />
               Как считается рейтинг
             </h2>
             <span className="inline-flex items-center gap-1.5 text-[10px] text-accent-emerald">
@@ -599,10 +570,10 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
             ].map((rule) => (
               <div
                 key={rule.label}
-                className="flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/15 px-2.5 py-2 text-[11px]"
+                className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface-2 px-2.5 py-2 text-[11px]"
               >
                 <dt className="text-muted-foreground">{rule.label}</dt>
-                <dd className="font-mono font-semibold text-foreground">
+                <dd className="font-mono font-medium text-foreground">
                   {rule.points}
                 </dd>
               </div>
@@ -620,7 +591,7 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
                 <p className="text-[10px] text-muted-foreground">
                   {item.label}
                 </p>
-                <p className="mt-0.5 font-display text-sm font-semibold tabular-nums text-foreground">
+                <p className="mt-0.5 font-display text-sm font-medium tabular-nums text-foreground">
                   <AnimatedNumber value={item.value} duration={700} />
                 </p>
               </div>
@@ -630,7 +601,7 @@ export function LeaderboardClient({ users = demoUsers }: { users?: DemoUser[] })
           <div className="mt-4 flex flex-wrap items-center gap-2">
             <Link
               href="/u"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card/60 px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-muted"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-xs font-medium text-foreground transition-colors hover:bg-surface-hover"
             >
               <Users className="size-3.5" />
               Все участники

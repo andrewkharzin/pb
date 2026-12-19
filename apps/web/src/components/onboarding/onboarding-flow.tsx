@@ -26,11 +26,11 @@ import { GenerationAnimation } from "./generation-animation";
 type Stage = "idea" | "generating" | "result";
 
 const stageTaskTone: Record<string, string> = {
-  backlog: "border-border bg-muted/40 text-foreground/70",
-  todo: "border-accent-cyan/25 bg-accent-cyan/10 text-accent-cyan",
-  in_progress: "border-accent-amber/25 bg-accent-amber/10 text-accent-amber",
-  review: "border-accent-violet/25 bg-accent-violet/10 text-accent-violet",
-  done: "border-accent-emerald/25 bg-accent-emerald/10 text-accent-emerald",
+  backlog: "border-border bg-surface-2 text-foreground/70",
+  todo: "border-border bg-surface-2 text-foreground/80",
+  in_progress: "border-border bg-surface-2 text-foreground/80",
+  review: "border-border bg-surface-2 text-foreground/80",
+  done: "border-accent-emerald/25 bg-accent-emerald/[0.08] text-foreground/80",
 };
 
 export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
@@ -59,11 +59,11 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
     return (
       <div className="mx-auto w-full max-w-2xl">
         <div className="mb-6 text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1 text-xs font-medium text-accent-cyan">
-            <Sparkles className="size-3.5" />
+          <span className="inline-flex items-center rounded-md border border-border bg-surface-2 px-3 py-1 font-mono text-[11px] font-medium text-muted-foreground">
+            <Sparkles className="size-3.5 text-accent-ink" />
             Первый шаг
           </span>
-          <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+          <h2 className="mt-4 font-display text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
             Расскажите, что вы хотите сделать
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-6 text-muted-foreground">
@@ -72,10 +72,10 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
           </p>
         </div>
 
-        <div className="rounded-2xl border border-border bg-card/60 p-4 sm:p-5">
+        <div className="rounded-xl border border-border bg-card p-4 sm:p-5">
           <label
             htmlFor="idea"
-            className="text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground"
+            className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground"
           >
             Ваша идея
           </label>
@@ -84,7 +84,7 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
             value={idea}
             onChange={(event) => setIdea(event.target.value)}
             placeholder="Например: хочу сделать интернет-магазин кофе с доставкой по городу…"
-            className="mt-2 min-h-28 resize-none bg-background/60 text-sm"
+            className="mt-2 min-h-28 resize-none bg-surface-1 text-sm"
           />
 
           <div className="mt-3 flex flex-wrap gap-2">
@@ -93,7 +93,7 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
                 key={example}
                 type="button"
                 onClick={() => setIdea(example)}
-                className="rounded-full border border-border bg-muted/30 px-3 py-1 text-[11px] text-muted-foreground transition hover:border-primary/30 hover:text-foreground"
+                className="rounded-md border border-border bg-surface-2 px-3 py-1 text-[11px] text-muted-foreground transition-colors hover:border-foreground/15 hover:text-foreground"
               >
                 {example.length > 46 ? `${example.slice(0, 44)}…` : example}
               </button>
@@ -109,7 +109,7 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
               onClick={start}
               disabled={idea.trim().length < 4}
               className={cn(
-                "nf-glow inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90",
+                "inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover",
                 "disabled:pointer-events-none disabled:opacity-50",
               )}
             >
@@ -150,11 +150,11 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
   return (
     <div className="mx-auto w-full max-w-5xl">
       <div className="mb-6 text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-accent-emerald/30 bg-accent-emerald/10 px-3 py-1 text-xs font-medium text-accent-emerald">
-          <Sparkles className="size-3.5" />
+        <span className="inline-flex items-center rounded-md border border-border bg-surface-2 px-3 py-1 font-mono text-[11px] font-medium text-muted-foreground">
+          <Sparkles className="size-3.5 text-accent-emerald" />
           Готово за несколько секунд
         </span>
-        <h2 className="mt-4 font-display text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+        <h2 className="mt-4 font-display text-2xl font-medium tracking-tight text-foreground sm:text-3xl">
           Ваше рабочее место собрано
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -165,10 +165,10 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
       </div>
 
       {/* Превью доски */}
-      <div className="rounded-2xl border border-border bg-card/50 p-4">
+      <div className="rounded-xl border border-border bg-card p-4">
         <div className="mb-3 flex items-center justify-between">
           <span className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
-            <Columns3 className="size-4 text-primary" />
+            <Columns3 className="size-4 text-muted-foreground" />
             Доска проекта
           </span>
           <Badge variant="emerald">
@@ -184,10 +184,10 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
             return (
               <div
                 key={stageDef.key}
-                className="flex w-52 shrink-0 flex-col rounded-xl border border-border bg-muted/20 p-2"
+                className="flex w-52 shrink-0 flex-col rounded-lg border border-border bg-surface-1 p-2"
               >
                 <div className="mb-2 flex items-center justify-between px-1">
-                  <span className="text-[11px] font-semibold text-foreground">
+                  <span className="text-[11px] font-medium text-foreground">
                     {stageDef.label}
                   </span>
                   <span className="font-mono text-[10px] text-muted-foreground">
@@ -219,7 +219,7 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
       {/* Диспетчеры */}
       <div className="mt-6">
         <div className="mb-3 flex items-center gap-2">
-          <Sparkles className="size-4 text-accent-violet" />
+          <Sparkles className="size-4 text-muted-foreground" />
           <h3 className="text-sm font-medium text-foreground">
             Ваши AI-диспетчеры
           </h3>
@@ -247,9 +247,9 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
         ].map((metric) => (
           <div
             key={metric.l}
-            className="rounded-xl border border-border bg-card/50 px-4 py-3"
+            className="rounded-xl border border-border bg-card px-4 py-3"
           >
-            <div className="font-display text-2xl font-semibold tabular-nums text-foreground">
+            <div className="font-display text-2xl font-medium tabular-nums text-foreground">
               {metric.k}
             </div>
             <div className="text-[11px] text-muted-foreground">
@@ -266,7 +266,7 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
             setStage("idea");
             setPlan(null);
           }}
-          className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
+          className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground"
         >
           <RotateCcw className="size-4" />
           Собрать заново
@@ -276,7 +276,7 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
           <Link
             href="/board"
             onClick={onFinish}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm text-foreground transition hover:border-primary/40 hover:bg-muted/40"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground/15 hover:bg-surface-hover"
           >
             <Columns3 className="size-4" />
             Открыть доску
@@ -284,7 +284,7 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
           <Link
             href="/graph"
             onClick={onFinish}
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm text-foreground transition hover:border-primary/40 hover:bg-muted/40"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground/15 hover:bg-surface-hover"
           >
             <Network className="size-4" />
             Открыть граф
@@ -292,7 +292,7 @@ export function OnboardingFlow({ onFinish }: { onFinish?: () => void }) {
           <Link
             href="/dashboard"
             onClick={onFinish}
-            className="nf-glow inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             <LayoutDashboard className="size-4" />
             В рабочее место

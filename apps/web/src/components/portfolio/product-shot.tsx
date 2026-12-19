@@ -20,7 +20,6 @@ const ink = "var(--foreground)";
 const subtle = "var(--muted-foreground)";
 const border = "var(--border)";
 const green = "var(--accent-emerald)";
-const violet = "var(--accent-violet)";
 const rose = "var(--accent-rose)";
 const mono = "ui-monospace, monospace";
 const tasks = ["Схема данных", "Авторизация", "Граф связей", "Капсула AI", "Вебхуки", "Дизайн-кит", "Релиз"];
@@ -30,7 +29,9 @@ function Panel({ x = 0, y = 0, w, h }: { x?: number; y?: number; w: number; h: n
 }
 
 function ScreenBody({ kind, color }: { kind: ShotKind; color: string }) {
-  const colors = [color, violet, green, "var(--accent-amber)"];
+  // Decorative series never own a hue — one ink plus two graphite steps.
+  // Green/rose appear only where they mean success or a blocker.
+  const colors = [color, subtle, color, subtle];
   switch (kind) {
     case "dashboard":
     case "portfolio": {
@@ -154,8 +155,9 @@ function ScreenBody({ kind, color }: { kind: ShotKind; color: string }) {
   }
 }
 
-export function ProductShot({ kind, accent = "cyan", className }: ShotProps) {
-  const color = `var(--accent-${accent})`;
+export function ProductShot({ kind, className }: ShotProps) {
+  // Public proof screenshots carry the single brand ink, never a per-role hue.
+  const color = "var(--accent-ink)";
   return (
     <svg aria-hidden="true" viewBox="0 0 960 600" className={cn("block h-auto w-full", className)} fill={ink} fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize="18">
       <rect width="960" height="600" fill="var(--background)" />

@@ -71,8 +71,8 @@ export function FollowButton({
       aria-pressed={following}
       onClick={toggle}
       className={cn(
-        "rounded-xl",
-        following ? "border border-border" : "nf-glow",
+        "rounded-lg",
+        following ? "border border-border" : "",
         className,
       )}
     >

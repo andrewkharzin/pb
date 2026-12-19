@@ -97,66 +97,58 @@ const differentiators = [
     title: "Канбан с guardrails",
     text: "Попробуйте перетащить заблокированную задачу в «Готово» — AI-диспетчер остановит и объяснит причину.",
     href: "/board",
-    accent: "text-accent-rose",
   },
   {
     icon: Network,
     title: "Живой граф контекста",
     text: "Интерактивное полотно, где blocks, документы и коммиты подсвечиваются вокруг выбранного узла.",
     href: "/graph",
-    accent: "text-accent-cyan",
   },
   {
     icon: Sparkles,
     title: "Контекстная капсула",
     text: "Один клик превращает подграф задачи в компактный промпт с доказательствами, а не простыню из чатов.",
     href: "/brain",
-    accent: "text-accent-violet",
   },
   {
     icon: BrainCircuit,
     title: "AI-разбор со ссылками",
     text: "План действий, риски и evidence-ключи. Каждый вывод опирается на узел графа, а не на фантазию модели.",
     href: "/brain",
-    accent: "text-accent-emerald",
   },
   {
     icon: BriefcaseBusiness,
     title: "Evidence-first Portfolio Forge",
     text: "Темы, сторителлинг и блоки собираются из реальных задач, коммитов и документов. Черновик можно опубликовать.",
     href: "/portfolio",
-    accent: "text-accent-amber",
   },
   {
     icon: GitBranch,
     title: "Git autolink и вебхуки",
     text: "Идемпотентные доставки, привязка по ключу задачи, секреты только в Vault. Попробуйте playground.",
     href: "/integrations",
-    accent: "text-accent-cyan",
   },
   {
     icon: Command,
     title: "Command palette ⌘K",
     text: "Быстрый переход по разделам и действиям из любого экрана — без мыши и лишних кликов.",
     href: "/dashboard",
-    accent: "text-foreground/90",
   },
   {
     icon: Target,
     title: "AI Radar и критическая цепочка",
     text: "Обзор показывает, что именно блокирует спринт и какие задачи разблокируются первыми.",
     href: "/dashboard",
-    accent: "text-accent-violet",
   },
 ];
 
 const primaryCta = cn(
   buttonVariants({ size: "lg" }),
-  "nf-glow h-11 rounded-xl px-5",
+  "h-11 rounded-lg px-5",
 );
 const secondaryCta = cn(
   buttonVariants({ variant: "outline", size: "lg" }),
-  "h-11 rounded-xl px-5",
+  "h-11 rounded-lg px-5",
 );
 
 export default function WhyPage() {
@@ -164,11 +156,11 @@ export default function WhyPage() {
     <SiteShell active="/why">
       <div className="nf-container">
         <section className="py-16 sm:py-24">
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/[0.06] px-3 py-1 text-xs font-medium text-accent-cyan">
-            <Sparkles className="size-3.5" />
+          <div className="inline-flex items-center rounded-md border border-border bg-surface-2 px-3 py-1 font-mono text-[11px] font-medium text-muted-foreground">
+            <Sparkles className="size-3.5 text-accent-ink" />
             Манифест NodiFly
           </div>
-          <h1 className="mt-5 max-w-4xl font-display text-4xl font-semibold leading-[1.08] tracking-tight text-balance sm:text-6xl">
+          <h1 className="mt-5 max-w-4xl font-display text-4xl font-medium leading-[1.08] tracking-tight text-balance sm:text-6xl">
             Не ещё один трекер.{" "}
             <span className="nf-brand-gradient">Операционная система контекста.</span>
           </h1>
@@ -197,7 +189,7 @@ export default function WhyPage() {
             ].map((item) => (
               <span
                 key={item}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card/50 px-3 py-1.5"
+                className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-2 px-3 py-1.5"
               >
                 <Check className="size-3 text-accent-emerald" />
                 {item}
@@ -208,17 +200,17 @@ export default function WhyPage() {
 
         <section className="border-t border-border py-14">
           <p className="nf-eyebrow">Знакомая боль</p>
-          <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 className="mt-3 max-w-2xl font-display text-2xl font-medium tracking-tight sm:text-3xl">
             Почему обычные трекеры буксуют, когда приходит AI
           </h2>
           <div className="mt-7 grid gap-4 md:grid-cols-3">
             {problems.map(({ icon: Icon, title, text }) => (
               <article
                 key={title}
-                className="nf-card-interactive rounded-2xl border border-border bg-card/50 p-5"
+                className="nf-card-interactive rounded-xl border border-border bg-card p-5"
               >
-                <span className="flex size-9 items-center justify-center rounded-xl border border-border bg-muted/30">
-                  <Icon className="size-4 text-foreground/90" />
+                <span className="flex size-9 items-center justify-center rounded-lg border border-border bg-surface-2">
+                  <Icon className="size-4 text-foreground/80" />
                 </span>
                 <h3 className="mt-4 text-sm font-medium text-foreground">{title}</h3>
                 <p className="mt-2 text-xs leading-6 text-muted-foreground">{text}</p>
@@ -229,15 +221,15 @@ export default function WhyPage() {
 
         <section className="border-t border-border py-14">
           <p className="nf-eyebrow">Сравнение</p>
-          <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 className="mt-3 max-w-2xl font-display text-2xl font-medium tracking-tight sm:text-3xl">
             Карточка против узла графа
           </h2>
 
-          <div className="mt-7 overflow-hidden rounded-2xl border border-border bg-muted/20">
-            <div className="hidden grid-cols-[1.05fr_1fr_1.3fr] gap-4 border-b border-border bg-card/50 px-5 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground md:grid">
+          <div className="mt-7 overflow-hidden rounded-xl border border-border bg-surface-1">
+            <div className="hidden grid-cols-[1.05fr_1fr_1.3fr] gap-4 border-b border-border bg-surface-2 px-5 py-3 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground md:grid">
               <span>Что сравниваем</span>
               <span>Обычный трекер</span>
-              <span className="text-accent-cyan">NodiFly</span>
+              <span className="text-foreground">NodiFly</span>
             </div>
             {comparison.map((row) => (
               <div
@@ -254,11 +246,11 @@ export default function WhyPage() {
                   {row.old}
                 </p>
                 <p className="text-[11px] leading-5 text-foreground/90">
-                  <span className="mr-1.5 inline-flex items-center gap-1 text-accent-cyan md:hidden">
+                  <span className="mr-1.5 inline-flex items-center gap-1 text-foreground md:hidden">
                     NodiFly:
                   </span>
                   <span className="hidden items-center gap-1.5 md:inline-flex">
-                    <Zap className="mr-0.5 inline size-3 shrink-0 text-accent-cyan" />
+                    <Zap className="mr-0.5 inline size-3 shrink-0 text-accent-ink" />
                   </span>
                   {row.ours}
                 </p>
@@ -269,19 +261,19 @@ export default function WhyPage() {
 
         <section className="border-t border-border py-14">
           <p className="nf-eyebrow">Фишки, которые можно потрогать</p>
-          <h2 className="mt-3 max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h2 className="mt-3 max-w-2xl font-display text-2xl font-medium tracking-tight sm:text-3xl">
             Не слайды — живые интерактивные экраны
           </h2>
 
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {differentiators.map(({ icon: Icon, title, text, href, accent }) => (
+            {differentiators.map(({ icon: Icon, title, text, href }) => (
               <Link
                 key={title}
                 href={href}
-                className="nf-card-interactive group rounded-2xl border border-border bg-card/50 p-5"
+                className="nf-card-interactive group rounded-xl border border-border bg-card p-5"
               >
                 <div className="flex items-center justify-between">
-                  <Icon className={`size-4 ${accent}`} />
+                  <Icon className="size-4 text-foreground/80" />
                   <ArrowUpRight className="size-3.5 text-muted-foreground/70 transition group-hover:text-foreground" />
                 </div>
                 <h3 className="mt-4 text-sm font-medium text-foreground">{title}</h3>
@@ -294,12 +286,12 @@ export default function WhyPage() {
         </section>
 
         <section className="pb-20">
-          <div className="relative overflow-hidden rounded-2xl border border-border bg-card/60 p-7 sm:p-10">
-            <div className="pointer-events-none absolute inset-0 nf-nebula opacity-20" />
+          <div className="relative overflow-hidden rounded-xl border border-border bg-card p-7 sm:p-10">
+            <div className="pointer-events-none absolute inset-0 nf-blueprint opacity-[0.04]" />
             <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <p className="nf-eyebrow">Попробуйте сами</p>
-                <h2 className="mt-3 max-w-xl text-2xl font-semibold tracking-tight sm:text-3xl">
+                <h2 className="mt-3 max-w-xl font-display text-2xl font-medium tracking-tight sm:text-3xl">
                   Откройте демо и сломайте пару инвариантов
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">

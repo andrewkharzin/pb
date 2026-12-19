@@ -21,15 +21,15 @@ export function DashboardPlanBanner() {
 
   if (!plan) {
     return (
-      <div className="relative overflow-hidden rounded-2xl border border-primary/20 bg-primary/[0.04] p-5 sm:p-6">
-        <div className="pointer-events-none absolute inset-0 nf-nebula opacity-20" />
+      <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5 sm:p-6">
+        <div className="pointer-events-none absolute inset-0 nf-blueprint opacity-[0.04]" />
         <div className="relative flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
-            <p className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-accent-cyan">
+            <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
               <Wand2 className="size-3.5" />
               Начните отсюда
             </p>
-            <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+            <h2 className="mt-2 font-display text-lg font-medium tracking-tight text-foreground sm:text-xl">
               Опишите идею — соберём проект автоматически
             </h2>
             <p className="mt-2 text-xs leading-6 text-muted-foreground">
@@ -39,7 +39,7 @@ export function DashboardPlanBanner() {
           </div>
           <Link
             href="/onboarding"
-            className="nf-glow inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+            className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             <Sparkles className="size-4" />
             Описать идею
@@ -51,28 +51,27 @@ export function DashboardPlanBanner() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border bg-card/50 p-5 sm:p-6">
-      <div className="pointer-events-none absolute inset-0 nf-nebula opacity-[0.16]" />
+    <div className="relative overflow-hidden rounded-xl border border-border bg-card p-5 sm:p-6">
       <div className="relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="max-w-2xl">
-          <p className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-accent-emerald">
-            <Sparkles className="size-3.5" />
+          <p className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-muted-foreground">
+            <Sparkles className="size-3.5 text-accent-ink" />
             Проект собран диспетчерами
           </p>
-          <h2 className="mt-2 font-display text-lg font-semibold tracking-tight text-foreground sm:text-xl">
+          <h2 className="mt-2 font-display text-lg font-medium tracking-tight text-foreground sm:text-xl">
             {plan.project.name}
           </h2>
           <p className="mt-1 line-clamp-2 text-xs leading-6 text-muted-foreground">
             {plan.project.description}
           </p>
-          <div className="mt-3 flex flex-wrap gap-2 text-[11px] text-muted-foreground">
-            <span className="rounded-full border border-border bg-muted/30 px-2.5 py-1">
+          <div className="mt-3 flex flex-wrap gap-2 font-mono text-[11px] text-muted-foreground">
+            <span className="rounded-md border border-border bg-surface-2 px-2.5 py-1">
               {plan.tasks.length} задач
             </span>
-            <span className="rounded-full border border-border bg-muted/30 px-2.5 py-1">
+            <span className="rounded-md border border-border bg-surface-2 px-2.5 py-1">
               {plan.edges.length} связей
             </span>
-            <span className="rounded-full border border-border bg-muted/30 px-2.5 py-1">
+            <span className="rounded-md border border-border bg-surface-2 px-2.5 py-1">
               {plan.dispatchers.length} диспетчеров
             </span>
           </div>
@@ -80,21 +79,21 @@ export function DashboardPlanBanner() {
         <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
           <Link
             href="/board"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm text-foreground transition hover:border-primary/40 hover:bg-muted/40"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground/15 hover:bg-surface-hover"
           >
             <Columns3 className="size-4" />
             Доска
           </Link>
           <Link
             href="/graph"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl border border-border px-4 text-sm text-foreground transition hover:border-primary/40 hover:bg-muted/40"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-border px-4 text-sm text-foreground transition-colors hover:border-foreground/15 hover:bg-surface-hover"
           >
             <Network className="size-4" />
             Граф
           </Link>
           <Link
             href="/onboarding"
-            className="inline-flex h-10 items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
           >
             Собрать заново
           </Link>

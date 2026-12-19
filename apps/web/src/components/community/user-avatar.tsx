@@ -1,6 +1,5 @@
 import type { DemoUser } from "@/lib/demo/users";
 import { cn } from "@/lib/utils";
-import { accentClasses } from "./accent";
 
 const sizes = {
   xs: "size-6 text-[9px]",
@@ -10,6 +9,10 @@ const sizes = {
   xl: "size-20 text-xl sm:size-24 sm:text-2xl",
 };
 
+/**
+ * Squircle monogram — restrained graphite container, no acid fills.
+ * The accent shows up only as a 2px micro-node / online dot.
+ */
 export function UserAvatar({
   user,
   size = "md",
@@ -21,15 +24,12 @@ export function UserAvatar({
   className?: string;
   online?: boolean;
 }) {
-  const accent = accentClasses[user.accent];
-
   return (
     <span className={cn("relative inline-flex shrink-0", className)}>
       <span
         title={user.name}
         className={cn(
-          "inline-flex items-center justify-center rounded-full border border-border bg-gradient-to-br font-semibold text-primary-foreground shadow-sm",
-          accent.gradient,
+          "inline-flex items-center justify-center rounded-lg border border-border bg-surface-2 font-medium text-foreground shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]",
           sizes[size],
         )}
       >
@@ -39,10 +39,7 @@ export function UserAvatar({
         <span
           aria-label="Онлайн"
           title="Онлайн"
-          className={cn(
-            "nf-pulse-dot absolute right-0 bottom-0 size-2.5 rounded-full border-2 border-background",
-            accent.bg,
-          )}
+          className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full border-2 border-background bg-accent-emerald"
         />
       )}
     </span>

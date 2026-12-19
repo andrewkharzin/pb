@@ -39,7 +39,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
           Нет аккаунта?{" "}
           <Link
             href="/register"
-            className="font-medium text-foreground transition hover:text-accent-cyan"
+            className="font-medium text-foreground transition hover:text-muted-foreground"
           >
             Создать бесплатно
           </Link>

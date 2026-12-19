@@ -22,7 +22,7 @@ export function SubmitButton({
       type="submit"
       disabled={pending}
       className={cn(
-        "group relative inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/25 disabled:cursor-not-allowed disabled:opacity-70",
+        "group relative inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground transition hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-foreground/20 disabled:cursor-not-allowed disabled:opacity-70",
         className,
       )}
     >

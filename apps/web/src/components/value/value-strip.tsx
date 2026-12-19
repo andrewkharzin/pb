@@ -9,11 +9,11 @@ export function ValueStrip() {
   const { moneyInPlay, reputation, momentum, conversion } = useValueModel();
   return (
     <Panel className="flex flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 text-sm [overflow-wrap:anywhere]">
-      <strong className="text-accent-emerald">На кону {rubles(moneyInPlay)}</strong>
-      <span className="text-accent-violet">Репутация: {reputation.level}</span>
-      <span className="text-accent-cyan">{momentum.streakDays} дней подряд</span>
+      <strong className="text-foreground">На кону {rubles(moneyInPlay)}</strong>
+      <span className="text-muted-foreground">Репутация: {reputation.level}</span>
+      <span className="text-muted-foreground">{momentum.streakDays} дней подряд</span>
       <span>Конверсия {conversion}%</span>
-      <Link href="/value" className="ml-auto inline-flex items-center gap-1 font-medium text-primary hover:underline">
+      <Link href="/value" className="ml-auto inline-flex items-center gap-1 font-medium text-foreground hover:underline">
         Ценность <ArrowRight className="size-4" />
       </Link>
     </Panel>

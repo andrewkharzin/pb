@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, TrendingDown, TrendingUp, Trophy } from "lucide-react";
 import { demoUsers, rankedByPeriod } from "@/lib/demo/users";
 import { cn } from "@/lib/utils";
-import { accentClasses } from "./accent";
 import { AnimatedNumber } from "./animated-number";
 import { UserAvatar } from "./user-avatar";
 
@@ -11,13 +10,9 @@ export function ActiveUsersStrip() {
 
   return (
     <section className="nf-card relative overflow-hidden p-4 sm:p-5">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 nf-nebula opacity-[0.12]"
-      />
       <div className="relative flex flex-wrap items-center justify-between gap-2">
         <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
-          <Trophy className="size-4 text-accent-amber" />
+          <Trophy className="size-4 text-muted-foreground" />
           Самые активные на этой неделе
         </h2>
         <Link
@@ -31,33 +26,32 @@ export function ActiveUsersStrip() {
 
       <div className="relative mt-4 grid gap-3 sm:grid-cols-3">
         {top.map((user, index) => {
-          const accent = accentClasses[user.accent];
           const stats = user.periods.week;
           return (
             <Link
               key={user.username}
               href={`/u/${user.username}`}
-              className="nf-card-interactive group flex items-center gap-3 rounded-xl border border-border bg-card/50 p-3"
+              className="nf-card-interactive group flex items-center gap-3 rounded-lg border border-border bg-surface-1 p-3"
             >
               <span
                 className={cn(
-                  "w-5 shrink-0 font-mono text-[11px] font-semibold tabular-nums",
-                  index === 0 ? "text-accent-amber" : "text-muted-foreground",
+                  "w-5 shrink-0 font-mono text-[11px] font-medium tabular-nums",
+                  index === 0 ? "text-foreground" : "text-muted-foreground",
                 )}
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
               <UserAvatar user={user} size="md" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-xs font-medium text-foreground transition-colors group-hover:text-primary">
+                <p className="truncate text-xs font-medium text-foreground">
                   {user.name}
                 </p>
-                <p className={cn("truncate text-[10px]", accent.text)}>
+                <p className="truncate text-[10px] text-muted-foreground">
                   {user.role}
                 </p>
               </div>
               <div className="shrink-0 text-right">
-                <p className="font-display text-sm font-semibold tabular-nums text-foreground">
+                <p className="font-display text-sm font-medium tabular-nums text-foreground">
                   <AnimatedNumber value={stats.score} duration={800} />
                 </p>
                 <p

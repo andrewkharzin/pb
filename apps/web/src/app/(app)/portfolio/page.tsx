@@ -51,11 +51,11 @@ export default function PortfolioPage() {
         <span>Попробуйте переключить тему и опубликовать черновик</span>
       </div>
 
-      <section className="group/gallery mt-5 rounded-2xl border border-border bg-card/50 p-4 sm:p-5">
+      <section className="group/gallery mt-5 rounded-xl border border-border bg-card p-4 sm:p-5">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
-              <LayoutGrid className="size-4 text-accent-cyan" />
+              <LayoutGrid className="size-4 text-muted-foreground" />
               Демо-портфолио
             </h2>
             <p className="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">
@@ -63,10 +63,10 @@ export default function PortfolioPage() {
               экраны продуктов, кейсы с метриками и доказательства из графа.
             </p>
           </div>
-          <fieldset className="flex rounded-lg border border-border bg-muted/40 p-1 text-xs">
+          <fieldset className="flex rounded-lg border border-border bg-surface-2 p-1 text-xs">
             <legend className="sr-only">Вид превью</legend>
             {["Изометрия", "Реальный UI"].map((label, index) => (
-              <label key={label} className="cursor-pointer rounded-md px-2 py-1.5 has-checked:bg-card has-checked:text-primary has-focus-visible:ring-2 has-focus-visible:ring-primary">
+              <label key={label} className="cursor-pointer rounded-md px-2 py-1.5 has-checked:bg-card has-checked:text-foreground has-focus-visible:ring-2 has-focus-visible:ring-primary">
                 <input className="sr-only" type="radio" name="portfolio-view" value={index} defaultChecked={index === 0} />
                 {label}
               </label>
@@ -87,7 +87,7 @@ export default function PortfolioPage() {
               href={`/portfolio/demo/${portfolio.slug}`}
               className="nf-work-card group min-w-0 rounded-xl border border-border bg-background/60 p-2.5"
             >
-              <div className="overflow-hidden rounded-lg border border-border/60 bg-muted">
+              <div className="overflow-hidden rounded-lg border border-border bg-muted">
                 <Image
                   src={portfolio.heroImage}
                   alt={portfolio.heroAlt}
@@ -107,7 +107,7 @@ export default function PortfolioPage() {
                     {portfolio.role}
                   </p>
                 </div>
-                <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition group-hover:text-accent-cyan" />
+                <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-muted-foreground transition group-hover:text-muted-foreground" />
               </div>
             </Link>
           ))}

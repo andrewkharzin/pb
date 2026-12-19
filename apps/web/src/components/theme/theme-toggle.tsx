@@ -44,7 +44,7 @@ export function ThemeToggle({ className }: { className?: string }) {
           >
             <Icon className="size-3.5 text-muted-foreground" />
             <span className="flex-1">{label}</span>
-            {theme === value && <Check className="size-3.5 text-primary" />}
+            {theme === value && <Check className="size-3.5 text-foreground" />}
           </DropdownMenuItem>
         ))}
         <DropdownMenuSeparator />
@@ -63,7 +63,7 @@ export function ThemeToggle({ className }: { className?: string }) {
               style={{ backgroundColor: p.swatch }}
             />
             <span className="flex-1">{p.label}</span>
-            {palette === p.value && <Check className="size-3.5 text-primary" />}
+            {palette === p.value && <Check className="size-3.5 text-foreground" />}
           </DropdownMenuItem>
         ))}
       </DropdownMenuContent>

@@ -26,7 +26,7 @@ export default function IntegrationsPage() {
             </Badge>
             <Button asChild variant="secondary">
               <Link href="/graph">
-                <Webhook className="text-accent-cyan" />
+                <Webhook className="text-muted-foreground" />
                 Связи в графе
                 <ArrowUpRight className="size-3" />
               </Link>
@@ -54,8 +54,8 @@ export default function IntegrationsPage() {
       <Panel className="mt-5 p-4 sm:p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 items-start gap-3">
-            <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-muted/30">
-              <Network className="size-4 text-accent-violet" />
+            <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-surface-2">
+              <Network className="size-4 text-muted-foreground" />
             </span>
             <div className="min-w-0">
               <p className="text-sm font-medium">MCP-сервер</p>
@@ -75,7 +75,7 @@ export default function IntegrationsPage() {
                 ].map((tool) => (
                   <span
                     key={tool}
-                    className="rounded-md border border-border bg-muted/30 px-1.5 py-0.5 font-mono text-[11px] text-foreground/90"
+                    className="rounded-md border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[11px] text-foreground/90"
                   >
                     {tool}
                   </span>

@@ -15,12 +15,12 @@ export const metadata: Metadata = {
 export default function UsersDirectoryPage() {
   return (
     <SiteShell active="/u">
-      <section className="relative border-b border-border/60">
+      <section className="relative border-b border-border">
         <div className="nf-container py-14 sm:py-20">
           <p className="nf-eyebrow">Люди · {demoUsers.length} участников</p>
           <div className="mt-4 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
-              <h1 className="max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-3xl text-balance font-display text-4xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 Люди, которые строят{" "}
                 <span className="nf-brand-gradient">контекст.</span>
               </h1>
@@ -31,14 +31,14 @@ export default function UsersDirectoryPage() {
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap gap-2">
-              <Button asChild className="nf-glow rounded-xl">
+              <Button asChild className="rounded-lg">
                 <Link href="/leaderboard">
                   <Trophy />
                   Рейтинг активности
                   <ArrowRight />
                 </Link>
               </Button>
-              <Button asChild variant="outline" className="rounded-xl">
+              <Button asChild variant="outline" className="rounded-lg">
                 <Link href="/portfolio/demo">
                   <Sparkles />
                   Демо-портфолио

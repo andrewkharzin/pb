@@ -27,7 +27,7 @@ export function SiteHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl",
+        "sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-xl",
         className,
       )}
     >
@@ -45,7 +45,8 @@ export function SiteHeader({
               aria-current={active === link.href ? "page" : undefined}
               className={cn(
                 "transition-colors hover:text-foreground",
-                active === link.href && "font-medium text-foreground",
+                active === link.href &&
+                  "relative font-medium text-foreground before:absolute before:-left-3 before:top-1/2 before:size-1 before:-translate-y-1/2 before:rounded-full before:bg-accent-ink",
               )}
             >
               {link.label}
@@ -60,7 +61,7 @@ export function SiteHeader({
               <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
                 <Link href="/login">Войти</Link>
               </Button>
-              <Button asChild size="sm" className="nf-glow">
+              <Button asChild size="sm">
                 <Link href="/register">
                   Создать аккаунт
                   <ArrowRight aria-hidden className="size-3.5" />
@@ -73,7 +74,7 @@ export function SiteHeader({
 
       <nav
         aria-label="Быстрая навигация"
-        className="nf-no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-border/60 px-4 py-2 text-xs text-muted-foreground sm:px-6 lg:hidden"
+        className="nf-no-scrollbar flex items-center gap-1 overflow-x-auto border-t border-border px-4 py-2 text-xs text-muted-foreground sm:px-6 lg:hidden"
       >
         {links.map((link) => (
           <Link
@@ -81,8 +82,8 @@ export function SiteHeader({
             href={link.href}
             aria-current={active === link.href ? "page" : undefined}
             className={cn(
-              "shrink-0 rounded-lg px-2.5 py-1 transition-colors hover:bg-muted/50 hover:text-foreground",
-              active === link.href && "bg-muted/60 font-medium text-foreground",
+              "shrink-0 rounded-lg px-2.5 py-1 transition-colors hover:bg-surface-hover hover:text-foreground",
+              active === link.href && "bg-surface-2 font-medium text-foreground",
             )}
           >
             {link.label}

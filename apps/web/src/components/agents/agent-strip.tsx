@@ -11,9 +11,9 @@ export function AgentStrip() {
   return (
     <Panel className="flex flex-wrap items-center gap-2 px-4 py-3 text-sm [overflow-wrap:anywhere]">
       <strong>Агентов: {agents.length}</strong>
-      <span className="text-accent-violet">· Ждут ответа: {pending}</span>
+      <span className="text-muted-foreground">· Ждут ответа: {pending}</span>
       <span className="text-accent-emerald">· Стоимость: {rubles(totalCost)}</span>
-      <Link href="/agents" className="ml-auto inline-flex items-center gap-1 font-medium text-primary hover:underline">
+      <Link href="/agents" className="ml-auto inline-flex items-center gap-1 font-medium text-foreground hover:underline">
         AI-агенты <ArrowRight className="size-4" />
       </Link>
     </Panel>

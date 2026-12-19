@@ -16,7 +16,26 @@ import { ThemeToggle } from "@/components/theme/theme-toggle";
 import type { DemoPortfolio, PortfolioAccent } from "@/lib/demo/portfolio-types";
 import { cn } from "@/lib/utils";
 
-const accentStyles: Record<
+/**
+ * Each portfolio keeps its own slug/dataset, but the visual tone is a single
+ * restrained graphite family: one ink primary, neutral chips, hairline borders.
+ * Colour would compete with the content — these are public proof pages.
+ */
+const neutralAccent = {
+  text: "text-foreground",
+  solid: "bg-primary text-primary-foreground hover:bg-primary-hover",
+  soft: "bg-surface-2",
+  border: "border-border",
+  chip: "border-border bg-surface-2 text-muted-foreground",
+  dot: "bg-accent-emerald",
+};
+
+const accentStyles = Object.fromEntries(
+  (["cyan", "violet", "emerald", "amber"] as PortfolioAccent[]).map((key) => [
+    key,
+    neutralAccent,
+  ]),
+) as Record<
   PortfolioAccent,
   {
     text: string;
@@ -26,44 +45,7 @@ const accentStyles: Record<
     chip: string;
     dot: string;
   }
-> = {
-  cyan: {
-    text: "text-accent-cyan",
-    solid:
-      "bg-accent-cyan text-background hover:opacity-90",
-    soft: "bg-accent-cyan/[0.06]",
-    border: "border-accent-cyan/20",
-    chip: "border-accent-cyan/20 bg-accent-cyan/[0.07] text-accent-cyan",
-    dot: "bg-accent-cyan",
-  },
-  violet: {
-    text: "text-accent-violet",
-    solid:
-      "bg-accent-violet text-background hover:opacity-90",
-    soft: "bg-accent-violet/[0.06]",
-    border: "border-accent-violet/20",
-    chip: "border-accent-violet/20 bg-accent-violet/[0.07] text-accent-violet",
-    dot: "bg-accent-violet",
-  },
-  emerald: {
-    text: "text-accent-emerald",
-    solid:
-      "bg-accent-emerald text-background hover:opacity-90",
-    soft: "bg-accent-emerald/[0.06]",
-    border: "border-accent-emerald/20",
-    chip: "border-accent-emerald/20 bg-accent-emerald/[0.07] text-accent-emerald",
-    dot: "bg-accent-emerald",
-  },
-  amber: {
-    text: "text-accent-amber",
-    solid:
-      "bg-accent-amber text-background hover:opacity-90",
-    soft: "bg-accent-amber/[0.07]",
-    border: "border-accent-amber/25",
-    chip: "border-accent-amber/25 bg-accent-amber/[0.08] text-accent-amber",
-    dot: "bg-accent-amber",
-  },
-};
+>;
 
 export function DemoPortfolioPage({
   portfolio,
@@ -83,7 +65,7 @@ export function DemoPortfolioPage({
         К содержанию
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 supports-[backdrop-filter]:bg-background/70 supports-[backdrop-filter]:backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/85 supports-[backdrop-filter]:bg-background/75 supports-[backdrop-filter]:backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
           <Link
             href="/portfolio/demo"
@@ -91,14 +73,14 @@ export function DemoPortfolioPage({
           >
             <span
               className={cn(
-                "flex size-9 shrink-0 items-center justify-center rounded-xl text-xs font-bold",
+                "flex size-9 shrink-0 items-center justify-center rounded-xl text-xs font-medium",
                 a.solid,
               )}
             >
               {portfolio.initials}
             </span>
             <span className="hidden min-w-0 leading-tight sm:block">
-              <span className="block truncate text-sm font-semibold text-foreground">
+              <span className="block truncate text-sm font-medium text-foreground">
                 {portfolio.name}
               </span>
               <span className="block truncate text-xs text-muted-foreground">
@@ -125,7 +107,7 @@ export function DemoPortfolioPage({
           <div className="flex items-center gap-2">
             <Link
               href="/portfolio/demo"
-              className="hidden h-9 items-center rounded-lg border border-border px-3.5 text-xs font-medium text-muted-foreground transition hover:bg-muted/50 hover:text-foreground lg:inline-flex"
+              className="hidden h-9 items-center rounded-lg border border-border px-3.5 text-xs font-medium text-muted-foreground transition hover:bg-surface-hover hover:text-foreground lg:inline-flex"
             >
               Все демо
             </Link>
@@ -150,7 +132,7 @@ export function DemoPortfolioPage({
             <a
               href={`mailto:${portfolio.email}`}
               className={cn(
-                "inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-[13px] font-semibold transition-colors",
+                "inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-[13px] font-medium transition-colors",
                 a.solid,
               )}
             >
@@ -162,15 +144,15 @@ export function DemoPortfolioPage({
       </header>
 
       <main id="content" className="relative">
-        <section className="relative overflow-hidden border-b border-border/60">
+        <section className="relative overflow-hidden border-b border-border">
           <div className="relative mx-auto grid max-w-6xl grid-cols-1 gap-8 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-2 lg:py-24">
             <div className="min-w-0 lg:col-span-2">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card/70 px-3 py-1.5 text-xs font-medium text-muted-foreground">
+              <div className="inline-flex items-center rounded-md border border-border bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground">
                 <span className={cn("size-2 rounded-full", a.dot)} />
                 {portfolio.availability}
               </div>
 
-              <h1 className="mt-6 max-w-[18ch] text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="mt-6 max-w-[18ch] text-balance font-display text-4xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 {portfolio.headline}
               </h1>
 
@@ -182,7 +164,7 @@ export function DemoPortfolioPage({
                 <a
                   href="#cases"
                   className={cn(
-                    "inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors",
+                    "inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium transition-colors",
                     a.solid,
                   )}
                 >
@@ -191,7 +173,7 @@ export function DemoPortfolioPage({
                 </a>
                 <a
                   href={`mailto:${portfolio.email}`}
-                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card/70 px-5 text-sm font-medium text-foreground transition hover:bg-muted/60"
+                  className="inline-flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-5 text-sm font-medium text-foreground transition hover:bg-surface-hover"
                 >
                   <Mail className="size-4 text-muted-foreground" />
                   Обсудить проект
@@ -207,7 +189,7 @@ export function DemoPortfolioPage({
                     <dt className="text-xs leading-5 text-muted-foreground">
                       {stat.label}
                     </dt>
-                    <dd className="text-2xl font-semibold tracking-tight tabular-nums text-foreground">
+                    <dd className="text-2xl font-medium tracking-tight tabular-nums text-foreground">
                       {stat.value}
                     </dd>
                   </div>
@@ -218,11 +200,11 @@ export function DemoPortfolioPage({
             <figure className="relative min-w-0">
               <div
                 className={cn(
-                  "rounded-2xl border bg-card/70 p-2.5 shadow-[0_30px_70px_-52px_color-mix(in_oklab,var(--foreground)_35%,transparent)] sm:p-3",
+                  "rounded-xl border border-border bg-card p-2.5 nf-elevation sm:p-3",
                   a.border,
                 )}
               >
-                <div className="overflow-hidden rounded-xl border border-border/60 bg-muted">
+                <div className="overflow-hidden rounded-xl border border-border bg-muted">
                   <Image
                     src={portfolio.heroImage}
                     alt={portfolio.heroAlt}
@@ -242,8 +224,8 @@ export function DemoPortfolioPage({
               </figcaption>
             </figure>
             <figure className="min-w-0">
-              <div className={cn("rounded-2xl border bg-card/70 p-2.5 sm:p-3", a.border)}>
-                <DeviceShot device="laptop" kind={shotKind(portfolio.slug)} accent={portfolio.accent} className="rounded-xl border border-border/60" />
+              <div className={cn("rounded-xl border bg-card p-2.5 sm:p-3", a.border)}>
+                <DeviceShot device="laptop" kind={shotKind(portfolio.slug)} accent={portfolio.accent} className="rounded-xl border border-border" />
               </div>
               <figcaption className="mt-3 px-1 text-xs text-muted-foreground">Реальный интерфейс · сгенерирован из кода</figcaption>
             </figure>
@@ -253,7 +235,7 @@ export function DemoPortfolioPage({
         <section
           id="stack"
           aria-label="Навыки и инструменты"
-          className="border-b border-border/60 bg-muted/25"
+          className="border-b border-border bg-surface-2"
         >
           <div className="mx-auto grid max-w-6xl gap-7 px-5 py-8 sm:grid-cols-3 sm:px-8 sm:py-10">
             {portfolio.skillGroups.map((group) => (
@@ -265,7 +247,7 @@ export function DemoPortfolioPage({
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-full border border-border bg-background/75 px-3 py-1 text-[13px] leading-5 text-foreground/85"
+                      className="rounded-md border border-border bg-background px-3 py-1 text-[13px] leading-5 text-foreground/85"
                     >
                       {item}
                     </li>
@@ -289,7 +271,7 @@ export function DemoPortfolioPage({
             >
               01 — Избранные кейсы
             </p>
-            <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-5xl">
+            <h2 className="mt-3 text-balance text-3xl font-medium tracking-[-0.03em] text-foreground sm:text-5xl">
               Работы, где важен результат.
             </h2>
             <p className="mt-4 text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
@@ -305,12 +287,12 @@ export function DemoPortfolioPage({
               return (
                 <article
                   key={item.slug}
-                  className="border-t border-border/70 pt-10 first:border-t-0 first:pt-0"
+                  className="border-t border-border pt-10 first:border-t-0 first:pt-0"
                 >
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground">
                     <span
                       className={cn(
-                        "font-mono text-[11px] font-semibold uppercase tracking-[0.16em]",
+                        "font-mono text-[11px] font-medium uppercase tracking-[0.16em]",
                         a.text,
                       )}
                     >
@@ -328,8 +310,8 @@ export function DemoPortfolioPage({
                         reversed && "lg:order-2",
                       )}
                     >
-                      <div className="overflow-hidden rounded-2xl border border-border/70 bg-card p-2.5 shadow-[0_24px_60px_-50px_color-mix(in_oklab,var(--foreground)_35%,transparent)]">
-                        <div className="overflow-hidden rounded-xl border border-border/60 bg-muted">
+                      <div className="overflow-hidden rounded-xl border border-border bg-card p-2.5">
+                        <div className="overflow-hidden rounded-xl border border-border bg-muted">
                           <Image
                             src={item.image}
                             alt={item.imageAlt}
@@ -343,24 +325,24 @@ export function DemoPortfolioPage({
                       <p className="mt-3 px-1 text-xs text-muted-foreground">
                         {item.title} · изометрическое превью интерфейса
                       </p>
-                      <ProductShot kind={shotKind(portfolio.slug, item.image)} accent={portfolio.accent} className="mt-6 rounded-2xl border border-border" />
+                      <ProductShot kind={shotKind(portfolio.slug, item.image)} accent={portfolio.accent} className="mt-6 rounded-xl border border-border" />
                       <figcaption className="mt-3 px-1 text-xs text-muted-foreground">Реальный интерфейс · сгенерирован из кода</figcaption>
                     </figure>
 
                     <div className={cn("lg:col-span-5", reversed && "lg:order-1")}>
-                      <h3 className="text-balance text-2xl font-semibold leading-tight tracking-[-0.025em] text-foreground sm:text-3xl">
+                      <h3 className="text-balance text-2xl font-medium leading-tight tracking-[-0.025em] text-foreground sm:text-3xl">
                         {item.title}
                       </h3>
                       <p className="mt-4 text-[15px] leading-7 text-foreground/75 sm:text-base sm:leading-8">
                         {item.summary}
                       </p>
 
-                      <dl className="mt-7 grid grid-cols-3 gap-3 border-y border-border/70 py-5">
+                      <dl className="mt-7 grid grid-cols-3 gap-3 border-y border-border py-5">
                         {item.metrics.map((metric) => (
                           <div key={metric.label} className="min-w-0">
                             <dd
                               className={cn(
-                                "text-lg font-semibold tracking-tight tabular-nums sm:text-xl",
+                                "text-lg font-medium tracking-tight tabular-nums sm:text-xl",
                                 a.text,
                               )}
                             >
@@ -380,7 +362,7 @@ export function DemoPortfolioPage({
                           ["Результат", item.result],
                         ].map(([label, body]) => (
                           <div key={label}>
-                            <dt className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                            <dt className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                               {label}
                             </dt>
                             <dd className="mt-1.5 text-[15px] leading-7 text-foreground/80">
@@ -397,15 +379,15 @@ export function DemoPortfolioPage({
                         {item.stack.map((tech) => (
                           <li
                             key={tech}
-                            className="rounded-full border border-border bg-muted/40 px-2.5 py-1 text-xs text-muted-foreground"
+                            className="rounded-md border border-border bg-surface-2 px-2.5 py-1 text-xs text-muted-foreground"
                           >
                             {tech}
                           </li>
                         ))}
                       </ul>
 
-                      <div className="mt-6 border-t border-border/60 pt-5">
-                        <p className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      <div className="mt-6 border-t border-border pt-5">
+                        <p className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                           <ShieldCheck className="size-3.5" />
                           Доказательства в графе
                         </p>
@@ -413,11 +395,11 @@ export function DemoPortfolioPage({
                           {item.evidence.map((proof) => (
                             <li
                               key={proof.key}
-                              className="inline-flex items-center gap-2 rounded-lg border border-border/70 bg-background px-2.5 py-1.5 text-xs"
+                              className="inline-flex items-center gap-2 rounded-lg border border-border bg-background px-2.5 py-1.5 text-xs"
                             >
                               <span
                                 className={cn(
-                                  "font-mono text-[11px] font-semibold",
+                                  "font-mono text-[11px] font-medium",
                                   a.text,
                                 )}
                               >
@@ -437,9 +419,9 @@ export function DemoPortfolioPage({
             })}
           </div>
 
-          <div className="mt-16 border-t border-border/70 pt-10 sm:mt-20">
+          <div className="mt-16 border-t border-border pt-10 sm:mt-20">
             <div className="flex flex-wrap items-end justify-between gap-3">
-              <h3 className="text-2xl font-semibold tracking-[-0.025em] text-foreground">
+              <h3 className="text-2xl font-medium tracking-[-0.025em] text-foreground">
                 Ещё проекты
               </h3>
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -450,10 +432,10 @@ export function DemoPortfolioPage({
               {portfolio.moreProjects.map((project) => (
                 <article
                   key={project.title}
-                  className="rounded-2xl border border-border/70 bg-card/60 p-5 transition-colors hover:border-foreground/15 sm:p-6"
+                  className="rounded-xl border border-border bg-card p-5 transition-colors hover:border-foreground/15 sm:p-6"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-1">
-                    <h4 className="text-base font-semibold text-foreground">
+                    <h4 className="text-base font-medium text-foreground">
                       {project.title}
                     </h4>
                     <span className="text-xs text-muted-foreground">
@@ -467,7 +449,7 @@ export function DemoPortfolioPage({
                     {project.stack.map((tech) => (
                       <li
                         key={tech}
-                        className="rounded-full border border-border bg-muted/40 px-2.5 py-0.5 text-[11px] text-muted-foreground"
+                        className="rounded-md border border-border bg-surface-2 px-2.5 py-0.5 text-[11px] text-muted-foreground"
                       >
                         {tech}
                       </li>
@@ -481,7 +463,7 @@ export function DemoPortfolioPage({
 
         <section
           id="about"
-          className="scroll-mt-20 border-y border-border/60 bg-muted/25"
+          className="scroll-mt-20 border-y border-border bg-surface-2"
         >
           <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
             <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -494,13 +476,13 @@ export function DemoPortfolioPage({
                 >
                   02 — О подходе
                 </p>
-                <h2 className="mt-3 text-balance text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-4xl">
+                <h2 className="mt-3 text-balance text-3xl font-medium tracking-[-0.03em] text-foreground sm:text-4xl">
                   Как я работаю
                 </h2>
                 <p className="mt-5 text-pretty text-base leading-8 text-foreground/75 sm:text-[17px]">
                   {portfolio.about}
                 </p>
-                <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-3.5 py-1.5 text-xs text-muted-foreground">
+                <div className="mt-8 inline-flex items-center rounded-md border border-border bg-background/70 px-3.5 py-1.5 text-xs text-muted-foreground">
                   <MapPin className="size-3.5" />
                   {portfolio.location}
                 </div>
@@ -512,13 +494,13 @@ export function DemoPortfolioPage({
                     <div key={principle.title}>
                       <span
                         className={cn(
-                          "font-mono text-[11px] font-semibold tabular-nums",
+                          "font-mono text-[11px] font-medium tabular-nums",
                           a.text,
                         )}
                       >
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="mt-2 text-base font-semibold text-foreground">
+                      <h3 className="mt-2 text-base font-medium text-foreground">
                         {principle.title}
                       </h3>
                       <p className="mt-2 text-sm leading-6 text-muted-foreground sm:leading-7">
@@ -528,8 +510,8 @@ export function DemoPortfolioPage({
                   ))}
                 </div>
 
-                <div className="mt-12 border-t border-border/70 pt-8">
-                  <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                <div className="mt-12 border-t border-border pt-8">
+                  <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
                     Опыт
                   </h3>
                   <ol className="mt-5 divide-y divide-border/70">
@@ -542,7 +524,7 @@ export function DemoPortfolioPage({
                           {job.period}
                         </span>
                         <div>
-                          <p className="text-[15px] font-semibold text-foreground">
+                          <p className="text-[15px] font-medium text-foreground">
                             {job.role}
                           </p>
                           <p className="mt-0.5 text-sm text-muted-foreground">
@@ -567,18 +549,18 @@ export function DemoPortfolioPage({
         >
           <div
             className={cn(
-              "relative overflow-hidden rounded-2xl border p-7 sm:p-12 lg:p-14",
+              "relative overflow-hidden rounded-xl border p-7 sm:p-12 lg:p-14",
               a.border,
               a.soft,
             )}
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-24 -right-16 size-64 rotate-45 rounded-2xl border border-foreground/10"
+              className="pointer-events-none absolute -bottom-24 -right-16 size-64 rotate-45 rounded-xl border border-foreground/10"
             />
             <div
               aria-hidden
-              className="pointer-events-none absolute -bottom-16 -right-8 size-64 rotate-45 rounded-2xl border border-foreground/10"
+              className="pointer-events-none absolute -bottom-16 -right-8 size-64 rotate-45 rounded-xl border border-foreground/10"
             />
             <p
               className={cn(
@@ -588,7 +570,7 @@ export function DemoPortfolioPage({
             >
               03 — Контакт
             </p>
-            <h2 className="relative mt-3 max-w-3xl text-balance text-3xl font-semibold tracking-[-0.03em] text-foreground sm:text-5xl">
+            <h2 className="relative mt-3 max-w-3xl text-balance text-3xl font-medium tracking-[-0.03em] text-foreground sm:text-5xl">
               Расскажите, что нужно запустить.
             </h2>
             <p className="relative mt-5 max-w-2xl text-base leading-7 text-foreground/75 sm:text-lg sm:leading-8">
@@ -598,7 +580,7 @@ export function DemoPortfolioPage({
               <a
                 href={`mailto:${portfolio.email}`}
                 className={cn(
-                  "inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition-colors",
+                  "inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-medium transition-colors",
                   a.solid,
                 )}
               >
@@ -614,7 +596,7 @@ export function DemoPortfolioPage({
         </section>
       </main>
 
-      <footer className="relative border-t border-border/60">
+      <footer className="relative border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-7 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
             © 2026 {portfolio.name}. Демо-портфолио NodiFly.

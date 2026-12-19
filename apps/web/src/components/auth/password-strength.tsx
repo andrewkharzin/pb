@@ -18,10 +18,10 @@ const checks = [
 
 const levels = [
   { label: "Слишком простой", color: "bg-accent-rose", text: "text-accent-rose" },
-  { label: "Слабый", color: "bg-accent-rose/70", text: "text-accent-amber" },
+  { label: "Слабый", color: "bg-accent-rose/60", text: "text-accent-rose" },
   { label: "Средний", color: "bg-accent-amber", text: "text-accent-amber" },
-  { label: "Хороший", color: "bg-accent-cyan", text: "text-accent-cyan" },
-  { label: "Надёжный", color: "bg-accent-emerald", text: "text-accent-emerald" },
+  { label: "Хороший", color: "bg-foreground/50", text: "text-muted-foreground" },
+  { label: "Надёжный", color: "bg-foreground", text: "text-foreground" },
 ];
 
 export function PasswordStrength({ password }: PasswordStrengthProps) {
@@ -38,7 +38,7 @@ export function PasswordStrength({ password }: PasswordStrengthProps) {
             key={index}
             className={cn(
               "h-1 flex-1 rounded-full transition-colors duration-300",
-              index < score ? level.color : "bg-muted/60",
+              index < score ? level.color : "bg-surface-2",
             )}
           />
         ))}

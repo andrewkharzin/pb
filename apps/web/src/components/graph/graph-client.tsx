@@ -40,9 +40,9 @@ const relationColors: Record<DemoEdgeRelation, string> = {
   blocks: "var(--accent-rose)",
   relates_to: "var(--muted-foreground)",
   implemented_by: "var(--accent-emerald)",
-  documented_in: "var(--accent-violet)",
+  documented_in: "var(--muted-foreground)",
   generated_from: "var(--accent-amber)",
-  references: "var(--accent-cyan)",
+  references: "var(--muted-foreground)",
 };
 const allRelations = Object.keys(relationLabels) as DemoEdgeRelation[];
 const NODE_HALF_W = 88;
@@ -87,16 +87,16 @@ function getEdgePoints(source: Point, target: Point) {
 }
 
 function nodePalette(node: DemoNode) {
-  if (node.type === agentType) return { stroke: "var(--accent-violet)", fill: "var(--card)" };
-  if (node.type === "doc") return { stroke: "var(--accent-violet)", fill: "var(--card)" };
+  if (node.type === agentType) return { stroke: "var(--foreground)", fill: "var(--card)" };
+  if (node.type === "doc") return { stroke: "var(--muted-foreground)", fill: "var(--card)" };
   if (node.type === "commit" || node.type === "merge_request")
-    return { stroke: "var(--accent-amber)", fill: "var(--card)" };
+    return { stroke: "var(--muted-foreground)", fill: "var(--card)" };
   if (node.type === "bug") return { stroke: "var(--accent-rose)", fill: "var(--card)" };
   if (node.status === "done") return { stroke: "var(--accent-emerald)", fill: "var(--card)" };
   if (node.status === "in_progress")
     return { stroke: "var(--accent-amber)", fill: "var(--card)" };
-  if (node.status === "review") return { stroke: "var(--accent-violet)", fill: "var(--card)" };
-  if (node.status === "todo") return { stroke: "var(--accent-cyan)", fill: "var(--card)" };
+  if (node.status === "review") return { stroke: "var(--foreground)", fill: "var(--card)" };
+  if (node.status === "todo") return { stroke: "var(--muted-foreground)", fill: "var(--card)" };
   return { stroke: "var(--muted-foreground)", fill: "var(--card)" };
 }
 
@@ -241,7 +241,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
     <div className="space-y-4">
       <ContextBanner />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="overflow-hidden rounded-2xl border border-border bg-card/50">
+        <section className="overflow-hidden rounded-xl border border-border bg-card">
           <div className="flex flex-col gap-3 border-b border-border p-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative w-full sm:max-w-xs">
               <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
@@ -249,7 +249,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Найти узел: ключ, тег, название…"
-                className="h-9 w-full rounded-lg border border-border bg-muted/30 pl-9 pr-3 text-xs text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-accent-cyan/40"
+                className="h-9 w-full rounded-lg border border-border bg-surface-2 pl-9 pr-3 text-xs text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-border"
               />
             </div>
 
@@ -263,9 +263,9 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                     onClick={() => toggleRelation(relation)}
                     title={`Показать/скрыть связь «${relationLabels[relation]}»`}
                     className={cn(
-                      "inline-flex items-center gap-1.5 rounded-full border px-2 py-1 text-[9px] transition",
+                      "inline-flex items-center rounded-md border px-2 py-1 text-[9px] transition",
                       active
-                        ? "border-border bg-muted/40 text-foreground/90"
+                        ? "border-border bg-surface-2 text-foreground/90"
                         : "border-border bg-transparent text-muted-foreground/50 line-through",
                     )}
                   >
@@ -293,10 +293,10 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                   aria-pressed={selectedId === node.id}
                   onClick={() => setSelectedId(node.id)}
                   className={cn(
-                    "flex h-9 max-w-48 shrink-0 items-center gap-2 rounded-full border px-3 text-xs",
+                    "flex h-9 max-w-48 shrink-0 items-center gap-1.5 rounded-md border px-3 text-xs",
                     selectedId === node.id
-                      ? "border-primary bg-primary text-primary-foreground"
-                      : "border-border bg-muted/30 text-muted-foreground",
+                      ? "border-foreground/20 bg-primary text-primary-foreground"
+                      : "border-border bg-surface-2 text-muted-foreground",
                   )}
                 >
                   <span className="shrink-0 font-mono">{node.key}</span>
@@ -307,7 +307,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
             <p className="text-[11px] text-muted-foreground">Полотно прокручивается →</p>
           </div>
           <div className="nf-no-scrollbar relative overflow-x-auto">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_40%_35%,color-mix(in_oklab,var(--accent-cyan)_6%,transparent),transparent_55%)]" />
+            <div className="pointer-events-none absolute inset-0 nf-blueprint opacity-[0.03]" />
             <svg
               viewBox={`0 0 ${VIEW_W} ${plan ? VIEW_H : 700}`}
               className="h-auto min-h-[520px] w-full min-w-[720px] sm:min-w-[880px]"
@@ -419,7 +419,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                           height={(NODE_HALF_H + 5) * 2}
                           rx="17"
                           fill="none"
-                          stroke="var(--accent-cyan)"
+                          stroke="var(--accent-ink)"
                           strokeWidth="1.5"
                           strokeDasharray="4 4"
                           opacity="0.8"
@@ -432,7 +432,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                         height={NODE_HALF_H * 2}
                         rx="13"
                         fill={palette.fill}
-                        stroke={active ? "var(--accent-cyan)" : palette.stroke}
+                        stroke={active ? "var(--accent-ink)" : palette.stroke}
                         strokeWidth={active ? 2 : 1.2}
                         filter="url(#node-shadow)"
                       />
@@ -480,7 +480,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                           y={NODE_HALF_H - 9}
                           textAnchor="end"
                           fontSize="7.5"
-                          fill="var(--accent-violet)"
+                          fill="var(--accent-ink)"
                         >
                           ✦ AI
                         </text>
@@ -505,11 +505,11 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
           </div>
         </section>
 
-        <aside className="rounded-2xl border border-border bg-card/50 p-5">
+        <aside className="rounded-xl border border-border bg-card p-5">
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="font-mono text-[10px] text-accent-cyan">
+                <span className="font-mono text-[10px] text-muted-foreground">
                   {selected.key}
                 </span>
                 <Badge variant="default">{typeLabels[selected.type]}</Badge>
@@ -527,7 +527,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                   {statusLabels[selected.status]}
                 </Badge>
               </div>
-              <h2 className="mt-3 text-lg font-semibold leading-6 tracking-tight text-foreground">
+              <h2 className="mt-3 text-lg font-medium leading-6 tracking-tight text-foreground">
                 {selected.title}
               </h2>
             </div>
@@ -538,7 +538,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
           </p>
 
           {selected.content && (
-            <div className="mt-3 rounded-xl border border-border bg-muted/20 p-3 text-[11px] leading-5 text-muted-foreground">
+            <div className="mt-3 rounded-xl border border-border bg-surface-2 p-3 text-[11px] leading-5 text-muted-foreground">
               {selected.content}
             </div>
           )}
@@ -555,7 +555,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                     key={blocker.id}
                     type="button"
                     onClick={() => setSelectedId(blocker.id)}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg bg-muted/30 px-2.5 py-2 text-left text-[10px] text-foreground/90 transition hover:bg-muted/50 hover:text-foreground"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg bg-surface-2 px-2.5 py-2 text-left text-[10px] text-foreground/90 transition hover:bg-surface-hover hover:text-foreground"
                   >
                     <span className="min-w-0 truncate">
                       <span className="font-mono text-accent-rose">
@@ -571,7 +571,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
           )}
 
           <div className="mt-4">
-            <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
+            <p className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground/70">
               <Layers className="size-3" />
               Связи узла
             </p>
@@ -592,7 +592,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                       key={edge.id}
                       type="button"
                       onClick={() => setSelectedId(other.id)}
-                      className="flex w-full items-center gap-2 rounded-lg border border-border bg-muted/20 px-2.5 py-2 text-left transition hover:border-border hover:bg-muted/40"
+                      className="flex w-full items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5 py-2 text-left transition hover:border-border hover:bg-surface-hover"
                     >
                       <span
                         className="size-1.5 shrink-0 rounded-full"
@@ -618,7 +618,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
 
           {selected.git && selected.git.length > 0 && (
             <div className="mt-4">
-              <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
+              <p className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground/70">
                 <GitBranch className="size-3" />
                 Git-связи
               </p>
@@ -626,14 +626,14 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                 {selected.git.map((link) => (
                   <div
                     key={link.label}
-                    className="flex items-center gap-2 rounded-lg border border-border bg-muted/20 px-2.5 py-2 text-[10px] text-foreground/90"
+                    className="flex items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5 py-2 text-[10px] text-foreground/90"
                   >
                     {link.type === "commit" ? (
                       <GitCommitHorizontal className="size-3 text-accent-amber" />
                     ) : link.type === "branch" ? (
-                      <GitBranch className="size-3 text-accent-cyan" />
+                      <GitBranch className="size-3 text-muted-foreground" />
                     ) : (
-                      <FileText className="size-3 text-accent-violet" />
+                      <FileText className="size-3 text-muted-foreground" />
                     )}
                     <span className="truncate font-mono">{link.label}</span>
                   </div>
@@ -646,7 +646,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
             <button
               type="button"
               onClick={copyCapsule}
-              className="inline-flex h-9 w-full items-center justify-center sm:w-auto gap-2 rounded-lg border border-border bg-muted/30 text-xs text-foreground transition hover:border-accent-cyan/30 hover:bg-accent-cyan/[0.06]"
+              className="inline-flex h-9 w-full items-center justify-center sm:w-auto gap-2 rounded-lg border border-border bg-surface-2 text-xs text-foreground transition hover:border-border hover:bg-surface-2"
             >
               {copied ? (
                 <>
@@ -655,14 +655,14 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                 </>
               ) : (
                 <>
-                  <Copy className="size-3.5 text-accent-cyan" />
+                  <Copy className="size-3.5 text-muted-foreground" />
                   Скопировать капсулу
                 </>
               )}
             </button>
             <Link
               href={`/brain?task=${selected.key}`}
-              className="inline-flex h-9 w-full items-center justify-center sm:w-auto gap-2 rounded-lg bg-primary text-xs font-semibold text-primary-foreground transition hover:bg-primary/90"
+              className="inline-flex h-9 w-full items-center justify-center sm:w-auto gap-2 rounded-lg bg-primary text-xs font-medium text-primary-foreground transition hover:bg-primary-hover"
             >
               <Sparkles className="size-3.5" />
               Разобрать с AI

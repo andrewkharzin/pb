@@ -27,7 +27,7 @@ export default function BoardPage() {
             </Badge>
             <Button asChild variant="secondary">
               <Link href="/brain">
-                <Sparkles className="text-accent-violet" />
+                <Sparkles className="text-muted-foreground" />
                 AI-диспетчер
                 <ArrowUpRight className="size-3" />
               </Link>

@@ -129,7 +129,7 @@ export function DashboardPulse() {
             </Badge>
             <Link
               href="/board"
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-3.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-primary px-3.5 text-xs font-medium text-primary-foreground hover:bg-primary-hover"
             >
               Открыть канбан
               <ArrowRight className="size-3.5" />
@@ -137,7 +137,7 @@ export function DashboardPulse() {
           </>
         }
       />
-      <div className="nf-hairline-divider mt-3 text-primary/35" />
+      <div className="nf-hairline-divider mt-3 text-border" />
 
       <div className="grid gap-4 [overflow-wrap:anywhere] xl:grid-cols-[1.35fr_0.9fr]">
         <Panel className="[overflow-wrap:anywhere] p-5 sm:p-6">
@@ -154,7 +154,7 @@ export function DashboardPulse() {
                     : `спринт заканчивается ${demoProject.sprintEnds}`}
                 </span>
               </div>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight text-foreground">
+              <h2 className="mt-4 font-display text-2xl font-medium tracking-tight text-foreground">
                 {plan
                   ? projectName
                   : `Движение есть, но критическая цепочка упёрлась в NF-24`}
@@ -168,13 +168,13 @@ export function DashboardPulse() {
 
             <div className="flex shrink-0 flex-col items-center gap-3">
               <div
-                className="nf-glow relative size-32 rounded-full p-[6px]"
+                className="relative size-32 rounded-full p-[6px]"
                 style={{
-                  background: `conic-gradient(var(--primary) ${progress * 3.6}deg, var(--muted) 0deg)`,
+                  background: `conic-gradient(var(--accent-ink) ${progress * 3.6}deg, var(--surface-2) 0deg)`,
                 }}
               >
                 <div className="flex size-full flex-col items-center justify-center rounded-full bg-card">
-                  <span className="text-3xl font-semibold tracking-tight text-foreground">
+                  <span className="font-display text-3xl font-medium tabular-nums tracking-tight text-foreground">
                     {progress}%
                   </span>
                 </div>
@@ -184,22 +184,22 @@ export function DashboardPulse() {
               </span>
               <div className="space-y-2 text-center">
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                     Контекст
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-sm font-medium text-accent-emerald">
-                    <ShieldCheck className="size-4" />
+                  <p className="mt-0.5 flex items-center gap-1.5 text-sm font-medium text-foreground/85">
+                    <ShieldCheck className="size-4 text-accent-emerald" />
                     {plan
                       ? `Связей: ${edges.length}`
                       : `${demoProject.contextHealth}% здоров`}
                   </p>
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
                     AI-прогоны
                   </p>
-                  <p className="mt-0.5 flex items-center gap-1.5 text-sm font-medium text-accent-cyan">
-                    <Sparkles className="size-4" />
+                  <p className="mt-0.5 flex items-center gap-1.5 text-sm font-medium text-foreground/85">
+                    <Sparkles className="size-4 text-accent-ink" />
                     {plan ? "—" : `${demoProject.aiRunsToday} сегодня`}
                   </p>
                 </div>
@@ -215,10 +215,10 @@ export function DashboardPulse() {
             ].map(({ label, value, icon: Icon }) => (
               <div
                 key={label}
-                className="nf-feature relative [--ease-standard:ease-out] hover:border-primary/40 rounded-xl border border-border bg-card/50 p-3"
+                className="nf-feature relative [--ease-standard:ease-out] hover:border-foreground/15 rounded-xl border border-border bg-card p-3"
               >
-                <Icon className="size-7 rounded-lg bg-primary/10 p-1.5 text-primary" />
-                <p className="mt-2 text-2xl font-semibold tabular-nums text-foreground">
+                <Icon className="size-7 rounded-lg border border-border bg-surface-2 p-1.5 text-muted-foreground" />
+                <p className="mt-2 text-2xl font-medium tabular-nums text-foreground">
                   {value}
                 </p>
                 <p className="text-[10px] text-muted-foreground">{label}</p>
@@ -227,7 +227,7 @@ export function DashboardPulse() {
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-4 border-t border-border pt-4">
             <div className="flex-1 basis-52">
-              <h3 className="text-sm font-semibold">Тренд</h3>
+              <h3 className="text-sm font-medium">Тренд</h3>
               <p className={cn("mt-1 text-sm", trend.stalled ? "text-accent-amber" : "text-accent-emerald")}>
                 {trend.message}
               </p>
@@ -235,7 +235,7 @@ export function DashboardPulse() {
             </div>
             <div aria-hidden="true" className="flex h-14 w-32 items-end gap-1">
               {bars.map((height, i) => (
-                <div key={i} className="min-h-0.5 flex-1 rounded-t bg-accent-cyan" style={{ height: `${height}%` }} />
+                <div key={i} className="min-h-0.5 flex-1 rounded-t bg-foreground/40" style={{ height: `${height}%` }} />
               ))}
             </div>
           </div>
@@ -244,8 +244,8 @@ export function DashboardPulse() {
         <Panel className="[overflow-wrap:anywhere] p-5 sm:p-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="flex size-8 items-center justify-center rounded-lg border border-accent-violet/20 bg-accent-violet/10">
-                <BrainCircuit className="size-4 text-accent-violet" />
+              <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-surface-2">
+                <BrainCircuit className="size-4 text-muted-foreground" />
               </span>
               <div>
                 <h2 className="text-sm font-medium text-foreground">
@@ -262,11 +262,11 @@ export function DashboardPulse() {
           <div className="mt-4 space-y-2.5">
             <Link
               href="/graph"
-              className="group flex items-start gap-3 rounded-xl border border-accent-rose/15 bg-accent-rose/[0.05] p-3 hover:border-accent-rose/30"
+              className="group flex items-start gap-3 rounded-xl border border-border bg-surface-2 p-3 hover:border-foreground/15"
             >
               <AlertTriangle className="mt-0.5 size-4 shrink-0 text-accent-rose" />
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-medium text-accent-rose">
+                <span className="block text-xs font-medium text-foreground">
                   {plan
                     ? `Критическая цепочка · заблокировано: ${blocked.length}`
                     : `Критическая цепочка: 3 задачи ждут NF-24`}
@@ -278,16 +278,16 @@ export function DashboardPulse() {
                     : `NF-24 → NF-27 → NF-31, а также NF-35. Снимите блокер, чтобы разблокировать Portfolio Forge.`}
                 </span>
               </span>
-              <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground/70 group-hover:text-accent-rose" />
+              <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground/70 group-hover:text-foreground" />
             </Link>
 
             <Link
               href="/brain"
-              className="group flex items-start gap-3 rounded-xl border border-accent-cyan/15 bg-accent-cyan/[0.04] p-3 hover:border-accent-cyan/30"
+              className="group flex items-start gap-3 rounded-xl border border-border bg-surface-2 p-3 hover:border-foreground/15"
             >
-              <Sparkles className="mt-0.5 size-4 shrink-0 text-accent-cyan" />
+              <Sparkles className="mt-0.5 size-4 shrink-0 text-accent-ink" />
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-medium text-accent-cyan">
+                <span className="block text-xs font-medium text-foreground">
                   {plan
                     ? `Контекстная капсула · ${projectName}`
                     : `Контекстная капсула NF-35 готова`}
@@ -298,16 +298,16 @@ export function DashboardPulse() {
                     : `4 узла, 2 документа и 1 коммит. Осталось проверить выводы перед ревью.`}
                 </span>
               </span>
-              <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground/70 group-hover:text-accent-cyan" />
+              <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground/70 group-hover:text-foreground" />
             </Link>
 
             <Link
               href="/portfolio"
-              className="group flex items-start gap-3 rounded-xl border border-accent-emerald/15 bg-accent-emerald/[0.04] p-3 hover:border-accent-emerald/30"
+              className="group flex items-start gap-3 rounded-xl border border-border bg-surface-2 p-3 hover:border-foreground/15"
             >
-              <BriefcaseBusiness className="mt-0.5 size-4 shrink-0 text-accent-emerald" />
+              <BriefcaseBusiness className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-medium text-accent-emerald">
+                <span className="block text-xs font-medium text-foreground">
                   {plan
                     ? `Portfolio Forge · ${projectName}`
                     : `Portfolio Forge собрал 82% доказательств`}
@@ -318,7 +318,7 @@ export function DashboardPulse() {
                     : `Не хватает одного артефакта, чтобы опубликовать кейс.`}
                 </span>
               </span>
-              <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground/70 group-hover:text-accent-emerald" />
+              <ArrowUpRight className="size-3.5 shrink-0 text-muted-foreground/70 group-hover:text-foreground" />
             </Link>
           </div>
         </Panel>
@@ -334,10 +334,10 @@ export function CriticalChain() {
       <div className="flex items-center justify-between">
         <div>
           <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
-            <span aria-hidden className="font-mono text-[11px] text-primary">
+            <span aria-hidden className="font-mono text-[11px] text-muted-foreground">
               01
             </span>
-            <Target className="size-4 text-accent-rose" />
+            <Target className="size-4 text-accent-ink" />
             Критическая цепочка
           </h2>
           <p className="mt-1 text-[11px] text-muted-foreground">
@@ -348,12 +348,12 @@ export function CriticalChain() {
         </div>
         <Link
           href="/graph"
-          className="text-[11px] text-accent-cyan hover:text-accent-cyan"
+          className="text-[11px] text-muted-foreground hover:text-foreground"
         >
           Открыть граф
         </Link>
       </div>
-      <div className="nf-hairline-divider mt-3 text-primary/35" />
+      <div className="nf-hairline-divider mt-3 text-border" />
 
       <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-stretch">
         {chain.map((node, index) => {
@@ -365,7 +365,7 @@ export function CriticalChain() {
             >
               <Link
                 href={`/graph?node=${node.key}`}
-                className="group min-w-0 flex-1 rounded-xl border border-border bg-card/50 p-3 hover:border-accent-cyan/30"
+                className="group min-w-0 flex-1 rounded-xl border border-border bg-card p-3 hover:border-foreground/15"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[10px] text-muted-foreground">
@@ -388,22 +388,28 @@ export function CriticalChain() {
                     {statusLabels[node.status]}
                   </span>
                   {count > 0 ? (
-                    <span className="text-accent-rose">{count} блокер</span>
+                    <span className="inline-flex items-center gap-1 text-muted-foreground">
+                      <span className="size-1.5 rounded-full bg-accent-rose" />
+                      {count} блокер
+                    </span>
                   ) : (
-                    <span className="text-accent-emerald">свободна</span>
+                    <span className="inline-flex items-center gap-1 text-muted-foreground">
+                      <span className="size-1.5 rounded-full bg-accent-emerald" />
+                      свободна
+                    </span>
                   )}
                 </div>
               </Link>
               {index < chain.length - 1 && (
-                <ArrowRight className="size-4 shrink-0 rotate-90 text-accent-rose/60 sm:rotate-0" />
+                <ArrowRight className="size-4 shrink-0 rotate-90 text-muted-foreground/50 sm:rotate-0" />
               )}
             </div>
           );
         })}
       </div>
 
-      <div className="mt-4 flex items-start gap-2 rounded-xl border border-accent-amber/15 bg-accent-amber/[0.05] p-3 text-[11px] leading-5 text-accent-amber/80">
-        <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-accent-amber" />
+      <div className="mt-4 flex items-start gap-2 rounded-xl border border-border bg-surface-2 p-3 text-[11px] leading-5 text-muted-foreground">
+        <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-accent-ink" />
         {plan
           ? chain.length
             ? `Сначала закройте ${chain[0].key}`
@@ -420,7 +426,7 @@ export function ContextCapsule() {
     <Panel className="flex flex-col justify-between [overflow-wrap:anywhere] p-5 sm:p-6">
       <div>
         <div className="flex items-center gap-2">
-          <FileText className="size-4 text-accent-violet" />
+          <FileText className="size-4 text-muted-foreground" />
           <h2 className="text-sm font-medium text-foreground">
             Что видит AI вместо карточки
           </h2>
@@ -448,16 +454,16 @@ export function ContextCapsule() {
         ).map(({ icon: Icon, label }) => (
           <span
             key={label}
-            className="flex items-center gap-1.5 rounded-lg border border-border bg-card/50 px-2 py-1.5 text-muted-foreground"
+            className="flex items-center gap-1.5 rounded-lg border border-border bg-card px-2 py-1.5 text-muted-foreground"
           >
-            <Icon className="size-3 text-accent-cyan" />
+            <Icon className="size-3 text-muted-foreground" />
             {label}
           </span>
         ))}
       </div>
       <Link
         href="/brain"
-        className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-medium text-accent-cyan hover:text-accent-cyan"
+        className="mt-4 inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground hover:underline"
       >
         Собрать капсулу
         <ArrowRight className="size-3.5" />

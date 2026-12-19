@@ -30,12 +30,10 @@ import {
   rankedByPeriod,
   type DemoUser,
   type LeaderboardPeriod,
-  type UserAccent,
   type UserActivityKind,
   type UserProject,
 } from "@/lib/demo/users";
 import { cn } from "@/lib/utils";
-import { accentClasses } from "./accent";
 import { achievementIcons } from "./achievement-icon";
 import { AnimatedNumber } from "./animated-number";
 import { ContributionHeatmap } from "./contribution-heatmap";
@@ -86,25 +84,18 @@ function ProjectCard({
   project: UserProject;
   index: number;
 }) {
-  const accent = accentClasses[project.accent];
-
   return (
     <Link
       href={project.href}
-      className="nf-page-in nf-card-interactive nf-shine group flex flex-col rounded-2xl border border-border bg-card/60 p-4 sm:p-5"
+      className="nf-page-in nf-card-interactive group flex flex-col rounded-xl border border-border bg-card p-4 sm:p-5"
       style={{ animationDelay: `${index * 45}ms` }}
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2.5">
-          <span
-            className={cn(
-              "flex size-8 shrink-0 items-center justify-center rounded-lg border",
-              accent.chip,
-            )}
-          >
+          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted-foreground">
             <FolderGit2 className="size-4" />
           </span>
-          <h3 className="truncate font-mono text-[13px] font-semibold text-foreground">
+          <h3 className="truncate font-mono text-[13px] font-medium text-foreground">
             {project.name}
           </h3>
         </div>
@@ -119,19 +110,18 @@ function ProjectCard({
         {project.tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-md border border-border bg-muted/30 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+            className="rounded-md border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
           >
             #{tag}
           </span>
         ))}
       </div>
 
-      <div className="mt-4 h-1 overflow-hidden rounded-full bg-muted">
+      <div className="mt-4 h-1 overflow-hidden rounded-full bg-surface-2">
         <div
-          className="nf-bar-in h-full rounded-full"
+          className="nf-bar-in h-full rounded-full bg-foreground/60"
           style={{
             width: `${project.progress}%`,
-            backgroundColor: accent.cssVar,
             animationDelay: `${index * 70}ms`,
           }}
         />
@@ -142,21 +132,20 @@ function ProjectCard({
           <span className="inline-flex items-center gap-1.5">
             <span
               aria-hidden
-              className="size-2 rounded-full"
-              style={{ backgroundColor: accent.cssVar }}
+              className="size-2 rounded-full bg-muted-foreground/60"
             />
             {project.language}
           </span>
-          <span className="inline-flex items-center gap-1">
+          <span className="inline-flex items-center gap-1 tabular-nums">
             <Star className="size-3" />
             {project.stars.toLocaleString("ru-RU")}
           </span>
-          <span className="inline-flex items-center gap-1">
+          <span className="inline-flex items-center gap-1 tabular-nums">
             <GitFork className="size-3" />
             {project.forks}
           </span>
         </span>
-        <span className={cn("font-medium tabular-nums", accent.text)}>
+        <span className="font-mono font-medium tabular-nums text-foreground/80">
           {project.progress}%
         </span>
       </div>
@@ -188,19 +177,13 @@ function ActivityTimeline({
     <ol className="relative space-y-4 before:absolute before:bottom-4 before:left-[17px] before:top-4 before:w-px before:bg-border">
       {items.map((item, index) => {
         const Icon = activityIcons[item.kind];
-        const accent = accentClasses[item.accent];
         return (
           <li
             key={`${filterKey}-${item.id}`}
             className="nf-page-in relative flex gap-3"
             style={{ animationDelay: `${index * 45}ms` }}
           >
-            <span
-              className={cn(
-                "relative z-10 flex size-9 shrink-0 items-center justify-center rounded-xl border bg-background",
-                accent.chip,
-              )}
-            >
+            <span className="relative z-10 flex size-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted-foreground">
               <Icon className="size-4" />
             </span>
             <div className="nf-card min-w-0 flex-1 p-4">
@@ -208,7 +191,7 @@ function ActivityTimeline({
                 <p className="text-sm font-medium text-foreground">
                   {item.title}
                 </p>
-                <span className="shrink-0 text-[11px] text-muted-foreground">
+                <span className="shrink-0 font-mono text-[11px] text-muted-foreground">
                   {item.time}
                 </span>
               </div>
@@ -216,16 +199,11 @@ function ActivityTimeline({
                 {item.detail}
               </p>
               <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[10px] text-muted-foreground">
-                <span className="rounded-md border border-border bg-muted/30 px-1.5 py-0.5 font-mono text-foreground/80">
+                <span className="rounded-md border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-foreground/80">
                   @{user.username}
                 </span>
                 {item.target && (
-                  <span
-                    className={cn(
-                      "rounded-md border px-1.5 py-0.5 font-mono",
-                      accent.chip,
-                    )}
-                  >
+                  <span className="rounded-md border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-foreground/80">
                     {item.target}
                   </span>
                 )}
@@ -242,20 +220,17 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
   const [active, setActive] = useState<TabId>("overview");
   const [activityFilter, setActivityFilter] = useState<ActivityFilter>("all");
 
-  const accent = accentClasses[user.accent];
-
   const statCards: {
     key: string;
     label: string;
     hint: string;
     value: number;
     icon: typeof CheckCircle2;
-    accent: UserAccent;
   }[] = [
-    { key: "tasks", label: "Задач закрыто", hint: "в графе проекта", value: user.stats.tasks, icon: CheckCircle2, accent: "cyan" },
-    { key: "commits", label: "Коммитов", hint: "связано с узлами", value: user.stats.commits, icon: GitCommitHorizontal, accent: "violet" },
-    { key: "reviews", label: "Ревью", hint: "проверено контекстов", value: user.stats.reviews, icon: GitPullRequest, accent: "amber" },
-    { key: "ai", label: "AI-прогонов", hint: "капсул и разборов", value: user.stats.aiRuns, icon: Sparkles, accent: "emerald" },
+    { key: "tasks", label: "Задач закрыто", hint: "в графе проекта", value: user.stats.tasks, icon: CheckCircle2 },
+    { key: "commits", label: "Коммитов", hint: "связано с узлами", value: user.stats.commits, icon: GitCommitHorizontal },
+    { key: "reviews", label: "Ревью", hint: "проверено контекстов", value: user.stats.reviews, icon: GitPullRequest },
+    { key: "ai", label: "AI-прогонов", hint: "капсул и разборов", value: user.stats.aiRuns, icon: Sparkles },
   ];
 
   const filteredActivity = useMemo(
@@ -331,21 +306,20 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
                 "relative inline-flex shrink-0 items-center gap-2 rounded-t-lg px-3.5 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 selected
                   ? "font-medium text-foreground"
-                  : "text-muted-foreground hover:bg-muted/40 hover:text-foreground",
+                  : "text-muted-foreground hover:bg-surface-hover/50 hover:text-foreground",
               )}
             >
               <Icon
                 className={cn(
                   "size-4",
-                  selected ? accent.text : "text-muted-foreground/70",
+                  selected ? "text-accent-ink" : "text-muted-foreground/70",
                 )}
               />
               {tab.label}
               {selected && (
                 <span
                   aria-hidden
-                  className="nf-pop absolute inset-x-2 bottom-0 h-0.5 rounded-full"
-                  style={{ backgroundColor: accent.cssVar }}
+                  className="nf-pop absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-foreground"
                 />
               )}
             </button>
@@ -364,41 +338,31 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
           <div className="space-y-5">
             <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {statCards.map((stat, index) => {
-                const tone = accentClasses[stat.accent];
                 const Icon = stat.icon;
                 return (
                   <div
                     key={stat.key}
-                    className="nf-card nf-shine group p-4"
+                    className="nf-card group p-4"
                     style={{ animationDelay: `${index * 45}ms` }}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <span
-                        className={cn(
-                          "flex size-8 items-center justify-center rounded-lg border",
-                          tone.chip,
-                        )}
-                      >
+                      <span className="flex size-8 items-center justify-center rounded-lg border border-border bg-surface-2 text-muted-foreground">
                         <Icon className="size-4" />
                       </span>
                       <span aria-hidden className="flex h-7 items-end gap-[3px]">
                         {[42, 68, 52, 84, 60, 76, 94].map((height, barIndex) => (
                           <span
                             key={barIndex}
-                            className={cn(
-                              "nf-spark-bar w-[3px] rounded-full",
-                              tone.bg,
-                            )}
+                            className="nf-spark-bar w-[3px] rounded-full bg-muted-foreground/50"
                             style={{
                               height: `${height}%`,
                               animationDelay: `${barIndex * 110}ms`,
-                              opacity: 0.55,
                             }}
                           />
                         ))}
                       </span>
                     </div>
-                    <p className="mt-4 font-display text-2xl font-semibold text-foreground">
+                    <p className="mt-4 font-display text-2xl font-medium tabular-nums text-foreground">
                       <AnimatedNumber value={stat.value} />
                     </p>
                     <p className="mt-1 text-xs font-medium text-foreground/85">
@@ -416,7 +380,6 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
               <ContributionHeatmap
                 seed={user.contributionSeed}
                 intensity={user.contributionIntensity}
-                accent={user.accent}
                 streak={user.streak}
               />
             </div>
@@ -424,7 +387,7 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
             <div>
               <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
                 <div>
-                  <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                  <h2 className="font-display text-lg font-medium tracking-tight text-foreground">
                     Закреплённые проекты
                   </h2>
                   <p className="mt-0.5 text-xs text-muted-foreground">
@@ -454,7 +417,7 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
             <div className="grid gap-3 lg:grid-cols-[1.15fr_0.85fr]">
               <section className="nf-card p-5">
                 <div className="mb-4 flex items-center justify-between gap-2">
-                  <h2 className="flex items-center gap-2 font-display text-base font-semibold tracking-tight text-foreground">
+                  <h2 className="flex items-center gap-2 font-display text-base font-medium tracking-tight text-foreground">
                     <Activity className="size-4 text-muted-foreground" />
                     Последняя активность
                   </h2>
@@ -476,8 +439,8 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
 
               <section className="nf-card p-5">
                 <div className="mb-4 flex items-center justify-between gap-2">
-                  <h2 className="flex items-center gap-2 font-display text-base font-semibold tracking-tight text-foreground">
-                    <Trophy className="size-4 text-accent-amber" />
+                  <h2 className="flex items-center gap-2 font-display text-base font-medium tracking-tight text-foreground">
+                    <Trophy className="size-4 text-muted-foreground" />
                     В рейтинге активности
                   </h2>
                   <Link
@@ -493,14 +456,14 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
                     <Link
                       key={entry.period}
                       href="/leaderboard"
-                      className="nf-card-interactive flex items-center gap-3 rounded-xl border border-border bg-muted/20 p-3"
+                      className="nf-card-interactive flex items-center gap-3 rounded-lg border border-border bg-surface-1 p-3"
                     >
                       <span
                         className={cn(
-                          "flex size-9 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-semibold",
+                          "flex size-9 shrink-0 items-center justify-center rounded-lg border font-mono text-xs font-medium tabular-nums",
                           entry.rank && entry.rank <= 3
-                            ? "border-accent-amber/25 bg-accent-amber/10 text-accent-amber"
-                            : "border-border bg-card text-muted-foreground",
+                            ? "border-border bg-surface-2 text-foreground"
+                            : "border-border bg-surface-1 text-muted-foreground",
                         )}
                       >
                         #{entry.rank ?? "—"}
@@ -514,17 +477,17 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
                         </p>
                       </div>
                       <div className="text-right">
-                        <p className="font-display text-sm font-semibold tabular-nums text-foreground">
+                        <p className="font-display text-sm font-medium tabular-nums text-foreground">
                           <AnimatedNumber value={entry.score} />
                         </p>
-                        <p className="text-[10px] text-muted-foreground">
+                        <p className="font-mono text-[10px] text-muted-foreground">
                           очков
                         </p>
                       </div>
                     </Link>
                   ))}
                 </div>
-                <div className="mt-4 rounded-xl border border-border bg-muted/20 p-3 text-[11px] leading-5 text-muted-foreground">
+                <div className="mt-4 rounded-lg border border-border bg-surface-1 p-3 text-[11px] leading-5 text-muted-foreground">
                   <span className="font-medium text-foreground">
                     {directionLabels[user.direction]}
                   </span>{" "}
@@ -540,7 +503,7 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
           <div className="space-y-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                <h2 className="font-display text-lg font-medium tracking-tight text-foreground">
                   Проекты и артефакты
                 </h2>
                 <p className="mt-1 max-w-xl text-sm text-muted-foreground">
@@ -549,7 +512,7 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
                 </p>
               </div>
               <div className="flex items-center gap-2">
-                <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium", accent.chip)}>
+                <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-2 px-2.5 py-1 font-mono text-[11px] font-medium text-muted-foreground">
                   <FolderGit2 className="size-3.5" />
                   {user.pinned.length} закреплено
                 </span>
@@ -574,7 +537,7 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
                   а вы проверяете каждый тезис по графу.
                 </p>
               </div>
-              <Button asChild variant="secondary" className="rounded-xl">
+              <Button asChild variant="secondary" className="rounded-lg">
                 <Link href="/portfolio">
                   Открыть Portfolio Forge
                   <ArrowUpRight />
@@ -588,14 +551,14 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                <h2 className="font-display text-lg font-medium tracking-tight text-foreground">
                   Лента активности
                 </h2>
-                <p className="mt-1 text-xs text-muted-foreground">
+                <p className="mt-1 font-mono text-[11px] text-muted-foreground">
                   Задачи, коммиты, ревью, AI-прогоны и публикации
                 </p>
               </div>
-              <div className="nf-no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-border bg-muted/25 p-1">
+              <div className="nf-no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-lg border border-border bg-surface-1 p-1">
                 {activityFilters.map((filter) => (
                   <button
                     key={filter.id}
@@ -603,9 +566,9 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
                     onClick={() => setActivityFilter(filter.id)}
                     aria-pressed={activityFilter === filter.id}
                     className={cn(
-                      "shrink-0 rounded-lg px-2.5 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "shrink-0 rounded-md px-2.5 py-1.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       activityFilter === filter.id
-                        ? "bg-card font-medium text-foreground shadow-sm"
+                        ? "bg-surface-2 font-medium text-foreground"
                         : "text-muted-foreground hover:text-foreground",
                     )}
                   >
@@ -626,7 +589,7 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
           <div className="space-y-4">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <h2 className="font-display text-lg font-semibold tracking-tight text-foreground">
+                <h2 className="font-display text-lg font-medium tracking-tight text-foreground">
                   Достижения
                 </h2>
                 <p className="mt-1 text-xs text-muted-foreground">
@@ -637,7 +600,6 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
               <div className="flex gap-1.5">
                 {user.achievements.map((achievement) => {
                   const Icon = achievementIcons[achievement.icon];
-                  const tone = accentClasses[achievement.accent];
                   return (
                     <span
                       key={achievement.id}
@@ -645,8 +607,8 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
                       className={cn(
                         "flex size-8 items-center justify-center rounded-lg border",
                         achievement.unlocked
-                          ? tone.chip
-                          : "border-border bg-muted/30 text-muted-foreground/50",
+                          ? "border-border bg-surface-2 text-foreground/80"
+                          : "border-border bg-surface-1 text-muted-foreground/50",
                       )}
                     >
                       {achievement.unlocked ? (
@@ -662,32 +624,22 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
             <div className="grid gap-3 sm:grid-cols-2">
               {user.achievements.map((achievement, index) => {
                 const Icon = achievementIcons[achievement.icon];
-                const tone = accentClasses[achievement.accent];
                 return (
                   <article
                     key={achievement.id}
                     className={cn(
-                      "nf-card nf-shine relative overflow-hidden p-4",
+                      "nf-card relative overflow-hidden p-4",
                       !achievement.unlocked && "opacity-80",
                     )}
                     style={{ animationDelay: `${index * 45}ms` }}
                   >
-                    {achievement.unlocked && (
-                      <div
-                        aria-hidden
-                        className="pointer-events-none absolute -right-8 -top-8 size-24 rounded-full blur-2xl"
-                        style={{
-                          backgroundColor: `color-mix(in oklab, ${tone.cssVar} 22%, transparent)`,
-                        }}
-                      />
-                    )}
                     <div className="relative flex items-start gap-3">
                       <span
                         className={cn(
-                          "flex size-10 shrink-0 items-center justify-center rounded-xl border",
+                          "flex size-10 shrink-0 items-center justify-center rounded-lg border",
                           achievement.unlocked
-                            ? tone.chip
-                            : "border-border bg-muted/40 text-muted-foreground/60",
+                            ? "border-border bg-surface-2 text-foreground/80"
+                            : "border-border bg-surface-1 text-muted-foreground/60",
                         )}
                       >
                         {achievement.unlocked ? (
@@ -724,7 +676,7 @@ export function ProfileTabs({ user }: { user: DemoUser }) {
                             <Progress
                               value={achievement.progress ?? 0}
                               className="h-1"
-                              barClassName="bg-accent-amber"
+                              barClassName="bg-foreground/60"
                             />
                             <p className="text-[10px] text-muted-foreground">
                               {achievement.requirement ??

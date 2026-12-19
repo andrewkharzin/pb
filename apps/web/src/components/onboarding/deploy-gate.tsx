@@ -27,10 +27,10 @@ export function DeployGate() {
             Сейчас всё работает на клиенте, как симуляция. Чтобы задачи, граф и AI-диспетчеры стали реальными и получили данные, нужен аккаунт и деплой проекта.
           </DialogDescription>
         </DialogHeader>
-        <ul className="space-y-2 rounded-xl bg-muted/50 p-3">
+        <ul className="space-y-2 rounded-xl bg-surface-2 p-3">
           {["Создать рабочее пространство", "Подключить репозиторий", "Включить AI-диспетчеров"].map((label) => (
             <li key={label} className="flex items-center gap-2">
-              <CheckCircle2 className="size-4 shrink-0 text-primary" />{label}
+              <CheckCircle2 className="size-4 shrink-0 text-foreground" />{label}
             </li>
           ))}
         </ul>

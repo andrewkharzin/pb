@@ -6,11 +6,11 @@ import type { Dispatcher, DispatcherTone } from "@/lib/onboarding/plan";
 import { cn } from "@/lib/utils";
 
 const toneClasses: Record<DispatcherTone, string> = {
-  cyan: "text-accent-cyan border-accent-cyan/25 bg-accent-cyan/10",
-  violet: "text-accent-violet border-accent-violet/25 bg-accent-violet/10",
-  emerald: "text-accent-emerald border-accent-emerald/25 bg-accent-emerald/10",
-  amber: "text-accent-amber border-accent-amber/25 bg-accent-amber/10",
-  rose: "text-accent-rose border-accent-rose/25 bg-accent-rose/10",
+  cyan: "text-muted-foreground border-border bg-surface-2",
+  violet: "text-muted-foreground border-border bg-surface-2",
+  emerald: "text-muted-foreground border-border bg-surface-2",
+  amber: "text-muted-foreground border-border bg-surface-2",
+  rose: "text-muted-foreground border-border bg-surface-2",
 };
 
 export function DispatcherCard({
@@ -23,12 +23,12 @@ export function DispatcherCard({
   const [open, setOpen] = useState(defaultOpen);
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-border bg-card/50">
+    <article className="overflow-hidden rounded-xl border border-border bg-card">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
-        className="flex w-full items-start gap-3 p-4 text-left transition hover:bg-muted/30"
+        className="flex w-full items-start gap-3 p-4 text-left transition-colors hover:bg-surface-hover"
       >
         <span
           className={cn(
@@ -61,7 +61,7 @@ export function DispatcherCard({
             {dispatcher.why}
           </p>
 
-          <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/70">
+          <p className="mt-4 text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground/70">
             Как применяется
           </p>
           <ul className="mt-2 space-y-1.5">
@@ -76,8 +76,8 @@ export function DispatcherCard({
             ))}
           </ul>
 
-          <div className="mt-4 rounded-xl border border-border bg-muted/30 p-3">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground/70">
+          <div className="mt-4 rounded-xl border border-border bg-surface-2 p-3">
+            <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-muted-foreground/70">
               Пример на вашем проекте
             </p>
             <p className="mt-1.5 text-xs leading-5 text-foreground/90">

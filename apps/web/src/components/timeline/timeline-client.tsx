@@ -19,9 +19,9 @@ const base = { backlog: 0, todo: 1, in_progress: 2, review: 6, done: 0 };
 const weight = { low: 0, medium: 1, high: 2, urgent: 2 };
 const colors: Record<DemoStatus, { dot: string; bar: string }> = {
   backlog: { dot: "bg-muted-foreground", bar: "bg-muted ring-muted-foreground/40" },
-  todo: { dot: "bg-accent-cyan", bar: "bg-accent-cyan/15 ring-accent-cyan/50" },
+  todo: { dot: "bg-surface-2", bar: "bg-surface-2 ring-foreground/20" },
   in_progress: { dot: "bg-accent-amber", bar: "bg-accent-amber/15 ring-accent-amber/50" },
-  review: { dot: "bg-accent-violet", bar: "bg-accent-violet/15 ring-accent-violet/50" },
+  review: { dot: "bg-surface-2", bar: "bg-surface-2 ring-foreground/20" },
   done: { dot: "bg-accent-emerald", bar: "bg-accent-emerald/15 ring-accent-emerald/50" },
 };
 
@@ -75,7 +75,7 @@ function TaskLabel({ task }: { task: DemoNode }) {
       <span className={cn("size-1.5 shrink-0 rounded-full", colors[task.status].dot)} />
       <span className="shrink-0 font-mono text-[10px] text-muted-foreground">{task.key}</span>
       <span className="flex-1 truncate" title={task.title}>{task.title}</span>
-      <Link href={`/brain?task=${encodeURIComponent(task.key)}`} aria-label={`Разобрать ${task.key} с AI`} title="Разобрать с AI" className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-muted hover:text-primary">
+      <Link href={`/brain?task=${encodeURIComponent(task.key)}`} aria-label={`Разобрать ${task.key} с AI`} title="Разобрать с AI" className="grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground hover:bg-surface-hover hover:text-foreground">
         <Sparkles className="size-3.5" />
       </Link>
     </div>
@@ -100,7 +100,7 @@ export function TimelineClient() {
   }, [anchor]);
 
   if (!tasks.length) {
-    return <p className="rounded-2xl border border-border bg-card/50 p-8 text-center text-sm text-muted-foreground">Добавьте задачи на доску, и здесь появится план спринта.</p>;
+    return <p className="rounded-xl border border-border bg-card p-8 text-center text-sm text-muted-foreground">Добавьте задачи на доску, и здесь появится план спринта.</p>;
   }
 
   const sprintEnds = "sprintEnds" in project && typeof project.sprintEnds === "string"
@@ -110,7 +110,7 @@ export function TimelineClient() {
   const months = [...new Set(days.map((day) => month.format(day)))].join(" — ");
   const grid = "grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)]";
   return (
-    <section className="overflow-hidden rounded-2xl border border-border bg-card/50 text-foreground">
+    <section className="overflow-hidden rounded-xl border border-border bg-card text-foreground">
       <ContextBanner className="m-3" />
       <div className="flex flex-wrap items-center gap-2 border-b border-border p-3 text-[11px] text-muted-foreground">
         {groups.map(({ key, label }) => (
@@ -123,7 +123,7 @@ export function TimelineClient() {
           Масштаб:
           <div className="inline-flex rounded-lg border border-border p-0.5">
             {["Неделя", "Спринт"].map((label, index) => (
-              <button key={label} type="button" aria-pressed={compact === (index === 0)} onClick={() => setCompact(index === 0)} className="h-8 rounded-md px-2 hover:text-foreground aria-pressed:bg-primary/10 aria-pressed:text-foreground">
+              <button key={label} type="button" aria-pressed={compact === (index === 0)} onClick={() => setCompact(index === 0)} className="h-8 rounded-md px-2 hover:text-foreground aria-pressed:bg-surface-2 aria-pressed:text-foreground">
                 {label}
               </button>
             ))}
@@ -137,7 +137,7 @@ export function TimelineClient() {
         <div className={cn("relative", compact ? "w-[525px] lg:w-[785px]" : "w-[1050px] lg:w-[1310px]")}>
           <div className="pointer-events-none absolute inset-0 grid grid-cols-14 lg:left-[260px]">
             {days.map((day, i) => (
-              <div key={i} className={cn("border-l border-border/60", [0, 6].includes(day.getUTCDay()) && "bg-muted/50", today === i && "border-l-primary")} />
+              <div key={i} className={cn("border-l border-border", [0, 6].includes(day.getUTCDay()) && "bg-surface-2", today === i && "border-l-primary")} />
             ))}
           </div>
           <div className={cn(grid, "sticky top-0 z-20 border-b border-border bg-card text-xs")}>
@@ -146,7 +146,7 @@ export function TimelineClient() {
               <span className="sticky left-3 inline-block py-1 capitalize lg:left-[272px]">{months}</span>
               <div className="grid grid-cols-14 text-center tabular-nums">
                 {days.map((day, i) => (
-                  <span key={i} title={day.toLocaleDateString("ru-RU", { timeZone: "UTC" })} className={cn("py-1", [0, 6].includes(day.getUTCDay()) && "bg-muted/50", today === i && "bg-primary/10 font-bold text-primary")}>
+                  <span key={i} title={day.toLocaleDateString("ru-RU", { timeZone: "UTC" })} className={cn("py-1", [0, 6].includes(day.getUTCDay()) && "bg-surface-2", today === i && "bg-surface-2 font-medium text-foreground")}>
                     {i + 1}{today === i && <span className="sr-only"> — сегодня</span>}
                   </span>
                 ))}
@@ -155,22 +155,22 @@ export function TimelineClient() {
           </div>
           {groups.map(({ key, label, rows }) => (
             <div key={key}>
-              <h2 className="relative border-b border-border bg-muted/60 text-[11px] font-medium">
+              <h2 className="relative border-b border-border bg-surface-2 text-[11px] font-medium">
                 <span className="sticky left-0 inline-flex h-7 items-center gap-2 px-3">
                   <span className={cn("size-2 rounded-full", colors[key].dot)} />{label} · {rows.length}
                 </span>
               </h2>
               {rows.map(({ task, start, duration, blockers }) => (
-                <div key={task.id} className={cn(grid, "hover:bg-primary/5 focus-within:bg-primary/5")}>
+                <div key={task.id} className={cn(grid, "hover:bg-surface-2 focus-within:bg-surface-2")}>
                   <TaskLabel task={task} />
-                  <div className="relative h-10 border-b border-border/60 lg:col-start-2 lg:row-start-1">
+                  <div className="relative h-10 border-b border-border lg:col-start-2 lg:row-start-1">
                     <button
                       type="button"
                       onClick={() => router.push(`/graph?node=${encodeURIComponent(task.key)}`)}
                       title={`${task.key} · ${task.title} · ${task.progress}%${blockers.length ? ` · Блокеры: ${blockers.join(", ")}` : ""}`}
                       aria-label={`Открыть ${task.key} в графе: ${task.title}, дни ${start + 1}–${start + duration}`}
                       style={{ left: `${start * 100 / SPRINT_DAYS}%`, width: `${duration * 100 / SPRINT_DAYS}%` }}
-                      className={cn("nf-bar-in absolute top-1.5 flex h-7 items-center justify-center rounded-md font-mono text-[10px] ring-1 ring-inset hover:ring-primary", colors[key].bar)}
+                      className={cn("nf-bar-in absolute top-1.5 flex h-7 items-center justify-center rounded-md font-mono text-[10px] ring-1 ring-inset hover:ring-foreground/25", colors[key].bar)}
                     >
                       <span className="absolute inset-y-0 left-0 rounded-md bg-foreground/15" style={{ width: `${task.progress}%` }} />
                       <span className="relative truncate">{task.key}</span>

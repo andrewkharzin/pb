@@ -21,7 +21,7 @@ export function LandingNav() {
   const trigger = useRef<HTMLButtonElement>(null);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-xl">
       <nav aria-label="Основная навигация" className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-5 text-sm sm:px-6">
         <Logo brand />
         <div className="hidden gap-6 text-muted-foreground lg:flex">
@@ -32,7 +32,7 @@ export function LandingNav() {
           <Button asChild variant="ghost" size="sm" className="hidden lg:inline-flex">
             <Link href="/login">Войти</Link>
           </Button>
-          <Button asChild size="sm" className="nf-glow">
+          <Button asChild size="sm">
             <Link href="/onboarding">
               Начать <ArrowRight aria-hidden className="size-4" />
             </Link>
@@ -49,12 +49,12 @@ export function LandingNav() {
               }
             }}
           >
-            <button ref={trigger} type="button" aria-label={open ? "Закрыть меню" : "Открыть меню"} aria-expanded={open} aria-controls="landing-menu" className="grid size-9 place-items-center rounded-lg hover:bg-muted" onClick={() => setOpen(!open)}>
+            <button ref={trigger} type="button" aria-label={open ? "Закрыть меню" : "Открыть меню"} aria-expanded={open} aria-controls="landing-menu" className="grid size-9 place-items-center rounded-lg hover:bg-surface-hover" onClick={() => setOpen(!open)}>
               {open ? <X aria-hidden size={18} /> : <Menu aria-hidden size={18} />}
             </button>
-            <div id="landing-menu" hidden={!open} className="nf-glow nf-card absolute inset-x-3 top-full p-2 shadow-lg">
+            <div id="landing-menu" hidden={!open} className="nf-card absolute inset-x-3 top-full p-2">
               {[...links, ["/login", "Войти"]].map(([href, label]) => (
-                <Link key={href} href={href} onClick={() => setOpen(false)} className="block rounded-xl p-3 hover:bg-muted">{label}</Link>
+                <Link key={href} href={href} onClick={() => setOpen(false)} className="block rounded-lg p-3 hover:bg-surface-hover">{label}</Link>
               ))}
             </div>
           </div>

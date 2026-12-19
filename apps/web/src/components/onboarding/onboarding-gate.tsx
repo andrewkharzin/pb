@@ -50,7 +50,7 @@ export function OnboardingGate() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground shadow-lg transition hover:bg-primary/90"
+        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
       >
         <Wand2 className="size-4" />
         Описать идею
@@ -59,12 +59,11 @@ export function OnboardingGate() {
       <Dialog open={open} onOpenChange={(value) => !value && close()}>
         <DialogContent className="max-h-[92vh] w-full max-w-5xl overflow-y-auto p-0 sm:max-w-5xl">
           <div className="relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-0 nf-stars opacity-25" />
-            <div className="pointer-events-none absolute inset-0 nf-nebula opacity-20" />
+            <div className="pointer-events-none absolute inset-0 nf-blueprint opacity-[0.04]" />
             <DialogHeader className="relative border-b border-border px-6 py-5">
-              <DialogTitle className="flex items-center gap-2 font-display text-lg">
-                <span className="flex size-7 items-center justify-center rounded-lg border border-primary/25 bg-primary/10">
-                  <Sparkles className="size-4 text-primary" />
+              <DialogTitle className="flex items-center gap-2 font-display text-lg font-medium">
+                <span className="flex size-7 items-center justify-center rounded-lg border border-border bg-surface-2">
+                  <Sparkles className="size-4 text-accent-ink" />
                 </span>
                 Добро пожаловать в NodiFly
               </DialogTitle>
@@ -87,7 +86,7 @@ export function OnboardingGate() {
                 <button
                   type="button"
                   onClick={close}
-                  className="inline-flex h-9 items-center rounded-lg px-3 text-xs text-muted-foreground transition hover:bg-muted/40 hover:text-foreground"
+                  className="inline-flex h-9 items-center rounded-lg px-3 text-xs text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground"
                 >
                   Позже
                 </button>

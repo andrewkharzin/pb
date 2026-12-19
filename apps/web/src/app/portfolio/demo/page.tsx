@@ -13,30 +13,20 @@ export const metadata: Metadata = {
     "Четыре демонстрационных портфолио, собранных из доказательств NodiFly: продуктовый инженер, продуктовый дизайнер, AI-инженер и frontend-инженер.",
 };
 
+const neutralAccent = {
+  text: "text-foreground",
+  chip: "border-border bg-surface-2 text-muted-foreground",
+  solid: "bg-primary text-primary-foreground group-hover:bg-primary-hover",
+};
+
 const accentStyles: Record<
   PortfolioAccent,
   { text: string; chip: string; solid: string }
 > = {
-  cyan: {
-    text: "text-accent-cyan",
-    chip: "border-accent-cyan/20 bg-accent-cyan/[0.07] text-accent-cyan",
-    solid: "bg-accent-cyan text-background group-hover:opacity-90",
-  },
-  violet: {
-    text: "text-accent-violet",
-    chip: "border-accent-violet/20 bg-accent-violet/[0.07] text-accent-violet",
-    solid: "bg-accent-violet text-background group-hover:opacity-90",
-  },
-  emerald: {
-    text: "text-accent-emerald",
-    chip: "border-accent-emerald/20 bg-accent-emerald/[0.07] text-accent-emerald",
-    solid: "bg-accent-emerald text-background group-hover:opacity-90",
-  },
-  amber: {
-    text: "text-accent-amber",
-    chip: "border-accent-amber/25 bg-accent-amber/[0.08] text-accent-amber",
-    solid: "bg-accent-amber text-background group-hover:opacity-90",
-  },
+  cyan: neutralAccent,
+  violet: neutralAccent,
+  emerald: neutralAccent,
+  amber: neutralAccent,
 };
 
 export default function DemoPortfolioGalleryPage() {
@@ -50,10 +40,10 @@ export default function DemoPortfolioGalleryPage() {
       </a>
 
       <div id="content">
-        <section className="relative border-b border-border/60">
+        <section className="relative border-b border-border">
           <div className="nf-container py-14 sm:py-20">
             <p className="nf-eyebrow">Демо-галерея · 4 портфолио</p>
-            <h1 className="mt-4 max-w-4xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            <h1 className="mt-4 max-w-4xl text-balance font-display text-4xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
               Портфолио, которые можно прочитать за минуту.
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-base leading-7 text-muted-foreground sm:text-lg sm:leading-8">
@@ -65,7 +55,7 @@ export default function DemoPortfolioGalleryPage() {
 
             <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-muted-foreground">
               <span className="inline-flex items-center gap-2">
-                <Sparkles className="size-4 text-accent-cyan" />
+                <Sparkles className="size-4 text-muted-foreground" />
                 Работают в светлой и тёмной теме
               </span>
               <span className="text-border">/</span>
@@ -93,10 +83,10 @@ export default function DemoPortfolioGalleryPage() {
                 <Link
                   key={portfolio.slug}
                   href={`/portfolio/demo/${portfolio.slug}`}
-                  className="nf-card-interactive group flex flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="nf-card-interactive group flex flex-col overflow-hidden rounded-xl border border-border bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <div className="p-2.5 pb-0 sm:p-3 sm:pb-0">
-                    <div className="overflow-hidden rounded-xl border border-border/60 bg-muted">
+                    <div className="overflow-hidden rounded-xl border border-border bg-muted">
                       <Image
                         src={portfolio.heroImage}
                         alt={portfolio.heroAlt}
@@ -112,7 +102,7 @@ export default function DemoPortfolioGalleryPage() {
                     <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                       <span
                         className={cn(
-                          "inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium",
+                          "inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-medium",
                           a.chip,
                         )}
                       >
@@ -123,14 +113,14 @@ export default function DemoPortfolioGalleryPage() {
                       </span>
                     </div>
 
-                    <h2 className="mt-4 text-2xl font-semibold leading-tight tracking-[-0.025em] text-foreground">
+                    <h2 className="mt-4 font-display text-2xl font-medium leading-tight tracking-tight text-foreground">
                       {portfolio.name}
                     </h2>
-                    <p className="mt-2.5 text-[15px] leading-7 text-foreground/75">
+                    <p className="mt-2.5 text-[15px] leading-7 text-muted-foreground">
                       {portfolio.headline}
                     </p>
 
-                    <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-border/70 pt-5">
+                    <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-4 border-t border-border pt-5">
                       {portfolio.stats.slice(0, 2).map((stat) => (
                         <div
                           key={stat.label}
@@ -141,7 +131,7 @@ export default function DemoPortfolioGalleryPage() {
                           </dt>
                           <dd
                             className={cn(
-                              "text-xl font-semibold tracking-tight tabular-nums",
+                              "text-xl font-medium tracking-tight tabular-nums",
                               a.text,
                             )}
                           >
@@ -154,7 +144,7 @@ export default function DemoPortfolioGalleryPage() {
                     <div className="mt-7 flex items-center justify-between gap-4 pt-1">
                       <span
                         className={cn(
-                          "inline-flex h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition-colors",
+                          "inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium transition-colors",
                           a.solid,
                         )}
                       >
@@ -173,10 +163,9 @@ export default function DemoPortfolioGalleryPage() {
             })}
           </div>
 
-          <aside className="relative mt-12 flex flex-col gap-4 overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div className="pointer-events-none absolute inset-0 nf-nebula opacity-20" />
+          <aside className="relative mt-12 flex flex-col gap-4 overflow-hidden rounded-xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
             <div className="relative">
-              <h2 className="text-lg font-semibold tracking-[-0.02em] text-foreground">
+              <h2 className="font-display text-lg font-medium tracking-tight text-foreground">
                 Хотите собрать такое же из своих доказательств?
               </h2>
               <p className="mt-1.5 max-w-xl text-sm leading-6 text-muted-foreground">
@@ -184,7 +173,7 @@ export default function DemoPortfolioGalleryPage() {
                 коммитов и документов, а вы проверяете каждый тезис по графу.
               </p>
             </div>
-            <Button asChild variant="outline" className="relative h-11 shrink-0 rounded-xl px-5">
+            <Button asChild variant="outline" className="relative h-11 shrink-0 rounded-lg px-5">
               <Link href="/portfolio">
                 Открыть Portfolio Forge
                 <ArrowUpRight className="size-4 text-muted-foreground" />

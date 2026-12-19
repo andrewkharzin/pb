@@ -13,7 +13,7 @@ export function ContextBanner({ className }: { className?: string }) {
   return (
     <aside className={cn(
       "flex flex-wrap items-center gap-3 rounded-xl border px-3 py-2.5 text-xs leading-5",
-      plan ? "border-primary/25 bg-primary/5" : "border-accent-amber/25 bg-accent-amber/5",
+      plan ? "border-foreground/20 bg-surface-2" : "border-accent-amber/25 bg-accent-amber/5",
       className,
     )}>
       <div className="min-w-0 flex-[1_1_18rem] wrap-anywhere">

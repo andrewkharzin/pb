@@ -20,7 +20,6 @@ import {
   type UserDirection,
 } from "@/lib/demo/users";
 import { cn } from "@/lib/utils";
-import { accentClasses } from "./accent";
 import { FollowButton, FollowerCount } from "./follow-button";
 import { UserAvatar } from "./user-avatar";
 
@@ -67,7 +66,7 @@ export function UserDirectory({ users = demoUsers }: { users?: DemoUser[] }) {
         <div
           role="tablist"
           aria-label="Направления участников"
-          className="nf-no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-border bg-muted/25 p-1"
+          className="nf-no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto rounded-xl border border-border bg-surface-2 p-1"
         >
           {directions.map((item) => (
             <button
@@ -105,7 +104,7 @@ export function UserDirectory({ users = demoUsers }: { users?: DemoUser[] }) {
                 type="button"
                 aria-label="Очистить поиск"
                 onClick={() => setQuery("")}
-                className="absolute right-2.5 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="absolute right-2.5 top-1/2 grid size-5 -translate-y-1/2 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-surface-hover hover:text-foreground"
               >
                 <X className="size-3" />
               </button>
@@ -120,7 +119,7 @@ export function UserDirectory({ users = demoUsers }: { users?: DemoUser[] }) {
 
       {!filtered.length ? (
         <div className="nf-card flex flex-col items-center justify-center gap-3 p-12 text-center">
-          <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-muted/30">
+          <span className="flex size-11 items-center justify-center rounded-xl border border-border bg-surface-2">
             <Search className="size-5 text-muted-foreground" />
           </span>
           <div>
@@ -137,7 +136,7 @@ export function UserDirectory({ users = demoUsers }: { users?: DemoUser[] }) {
               setQuery("");
               setDirection("all");
             }}
-            className="text-xs font-medium text-accent-cyan transition-opacity hover:opacity-80"
+            className="text-xs font-medium text-muted-foreground transition-opacity hover:opacity-80"
           >
             Сбросить фильтры
           </button>
@@ -145,56 +144,46 @@ export function UserDirectory({ users = demoUsers }: { users?: DemoUser[] }) {
       ) : (
         <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {filtered.map((user, index) => {
-            const accent = accentClasses[user.accent];
             const rank = rankByUser.get(user.username);
             return (
               <article
                 key={`${direction}-${user.username}`}
-                className="nf-page-in nf-card nf-card-interactive nf-shine flex flex-col overflow-hidden rounded-2xl bg-card/60"
+                className="nf-page-in nf-card nf-card-interactive flex flex-col overflow-hidden rounded-xl bg-card"
                 style={{ animationDelay: `${Math.min(index * 45, 300)}ms` }}
               >
-                <div
-                  className="relative h-20 overflow-hidden border-b border-border"
-                  style={{
-                    backgroundImage: `radial-gradient(100% 160% at 15% 0%, color-mix(in oklab, ${accent.cssVar} 28%, transparent), transparent 62%), radial-gradient(90% 130% at 88% 0%, color-mix(in oklab, var(--accent-violet) 18%, transparent), transparent 64%)`,
-                  }}
-                >
-                  <div aria-hidden className="absolute inset-0 nf-grid opacity-50" />
+                <div className="relative h-16 overflow-hidden border-b border-border bg-surface-2">
+                  <div aria-hidden className="absolute inset-0 nf-blueprint opacity-[0.05]" />
+                  <div aria-hidden className="absolute inset-0 nf-grid opacity-[0.4]" />
                   {rank && (
-                    <span className="absolute right-3 top-3 rounded-full border border-border bg-background/70 px-2 py-0.5 font-mono text-[10px] font-medium text-foreground backdrop-blur-md">
+                    <span className="absolute right-3 top-3 rounded-md border border-border bg-background/70 px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground backdrop-blur-md">
                       #{rank} за неделю
                     </span>
                   )}
                 </div>
 
                 <div className="flex flex-1 flex-col p-5 pt-0">
-                  <div className="-mt-7 w-fit rounded-full bg-card p-1">
+                  <div className="-mt-7 w-fit rounded-xl border border-border bg-card p-1">
                     <UserAvatar user={user} size="lg" online />
                   </div>
 
                   <div className="mt-3 flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <h3 className="flex items-center gap-1.5 font-display text-base font-semibold tracking-tight text-foreground">
+                      <h3 className="flex items-center gap-1.5 font-display text-base font-medium tracking-tight text-foreground">
                         <span className="truncate">{user.name}</span>
                         {user.verified && (
-                          <BadgeCheck className="size-4 shrink-0 text-accent-cyan" />
+                          <BadgeCheck className="size-4 shrink-0 text-accent-ink" />
                         )}
                       </h3>
                       <p className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground">
                         @{user.username}
                       </p>
                     </div>
-                    <span
-                      className={cn(
-                        "shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium",
-                        accent.chip,
-                      )}
-                    >
+                    <span className="shrink-0 rounded-md border border-border bg-surface-2 px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
                       {directionLabels[user.direction]}
                     </span>
                   </div>
 
-                  <p className={cn("mt-2 text-xs", accent.text)}>{user.role}</p>
+                  <p className="mt-2 text-xs text-foreground/80">{user.role}</p>
 
                   <p className="mt-3 line-clamp-2 text-xs leading-5 text-muted-foreground">
                     {user.headline}
@@ -204,7 +193,7 @@ export function UserDirectory({ users = demoUsers }: { users?: DemoUser[] }) {
                     {user.skills.slice(0, 3).map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-md border border-border bg-muted/30 px-1.5 py-0.5 text-[10px] text-foreground/80"
+                        className="rounded-md border border-border bg-surface-2 px-1.5 py-0.5 text-[10px] text-foreground/80"
                       >
                         {skill}
                       </span>
@@ -216,7 +205,7 @@ export function UserDirectory({ users = demoUsers }: { users?: DemoUser[] }) {
                     )}
                   </div>
 
-                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border/70 pt-3 text-[11px] text-muted-foreground">
+                  <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-border pt-3 text-[11px] text-muted-foreground">
                     <span className="inline-flex items-center gap-1.5">
                       <span className="font-medium text-foreground/90">
                         <FollowerCount
@@ -246,7 +235,7 @@ export function UserDirectory({ users = demoUsers }: { users?: DemoUser[] }) {
                       asChild
                       variant="secondary"
                       size="sm"
-                      className="flex-1 rounded-xl"
+                      className="flex-1 rounded-lg"
                     >
                       <Link href={`/u/${user.username}`}>
                         Профиль

@@ -18,11 +18,11 @@ export function DispatcherExplainer() {
   const list = plan && !showCatalog ? active : catalog;
 
   return (
-    <section className="rounded-2xl border border-border bg-card/50 p-5">
+    <section className="rounded-xl border border-border bg-card p-5">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-2xl">
           <h2 className="flex items-center gap-2 text-sm font-medium text-foreground">
-            <Sparkles className="size-4 text-accent-violet" />
+            <Sparkles className="size-4 text-muted-foreground" />
             Что такое AI-диспетчеры
           </h2>
           <p className="mt-2 text-xs leading-6 text-muted-foreground">
@@ -36,7 +36,7 @@ export function DispatcherExplainer() {
           <button
             type="button"
             onClick={() => setShowCatalog((value) => !value)}
-            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-muted/30 px-3 text-[11px] text-muted-foreground transition hover:text-foreground"
+            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-border bg-surface-2 px-3 text-[11px] text-muted-foreground transition hover:text-foreground"
           >
             <HelpCircle className="size-3.5" />
             {showCatalog

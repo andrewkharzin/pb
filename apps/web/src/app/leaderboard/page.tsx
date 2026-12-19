@@ -39,12 +39,12 @@ export default function LeaderboardPage() {
 
   return (
     <SiteShell active="/leaderboard">
-      <section className="relative border-b border-border/60">
+      <section className="relative border-b border-border">
         <div className="nf-container py-14 sm:py-20">
           <div className="grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center">
             <div>
               <p className="nf-eyebrow">Сообщество · Рейтинг активности</p>
-              <h1 className="mt-4 max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 max-w-3xl text-balance font-display text-4xl font-medium leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                 Самые активные участники{" "}
                 <span className="nf-brand-gradient">NodiFly.</span>
               </h1>
@@ -55,7 +55,7 @@ export default function LeaderboardPage() {
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button asChild className="nf-glow h-11 rounded-xl px-5">
+                <Button asChild className="h-11 rounded-lg px-5">
                   <Link href="/u">
                     <Users />
                     Все участники
@@ -65,7 +65,7 @@ export default function LeaderboardPage() {
                 <Button
                   asChild
                   variant="outline"
-                  className="h-11 rounded-xl px-5"
+                  className="h-11 rounded-lg px-5"
                 >
                   <Link href="/dashboard">
                     Открыть рабочее пространство
@@ -83,22 +83,13 @@ export default function LeaderboardPage() {
               </div>
             </div>
 
-            <div className="nf-card relative overflow-hidden rounded-2xl bg-card/60 p-5 sm:p-6">
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 nf-nebula opacity-20"
-              />
-              <div
-                aria-hidden
-                className="nf-orbit pointer-events-none absolute -right-16 -top-20 size-56 rounded-full border border-dashed border-foreground/10"
-              />
-
+            <div className="nf-card relative overflow-hidden rounded-xl bg-card p-5 sm:p-6">
               <div className="relative flex items-center justify-between gap-2">
-                <h2 className="flex items-center gap-2 font-display text-base font-semibold tracking-tight text-foreground">
-                  <Trophy className="size-4 text-accent-amber" />
+                <h2 className="flex items-center gap-2 font-display text-base font-medium tracking-tight text-foreground">
+                  <Trophy className="size-4 text-muted-foreground" />
                   Неделя в цифрах
                 </h2>
-                <span className="rounded-full border border-border bg-background/60 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+                <span className="rounded-md border border-border bg-surface-2 px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
                   7 дней
                 </span>
               </div>
@@ -110,7 +101,7 @@ export default function LeaderboardPage() {
                       key={user.username}
                       href={`/u/${user.username}`}
                       aria-label={user.name}
-                      className="rounded-full ring-2 ring-card transition-transform hover:-translate-y-0.5"
+                      className="rounded-lg ring-2 ring-card transition-colors hover:ring-foreground/20"
                     >
                       <UserAvatar user={user} size="sm" />
                     </Link>
@@ -124,7 +115,7 @@ export default function LeaderboardPage() {
                     Лидер недели —{" "}
                     <Link
                       href={`/u/${top[0]?.username ?? ""}`}
-                      className="text-accent-cyan transition-opacity hover:opacity-80"
+                      className="text-muted-foreground transition-opacity hover:opacity-80"
                     >
                       {top[0]?.name}
                     </Link>
@@ -138,13 +129,13 @@ export default function LeaderboardPage() {
                     label: "Очков за неделю",
                     value: weekTotals.score,
                     icon: Sparkles,
-                    tone: "text-accent-cyan",
+                    tone: "text-muted-foreground",
                   },
                   {
                     label: "Коммитов",
                     value: weekTotals.commits,
                     icon: GitCommitHorizontal,
-                    tone: "text-accent-violet",
+                    tone: "text-muted-foreground",
                   },
                   {
                     label: "AI-прогонов",
@@ -164,7 +155,7 @@ export default function LeaderboardPage() {
                       <stat.icon className={`size-3.5 ${stat.tone}`} />
                       {stat.label}
                     </dt>
-                    <dd className="mt-1.5 font-display text-2xl font-semibold tabular-nums text-foreground">
+                    <dd className="mt-1.5 font-display text-2xl font-medium tabular-nums text-foreground">
                       <AnimatedNumber value={stat.value} duration={1000} />
                     </dd>
                   </div>

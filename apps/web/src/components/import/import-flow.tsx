@@ -17,7 +17,7 @@ const icons = {
   frontend: Monitor, backend: Server, data: Database, infra: Boxes,
   mobile: Smartphone, docs: FileText, tests: ShieldCheck,
 };
-const panel = "min-w-0 rounded-2xl border bg-card p-4 sm:p-6";
+const panel = "min-w-0 rounded-xl border bg-card p-4 sm:p-6";
 const buttonWidth = "w-full sm:w-auto";
 
 type Stage = { step: "source" } | { step: "scanning" | "result"; analysis: RepoAnalysis };
@@ -37,7 +37,7 @@ export function ImportFlow() {
   if (stage.step === "scanning") {
     return (
       <section className={panel} role="status">
-        <h2 className="font-semibold">Читаю структуру…</h2>
+        <h2 className="font-medium">Читаю структуру…</h2>
         <ul className="mt-4 space-y-3">
           {stage.analysis.areas.map((area, index) => (
             <li key={area.kind} className="nf-reveal flex items-center gap-2 text-sm motion-reduce:animate-none"
@@ -66,7 +66,7 @@ export function ImportFlow() {
       setStage({ step: reduced ? "result" : "scanning", analysis: analyzeRepo(source) });
     }}>
       <div className="flex flex-wrap items-center gap-2">
-        <label htmlFor="repo" className="font-semibold">Адрес репозитория</label>
+        <label htmlFor="repo" className="font-medium">Адрес репозитория</label>
         {source && <Badge variant="cyan">{providers[source.host]}</Badge>}
       </div>
       <p id="repo-hint" className="mt-1 text-sm text-muted-foreground">
@@ -84,7 +84,7 @@ export function ImportFlow() {
         Примеры:
         {examples.map((example) => (
           <button key={example} type="button" onClick={() => change(example)}
-            className="max-w-full cursor-pointer rounded-full border px-3 py-1.5 wrap-anywhere hover:border-primary hover:text-primary">{example}</button>
+            className="max-w-full cursor-pointer rounded-md border border-border bg-surface-2 px-3 py-1.5 wrap-anywhere text-muted-foreground transition-colors hover:border-foreground/15 hover:text-foreground">{example}</button>
         ))}
       </div>
     </form>
@@ -105,7 +105,7 @@ function Result({ analysis, restart }: { analysis: RepoAnalysis; restart: () => 
     <div className="nf-page-in min-w-0 space-y-5">
       <section>
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="min-w-0 text-lg font-semibold wrap-anywhere">Карта проекта · {plan.project.name}</h2>
+          <h2 className="min-w-0 text-lg font-medium wrap-anywhere">Карта проекта · {plan.project.name}</h2>
           <Button variant="secondary" className={buttonWidth} onClick={restart}>Другой репозиторий</Button>
         </div>
         <p className="mt-2 text-sm text-muted-foreground">{analysis.summary}</p>
@@ -117,7 +117,7 @@ function Result({ analysis, restart }: { analysis: RepoAnalysis; restart: () => 
             const Icon = icons[area.kind];
             return (
               <article key={area.kind} className="nf-work-card flex min-w-0 flex-col gap-3 rounded-xl border bg-card p-4">
-                <h3 className="flex items-center gap-2 font-semibold"><Icon className="size-5 shrink-0 text-primary" />{area.label}</h3>
+                <h3 className="flex items-center gap-2 font-medium"><Icon className="size-5 shrink-0 text-foreground" />{area.label}</h3>
                 <p className="text-sm text-muted-foreground">{area.summary}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {area.modules.map((module) => <Badge key={module}>{module}</Badge>)}
@@ -140,14 +140,14 @@ function BoardPreview({ plan }: { plan: GeneratedPlan }) {
   const count = plan.tasks.length;
   return (
     <section className={panel}>
-      <h2 className="font-semibold">Образ проекта</h2>
+      <h2 className="font-medium">Образ проекта</h2>
       <p className="mt-1 text-sm text-muted-foreground">
         В канбане и графе появятся {count} задач и {plan.edges.length} {plan.edges.length < 5 ? "связи" : "связей"}.
       </p>
       <div className="nf-no-scrollbar my-4 flex gap-2 overflow-x-auto" tabIndex={0}>
         {columns.map((column) => (
-          <div key={column.key} className="min-w-40 flex-1 space-y-2 rounded-xl bg-muted/50 p-2 text-xs">
-            <h3 className="flex items-center gap-2 font-semibold"><span className={`size-2 rounded-full ${column.dotClass}`} />{column.label}</h3>
+          <div key={column.key} className="min-w-40 flex-1 space-y-2 rounded-xl bg-surface-2 p-2 text-xs">
+            <h3 className="flex items-center gap-2 font-medium"><span className={`size-2 rounded-full ${column.dotClass}`} />{column.label}</h3>
             {plan.tasks.filter((task) => task.status === column.key).map((task) => (
               <div key={task.id} className="rounded-lg border bg-card p-2 wrap-anywhere">{task.title}</div>
             ))}
@@ -168,14 +168,14 @@ function ControlPanel() {
   return (
     <section className={panel}>
       <button type="button" role="switch" aria-checked={enabled} onClick={() => setEnabled(!enabled)}
-        className="group flex w-full cursor-pointer items-center justify-between gap-3 text-left font-semibold">
+        className="group flex w-full cursor-pointer items-center justify-between gap-3 text-left font-medium">
         Взять проект под управление
         <span className="w-10 shrink-0 rounded-full bg-muted p-1 ring-1 ring-border group-aria-checked:bg-primary">
           <span className="block size-4 rounded-full bg-foreground group-aria-checked:translate-x-4 group-aria-checked:bg-primary-foreground motion-safe:transition-transform" />
         </span>
       </button>
       {enabled ? (
-        <div className="nf-reveal mt-4 space-y-2 rounded-xl border bg-muted/30 p-3 text-sm">
+        <div className="nf-reveal mt-4 space-y-2 rounded-xl border bg-surface-2 p-3 text-sm">
           <p>Автономность: диспетчеры блокеров, контекста и релиза</p>
           <p>Синхронизация: PR → Проверка, merge → Готово</p>
           <p>Guardrails: не закрывать задачу с открытым блокером</p>

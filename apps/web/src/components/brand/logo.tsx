@@ -13,12 +13,11 @@ function Mark({ compact }: { compact: boolean }) {
   return (
     <span
       className={cn(
-        "relative flex shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground",
+        "relative flex shrink-0 items-center justify-center rounded-lg border border-border bg-surface-2 text-foreground",
         compact ? "size-8" : "size-8",
       )}
     >
-      <span className="absolute inset-0 rounded-lg bg-[radial-gradient(circle_at_30%_18%,currentColor,transparent_58%)] opacity-25" />
-      <span className="absolute inset-0 rounded-lg ring-1 ring-inset ring-primary-foreground/25" />
+      <span className="absolute inset-0 rounded-lg ring-1 ring-inset ring-foreground/[0.06]" />
       <svg
         viewBox="0 0 24 24"
         className="relative size-5"
@@ -58,13 +57,13 @@ export function Logo({
       {!compact && (
         <span
           className={cn(
-            "truncate text-sm font-semibold tracking-tight text-foreground",
+            "truncate text-sm font-medium tracking-tight text-foreground",
             brand && "font-brand tracking-[0.02em] uppercase",
           )}
         >
           {brand ? (
             <span className="nf-wordmark" data-text="NodiFly">
-              Nodi<span className="text-primary">Fly</span>
+              Nodi<span className="text-foreground">Fly</span>
             </span>
           ) : (
             "NodiFly"

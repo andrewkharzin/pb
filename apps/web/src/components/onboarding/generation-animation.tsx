@@ -56,7 +56,7 @@ export function GenerationAnimation({ plan, onComplete }: Props) {
       <div className="order-2 lg:order-1">
         <div className="mb-4 flex items-center justify-between gap-3">
           <p className="inline-flex items-center gap-2 text-sm font-medium text-foreground">
-            <Sparkles className="size-4 text-primary" />
+            <Sparkles className="size-4 text-foreground" />
             AI-диспетчеры собирают проект
           </p>
           <span className="font-mono text-[11px] tabular-nums text-muted-foreground">
@@ -66,7 +66,7 @@ export function GenerationAnimation({ plan, onComplete }: Props) {
 
         <div className="mb-5 h-1.5 overflow-hidden rounded-full bg-muted">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-accent-cyan via-accent-violet to-accent-magenta transition-[width] duration-500 ease-out"
+            className="h-full rounded-full bg-gradient-to-r from-surface-2 via-surface-2 to-surface-hover transition-[width] duration-500 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -81,7 +81,7 @@ export function GenerationAnimation({ plan, onComplete }: Props) {
                 className={cn(
                   "flex items-start gap-3 rounded-xl border px-3 py-2.5 transition-all duration-300",
                   state === "active"
-                    ? "border-primary/30 bg-primary/[0.06]"
+                    ? "border-foreground/20 bg-surface-2"
                     : state === "done"
                       ? "border-transparent bg-transparent"
                       : "border-transparent opacity-45",
@@ -89,11 +89,11 @@ export function GenerationAnimation({ plan, onComplete }: Props) {
               >
                 <span
                   className={cn(
-                    "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border text-[10px]",
+                    "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border text-[10px]",
                     state === "done"
                       ? "border-accent-emerald/40 bg-accent-emerald/15 text-accent-emerald"
                       : state === "active"
-                        ? "border-primary/40 bg-primary/15 text-primary"
+                        ? "border-foreground/20 bg-surface-hover text-foreground"
                         : "border-border text-muted-foreground",
                   )}
                 >
@@ -130,17 +130,16 @@ export function GenerationAnimation({ plan, onComplete }: Props) {
 
       {/* Правая колонка — живая схема проекта */}
       <div className="order-1 lg:order-2">
-        <div className="relative overflow-hidden rounded-2xl border border-border bg-[oklch(0.14_0.02_264)] p-4">
-          <div className="pointer-events-none absolute inset-0 nf-stars opacity-30" />
-          <div className="pointer-events-none absolute inset-0 nf-nebula opacity-20" />
+        <div className="relative overflow-hidden rounded-xl border border-border bg-surface-2 p-4">
+          <div className="pointer-events-none absolute inset-0 nf-blueprint opacity-[0.04]" />
 
           <div className="relative">
             <div className="mb-3 flex items-center justify-between">
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
                 {plan.project.key} · workspace
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-emerald/30 bg-accent-emerald/10 px-2 py-0.5 text-[10px] text-accent-emerald">
-                <span className="size-1.5 animate-pulse rounded-full bg-accent-emerald" />
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-surface-1 px-2 py-0.5 text-[10px] text-foreground/80">
+                <span className="size-1.5 rounded-full bg-accent-emerald" />
                 {plan.domain.label}
               </span>
             </div>
@@ -157,7 +156,7 @@ export function GenerationAnimation({ plan, onComplete }: Props) {
                     className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-1.5"
                   >
                     <div className="mb-1.5 flex items-center gap-1">
-                      <span className="size-1.5 rounded-full bg-primary/70" />
+                      <span className="size-1.5 rounded-full bg-muted-foreground/60" />
                       <span className="truncate text-[8.5px] font-medium text-foreground/70">
                         {stage.label}
                       </span>
@@ -175,7 +174,7 @@ export function GenerationAnimation({ plan, onComplete }: Props) {
                             className={cn(
                               "h-4 rounded-[4px] border transition-all duration-300",
                               visible
-                                ? "border-primary/25 bg-primary/15 opacity-100"
+                                ? "border-foreground/20 bg-surface-hover opacity-100"
                                 : "border-white/[0.04] bg-white/[0.03] opacity-40",
                             )}
                             style={{
@@ -208,7 +207,7 @@ export function GenerationAnimation({ plan, onComplete }: Props) {
                         stroke={
                           edge.relation === "blocks"
                             ? "var(--accent-rose)"
-                            : "var(--accent-cyan)"
+                            : "var(--muted-foreground)"
                         }
                         strokeWidth="1"
                         strokeOpacity="0.5"
@@ -231,9 +230,7 @@ export function GenerationAnimation({ plan, onComplete }: Props) {
                       fill={
                         task.status === "done"
                           ? "var(--accent-emerald)"
-                          : task.status === "in_progress"
-                            ? "var(--accent-amber)"
-                            : "var(--accent-cyan)"
+                          : "var(--muted-foreground)"
                       }
                       className={showTasks ? "nf-node" : undefined}
                       style={{ animationDelay: `${index * 0.12}s` }}
@@ -250,9 +247,9 @@ export function GenerationAnimation({ plan, onComplete }: Props) {
                 <span
                   key={dispatcher.id}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] transition-all duration-300",
+                    "inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[10px] transition-all duration-300",
                     showDispatchers
-                      ? "border-accent-violet/30 bg-accent-violet/10 text-accent-violet opacity-100"
+                      ? "border-border bg-surface-2 text-foreground/80 opacity-100"
                       : "border-white/10 text-muted-foreground/50 opacity-40",
                   )}
                   style={{ transitionDelay: `${index * 70}ms` }}

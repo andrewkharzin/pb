@@ -15,7 +15,7 @@ export function ProjectViewTabs({ className }: { className?: string }) {
   const pathname = usePathname();
   return (
     <div className={cn("flex flex-wrap", className)}>
-      <nav aria-label="Вид проекта" className="inline-flex rounded-xl border border-border bg-card/50 p-1">
+      <nav aria-label="Вид проекта" className="inline-flex rounded-xl border border-border bg-card p-1">
         {views.map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
@@ -28,7 +28,7 @@ export function ProjectViewTabs({ className }: { className?: string }) {
               className={cn(
                 "inline-flex h-8 items-center gap-2 rounded-lg px-3 text-xs",
                 active
-                  ? "bg-primary/10 text-foreground shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_18%,transparent)]"
+                  ? "bg-surface-2 text-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >

@@ -226,7 +226,7 @@ function AppSidebar({
             className="min-w-0"
           />
           {!collapsed && (
-            <span className="rounded-md border border-border bg-muted/40 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
+            <span className="rounded-md border border-border bg-surface-2 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground tabular-nums">
               v0.1
             </span>
           )}
@@ -237,11 +237,11 @@ function AppSidebar({
             <button
               type="button"
               className={cn(
-                "group/project flex w-full items-center gap-2.5 rounded-lg border border-border bg-card/60 px-2 py-2 text-left transition-colors hover:bg-card [&>svg]:shrink-0",
+                "group/project flex w-full items-center gap-2.5 rounded-lg border border-border bg-card px-2 py-2 text-left transition-colors hover:bg-card [&>svg]:shrink-0",
                 collapsed && "justify-center px-0",
               )}
             >
-              <span className="flex size-7 items-center justify-center rounded-md border border-primary/25 bg-primary/10 font-mono text-[10px] font-semibold text-primary">
+              <span className="flex size-7 items-center justify-center rounded-md border border-border bg-surface-2 font-mono text-[10px] font-medium text-foreground">
                 {projectKey}
               </span>
               {!collapsed && (
@@ -268,7 +268,7 @@ function AppSidebar({
               Проект
             </DropdownMenuLabel>
             <DropdownMenuItem>
-              <span className="flex size-5 items-center justify-center rounded border border-primary/25 bg-primary/10 font-mono text-[9px] font-semibold text-primary">
+              <span className="flex size-5 items-center justify-center rounded border border-border bg-surface-2 font-mono text-[9px] font-medium text-foreground">
                 {projectKey}
               </span>
               {projectName}
@@ -299,7 +299,7 @@ function AppSidebar({
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
+          <SidebarGroupLabel className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground/70">
             Рабочее пространство
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -315,13 +315,13 @@ function AppSidebar({
                       className={cn(
                         "h-8 gap-2.5",
                         active &&
-                          "bg-primary/10 text-foreground shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--primary)_18%,transparent)] hover:bg-primary/10",
+                          "bg-surface-2 text-foreground hover:bg-surface-2",
                       )}
                     >
                       <Link href={item.href}>
                         <item.icon
                           className={cn(
-                            active ? "text-primary" : "text-muted-foreground",
+                            active ? "text-foreground" : "text-muted-foreground",
                           )}
                         />
                         <span className="flex-1">{item.label}</span>
@@ -330,11 +330,11 @@ function AppSidebar({
                     {item.badge && (
                       <SidebarMenuBadge
                         className={cn(
-                          "h-4 min-w-4 rounded px-1 text-[9px] font-semibold",
+                          "h-4 min-w-4 rounded px-1 text-[9px] font-medium",
                           item.badge === "AI"
-                            ? "bg-accent-violet/15 text-accent-violet"
+                            ? "bg-surface-2 text-muted-foreground"
                             : item.badge === "new"
-                              ? "bg-primary/15 text-primary lowercase"
+                              ? "bg-surface-2 text-foreground lowercase"
                               : "bg-accent-rose/15 text-accent-rose",
                         )}
                       >
@@ -349,7 +349,7 @@ function AppSidebar({
         </SidebarGroup>
 
         <SidebarGroup>
-          <SidebarGroupLabel className="text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground/70">
+          <SidebarGroupLabel className="text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground/70">
             Продукт
           </SidebarGroupLabel>
           <SidebarGroupContent>
@@ -368,7 +368,7 @@ function AppSidebar({
                         <item.icon
                           className={cn(
                             active
-                              ? "text-primary"
+                              ? "text-foreground"
                               : "text-muted-foreground",
                           )}
                         />
@@ -384,8 +384,8 @@ function AppSidebar({
 
         {!collapsed && (
           <SidebarGroup className="mt-auto">
-            <div className="rounded-lg border border-accent-violet/15 bg-gradient-to-br from-accent-violet/8 to-primary/5 p-3">
-              <div className="flex items-center gap-1.5 text-[11px] font-medium text-accent-violet">
+            <div className="rounded-lg border border-border bg-surface-2 p-3">
+              <div className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
                 <Sparkles className="size-3.5" />
                 Context OS
               </div>
@@ -395,7 +395,7 @@ function AppSidebar({
               </p>
               <Link
                 href="/why"
-                className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-primary hover:text-primary/80"
+                className="mt-2.5 inline-flex items-center gap-1 text-[11px] font-medium text-foreground hover:underline"
               >
                 Смотреть отличия
                 <ArrowRight className="size-3" />
@@ -514,7 +514,7 @@ function WorkspaceHeader({
           onClick={() => {
             window.dispatchEvent(new Event("open-command-menu"));
           }}
-          className="inline-flex h-8 items-center gap-2 rounded-lg border border-border bg-card/50 px-2.5 text-xs text-muted-foreground transition-colors hover:border-border hover:bg-card hover:text-foreground"
+          className="inline-flex h-8 items-center gap-2 rounded-lg border border-border bg-card px-2.5 text-xs text-muted-foreground transition-colors hover:border-border hover:bg-card hover:text-foreground"
         >
           <Search className="size-3.5" />
           <span className="hidden lg:inline">Найти или перейти</span>

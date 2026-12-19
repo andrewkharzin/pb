@@ -19,8 +19,8 @@ const styles = {
     Icon: CheckCircle2,
   },
   info: {
-    wrapper: "border-accent-cyan/25 bg-accent-cyan/10 text-accent-cyan",
-    icon: "text-accent-cyan",
+    wrapper: "border-border bg-surface-2 text-muted-foreground",
+    icon: "text-muted-foreground",
     Icon: Info,
   },
 };
