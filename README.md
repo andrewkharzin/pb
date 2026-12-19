@@ -26,12 +26,22 @@ nodifly/
 ├── docs/
 │   ├── architecture.md
 │   ├── flows.md
-│   └── mcp.md
+│   ├── mcp.md
+│   ├── integration/            # продакшн-подключение Git и AI
+│   │   ├── git-import.md
+│   │   └── ai-agents.md
+│   └── design/                 # дизайн-план и visual refresh
 └── supabase/
     ├── config.toml
+    ├── .env.example           # серверные секреты Edge Functions
     ├── seed.sql
     ├── functions/
-    │   └── mcp/                  # MCP-сервер (Edge Function, только чтение)
+    │   ├── _shared/            # providers (Git), llm (OpenAI-compat), entities, supabase
+    │   ├── mcp/                # MCP-сервер (Edge Function, только чтение)
+    │   ├── git-webhook/        # приём вебхуков GitHub/GitLab/Gitea/Bitbucket
+    │   ├── git-import/         # импорт репозитория в сущности NodiFly
+    │   ├── ai-dispatch/        # прогон диспетчера → agent_actions(proposed)
+    │   └── embed-nodes/        # эмбеддинги узлов для RAG
     └── migrations/
         ├── 20261216000001_extensions.sql
         ├── 20261216000002_core_identity.sql
@@ -44,8 +54,12 @@ nodifly/
         ├── 20261216000009_documents_artifacts.sql
         ├── 20261216000010_portfolio.sql
         ├── 20261216000011_comments_audit.sql
-        └── 20261216000012_security_hardening.sql
+        ├── 20261216000012_security_hardening.sql
+        └── 20261216000013_agents.sql   # agent_configs, agent_actions, materialize_repo
 ```
+
+Продакшн-инструкции: **импорт репозиториев** — `docs/integration/git-import.md`,
+**подключение моделей для агентов и диспетчеров** — `docs/integration/ai-agents.md`.
 
 ## Быстрый старт
 

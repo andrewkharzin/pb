@@ -59,3 +59,17 @@ policy = "per_worker"
 # Authorization header and performs all reads with that JWT, so RLS applies.
 [functions.mcp]
 verify_jwt = false
+
+# Git providers send signed bodies without a Supabase JWT. The handler
+# verifies the provider signature before recording or acting on events.
+[functions.git-webhook]
+verify_jwt = false
+
+[functions.git-import]
+verify_jwt = true
+
+[functions.ai-dispatch]
+verify_jwt = true
+
+[functions.embed-nodes]
+verify_jwt = true
