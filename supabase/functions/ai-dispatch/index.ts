@@ -70,7 +70,7 @@ Deno.serve((req) =>
       return json({ error: "Invalid dispatcher" }, 400);
     const agent = checked(
       await user
-        .from("agent_configs")
+        .schema("ai").from("agent_configs")
         .select("id,scope")
         .eq("project_id", projectId)
         .eq("kind", agentKind)
@@ -85,7 +85,7 @@ Deno.serve((req) =>
       { projectId, kind, model: cfg.model, input: { agentKind, nodeId } },
       async (db, id, usage) => {
         let query = user
-          .from("nodes")
+          .schema("graph").from("nodes")
           .select("id,title,status,content")
           .eq("project_id", projectId);
         if (nodeId) query = query.eq("id", nodeId);
@@ -142,7 +142,7 @@ Deno.serve((req) =>
           state: "proposed",
         }));
         const rows = actions.length
-          ? checked(await db.from("agent_actions").insert(actions).select("id"))
+          ? checked(await db.schema("ai").from("agent_actions").insert(actions).select("id"))
           : [];
         return { actionIds: rows?.map((row) => row.id) ?? [] };
       },

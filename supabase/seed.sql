@@ -62,26 +62,33 @@ values (
 on conflict do nothing;
 
 -- Профиль создаётся триггером handle_new_user; уточняем username/поля
-update public.profiles
+update identity.profiles
 set
   username = 'demo',
   display_name = 'Demo User',
   bio = 'Локальный демо-пользователь NodiFly',
-  portfolio_slug = 'demo'
+  portfolio_slug = 'demo',
+  subdomain = 'demo'
 where id = '11111111-1111-4111-8111-111111111111';
 
--- Организация (владелец автоматически добавляется в org_members триггером)
-insert into public.organizations (id, name, slug, owner_id, plan)
+-- Организация и владелец (org_members — единственный источник истины)
+insert into identity.organizations (id, name, slug, plan)
 values (
   '22222222-2222-4222-8222-222222222222',
   'NodiFly Demo',
   'nodifly-demo',
-  '11111111-1111-4111-8111-111111111111',
   'pro'
 );
 
+insert into identity.org_members (org_id, user_id, role)
+values (
+  '22222222-2222-4222-8222-222222222222',
+  '11111111-1111-4111-8111-111111111111',
+  'owner'
+);
+
 -- Проект
-insert into public.projects (id, org_id, name, key, description, created_by)
+insert into workspace.projects (id, org_id, name, key, description, created_by)
 values (
   '33333333-3333-4333-8333-333333333333',
   '22222222-2222-4222-8222-222222222222',
@@ -92,7 +99,7 @@ values (
 );
 
 -- Доска
-insert into public.boards (id, project_id, name, view_type, is_default)
+insert into workspace.boards (id, project_id, name, view_type, is_default)
 values (
   '44444444-4444-4444-8444-444444444444',
   '33333333-3333-4333-8333-333333333333',
@@ -102,7 +109,7 @@ values (
 );
 
 -- Колонки
-insert into public.columns (id, board_id, name, status_key, position, wip_limit)
+insert into workspace.columns (id, board_id, name, status_key, position, wip_limit)
 values
   ('55555555-5555-4555-8555-555555555501', '44444444-4444-4444-8444-444444444444', 'Бэклог', 'backlog', 1000, null),
   ('55555555-5555-4555-8555-555555555502', '44444444-4444-4444-8444-444444444444', 'К выполнению', 'todo', 2000, null),
@@ -112,7 +119,7 @@ values
 
 -- Узлы графа: номера NF-1..NF-6 назначаются триггером assign_node_number.
 -- Вставляем по одному, чтобы дочерние узлы видели родителя в validate_node.
-insert into public.nodes (
+insert into graph.nodes (
   id, project_id, type, parent_id, title, content, column_id, position, priority, created_by
 )
 values (
@@ -128,7 +135,7 @@ values (
   '11111111-1111-4111-8111-111111111111'
 );
 
-insert into public.nodes (
+insert into graph.nodes (
   id, project_id, type, parent_id, title, content, column_id, position, priority, created_by
 )
 values (
@@ -144,7 +151,7 @@ values (
   '11111111-1111-4111-8111-111111111111'
 );
 
-insert into public.nodes (
+insert into graph.nodes (
   id, project_id, type, parent_id, title, content, column_id, position, priority, created_by
 )
 values (
@@ -160,7 +167,7 @@ values (
   '11111111-1111-4111-8111-111111111111'
 );
 
-insert into public.nodes (
+insert into graph.nodes (
   id, project_id, type, parent_id, title, content, column_id, position, priority, created_by
 )
 values (
@@ -176,7 +183,7 @@ values (
   '11111111-1111-4111-8111-111111111111'
 );
 
-insert into public.nodes (
+insert into graph.nodes (
   id, project_id, type, parent_id, title, content, column_id, position, priority, created_by
 )
 values (
@@ -192,7 +199,7 @@ values (
   '11111111-1111-4111-8111-111111111111'
 );
 
-insert into public.nodes (
+insert into graph.nodes (
   id, project_id, type, parent_id, title, content, column_id, position, priority, created_by
 )
 values (
@@ -208,7 +215,7 @@ values (
   '11111111-1111-4111-8111-111111111111'
 );
 
-insert into public.nodes (
+insert into graph.nodes (
   id, project_id, type, parent_id, title, content, column_id, position, priority, created_by
 )
 values (
@@ -225,7 +232,7 @@ values (
 );
 
 -- Связи графа
-insert into public.edges (source_id, target_id, relation)
+insert into graph.edges (source_id, target_id, relation)
 values
   (
     'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaa06',

@@ -17,7 +17,7 @@
 | release | Изменения для релиза | generate_changelog |
 
 ```sql
-insert into public.agent_configs(project_id,kind,name,scope,autonomy)
+insert into ai.agent_configs(project_id,kind,name,scope,autonomy)
 values ($1,'blockers','Зависимости','Проверить API перед выпуском',30)
 on conflict (project_id,kind) do update set enabled=true;
 ```
@@ -25,8 +25,8 @@ on conflict (project_id,kind) do update set enabled=true;
 Функция использует серверную модель, `enabled` и `scope`. Уровень `autonomy` не разрешает автоматическую запись. Для версий организационных инструкций храните шаблоны в `prompt_templates`. Пример выбора в расширении диспетчера через JWT и RLS:
 
 ```sql
-select t.template,t.variables from public.prompt_templates t
-join public.projects p on p.org_id=t.org_id
+select t.template,t.variables from ai.prompt_templates t
+join workspace.projects p on p.org_id=t.org_id
 where p.id=$1 and t.name='blockers-v1' and t.kind='suggest_blockers';
 ```
 
@@ -103,7 +103,7 @@ curl -fsS "$SUPABASE_URL/functions/v1/ai-dispatch" -H "Authorization: Bearer $JW
 `ai-dispatch` сохраняет только `agent_actions(state='proposed')`. Участник с правом записи видит текст и подтверждает конкретное действие через JWT:
 
 ```sql
-update public.agent_actions set state='approved',decided_by=auth.uid(),decided_at=now()
+update ai.agent_actions set state='approved',decided_by=auth.uid(),decided_at=now()
 where id=$1 and project_id=$2 and state='proposed' returning id;
 ```
 
@@ -115,7 +115,7 @@ where id=$1 and project_id=$2 and state='proposed' returning id;
 
 ```sql
 select model,status,count(*),sum(cost_usd),avg(finished_at-started_at)
-from public.ai_runs where project_id=$1 and started_at>now()-interval '1 day'
+from ai.ai_runs where project_id=$1 and started_at>now()-interval '1 day'
 group by model,status;
 ```
 

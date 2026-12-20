@@ -15,9 +15,9 @@
 
 ```sql
 with project as (
-  insert into public.projects(org_id,key,name) values ($1,'NF','API') returning id
+  insert into workspace.projects(org_id,key,name) values ($1,'NF','API') returning id
 )
-insert into public.integrations(project_id,provider,repo_owner,repo_name,repo_url,
+insert into git.integrations(project_id,provider,repo_owner,repo_name,repo_url,
                                 access_token_secret_id,webhook_secret_id)
 select id,'github','acme','api','https://github.com/acme/api',$2,$3 from project
 returning id,project_id;

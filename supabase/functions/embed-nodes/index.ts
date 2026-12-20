@@ -25,7 +25,7 @@ Deno.serve((req) =>
         const nodes =
           checked(
             await user
-              .from("nodes")
+              .schema("graph").from("nodes")
               .select("id,title,content,updated_at")
               .eq("project_id", projectId)
               .is("embedding", null)
@@ -45,7 +45,7 @@ Deno.serve((req) =>
           const results = await Promise.all(
             batch.map((n, j) =>
               db
-                .from("nodes")
+                .schema("graph").from("nodes")
                 .update({ embedding: JSON.stringify(vectors[j]) })
                 .eq("project_id", projectId)
                 .eq("id", n.id)

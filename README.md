@@ -27,13 +27,14 @@ nodifly/
 │   ├── architecture.md
 │   ├── flows.md
 │   ├── mcp.md
-│   ├── integration/            # продакшн-подключение Git и AI
+│   ├── integration/            # продакшн-подключение Git, AI и OAuth
 │   │   ├── git-import.md
-│   │   └── ai-agents.md
+│   │   ├── ai-agents.md
+│   │   └── auth-oauth.md
 │   └── design/                 # дизайн-план и visual refresh
 └── supabase/
     ├── config.toml
-    ├── .env.example           # серверные секреты Edge Functions
+    ├── .env.example           # серверные секреты Edge Functions и OAuth (supabase/.env.local)
     ├── seed.sql
     ├── functions/
     │   ├── _shared/            # providers (Git), llm (OpenAI-compat), entities, supabase

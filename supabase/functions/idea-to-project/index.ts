@@ -186,7 +186,7 @@ Deno.serve((req) =>
     let orgId: string | undefined;
     if (!projectId) {
       const orgs = checked(
-        await user.from("org_members").select("org_id").eq("user_id", actor.id)
+        await user.schema("identity").from("org_members").select("org_id").eq("user_id", actor.id)
           .in("role", ["owner", "admin", "member"]).limit(2),
       )!;
       if (orgs.length !== 1) return json({ error: "Specify projectId" }, 409);
@@ -223,7 +223,7 @@ Deno.serve((req) =>
       }
       const project = prepared.plan.project;
       if (projectKey) project.key = projectKey;
-      const inserted = await user.from("projects").insert({
+      const inserted = await user.schema("workspace").from("projects").insert({
         ...project,
         org_id: orgId,
         created_by: actor.id,

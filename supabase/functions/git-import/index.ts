@@ -17,7 +17,7 @@ Deno.serve((req) =>
     if (!integrationId && !repoUrl)
       return json({ error: "Missing repository" }, 400);
     let q = user
-      .from("integrations")
+      .schema("git").from("integrations")
       .select("id,project_id,provider,repo_owner,repo_name")
       .eq("sync_enabled", true);
     q = integrationId ? q.eq("id", integrationId) : q.eq("repo_url", repoUrl);
@@ -53,7 +53,7 @@ Deno.serve((req) =>
         const counts = await materializeRepo(db, { projectId, plan });
         checked(
           await db
-            .from("integrations")
+            .schema("git").from("integrations")
             .update({
               default_branch: snapshot.defaultBranch,
               last_synced_at: new Date().toISOString(),

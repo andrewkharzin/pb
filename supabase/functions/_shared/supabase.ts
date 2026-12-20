@@ -75,7 +75,7 @@ export async function run(
   const db = adminClient();
   const { id } = checked(
     await db
-      .from("ai_runs")
+      .schema("ai").from("ai_runs")
       .insert({
         project_id: projectId,
         kind,
@@ -92,7 +92,7 @@ export async function run(
   async function finish(status: string, output: object, error?: string) {
     checked(
       await db
-        .from("ai_runs")
+        .schema("ai").from("ai_runs")
         .update({
           status,
           output,

@@ -128,7 +128,7 @@ Deno.serve((req) =>
           repoUrl.length > 2048
         : !uuid(integrationId) || repoUrl !== undefined)
     ) return json({ error: "Invalid input" }, 400);
-    const q = user.from("integrations").select(
+    const q = user.schema("git").from("integrations").select(
       "id,provider,repo_owner,repo_name",
     ).eq("project_id", projectId).eq("sync_enabled", true);
     const rows = checked(
@@ -179,7 +179,7 @@ Deno.serve((req) =>
       // Каждая проверка сохраняет отдельный снимок; задачи общие для повторных наблюдений.
       if (findings.length) {
         const nodes = checked(
-          await db.from("nodes").select("id,metadata").eq(
+          await db.schema("graph").from("nodes").select("id,metadata").eq(
             "project_id",
             projectId,
           ).in("metadata->>importKey", findings.map((f) => key(f.kind))),
@@ -196,11 +196,11 @@ Deno.serve((req) =>
             evidence: { ...f.evidence, integrationId: row.id },
           };
         });
-        checked(await db.from("analysis_findings").insert(records));
+        checked(await db.schema("ai").from("analysis_findings").insert(records));
       }
       if (dependencies.length) {
         checked(
-          await db.from("dependency_entries").insert(
+          await db.schema("ai").from("dependency_entries").insert(
             dependencies.map((d) => ({
               ...d,
               project_id: projectId,

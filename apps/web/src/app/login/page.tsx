@@ -24,10 +24,14 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
       ? "Аккаунт создан. Если включено подтверждение email — проверьте почту и войдите."
       : undefined;
 
+  const errorCode = first(params.error);
+
   const error =
-    first(params.error) === "auth"
+    errorCode === "auth"
       ? "Ссылка подтверждения недействительна или устарела. Запросите новую или войдите заново."
-      : undefined;
+      : errorCode === "oauth"
+        ? "Не удалось войти через провайдера. Попробуйте ещё раз или войдите по email."
+        : undefined;
 
   return (
     <AuthShell

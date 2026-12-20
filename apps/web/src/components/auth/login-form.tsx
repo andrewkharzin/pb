@@ -8,6 +8,7 @@ import { initialAuthState } from "@/lib/auth/types";
 import { cn } from "@/lib/utils";
 import { AuthAlert } from "./auth-alert";
 import { Field, inputClassName } from "./field";
+import { OAuthButtons } from "./oauth-buttons";
 import { PasswordInput } from "./password-input";
 import { SubmitButton } from "./submit-button";
 
@@ -32,6 +33,8 @@ export function LoginForm({ notice, error, next }: LoginFormProps) {
       {state.status === "error" && state.message && (
         <AuthAlert variant="error">{state.message}</AuthAlert>
       )}
+
+      <OAuthButtons next={next} />
 
       <Field label="Email" htmlFor="email" error={emailError}>
         <div className="relative">

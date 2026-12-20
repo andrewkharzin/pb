@@ -42,6 +42,7 @@ export default async function AppLayout({
     if (!user) redirect("/login");
 
     const { data: profile } = await supabase
+      .schema("identity")
       .from("profiles")
       .select("username, display_name")
       .eq("id", user.id)

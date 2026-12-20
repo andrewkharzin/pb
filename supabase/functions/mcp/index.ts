@@ -121,7 +121,7 @@ function bearer(req: Request): string | null {
 
 async function resolveProjectId(supabase: SupabaseClient, arg?: unknown): Promise<string> {
   if (typeof arg === "string" && arg.length) return arg;
-  const { data, error } = await supabase.from("projects").select("id").is("deleted_at", null).limit(2);
+  const { data, error } = await supabase.schema("workspace").from("projects").select("id").is("deleted_at", null).limit(2);
   if (error) throw new Error(error.message);
   if (!data || data.length === 0) throw new Error("Нет доступных проектов.");
   if (data.length > 1) throw new Error("Несколько проектов — укажите projectId (см. list_projects).");
@@ -135,7 +135,7 @@ async function callTool(supabase: SupabaseClient, name: string, args: Json): Pro
   switch (name) {
     case "list_projects": {
       const { data, error } = await supabase
-        .from("projects")
+        .schema("workspace").from("projects")
         .select("id, key, name, description")
         .is("deleted_at", null)
         .order("created_at", { ascending: true });
@@ -146,7 +146,7 @@ async function callTool(supabase: SupabaseClient, name: string, args: Json): Pro
     case "project_summary": {
       const projectId = await resolveProjectId(supabase, args.projectId);
       const { data: tasks, error } = await supabase
-        .from("nodes")
+        .schema("graph").from("nodes")
         .select("id, status")
         .eq("project_id", projectId)
         .in("type", TASK_TYPES)
@@ -160,13 +160,13 @@ async function callTool(supabase: SupabaseClient, name: string, args: Json): Pro
       }
 
       const { data: blocked } = await supabase
-        .from("edges")
+        .schema("graph").from("edges")
         .select("target_id, nodes!edges_target_id_fkey(status)")
         .eq("relation", "blocks")
         .not("nodes.status", "eq", "done");
 
       const { data: runs } = await supabase
-        .from("ai_runs")
+        .schema("ai").from("ai_runs")
         .select("kind, model, status, started_at")
         .eq("project_id", projectId)
         .order("started_at", { ascending: false })
@@ -185,7 +185,7 @@ async function callTool(supabase: SupabaseClient, name: string, args: Json): Pro
       const projectId = await resolveProjectId(supabase, args.projectId);
       const limit = Math.min(200, Math.max(1, Number(args.limit) || 50));
       let query = supabase
-        .from("nodes")
+        .schema("graph").from("nodes")
         .select("id, number, type, title, status, priority, metadata")
         .eq("project_id", projectId)
         .in("type", TASK_TYPES)
@@ -204,7 +204,7 @@ async function callTool(supabase: SupabaseClient, name: string, args: Json): Pro
       if (!match) throw new Error("Ожидается ключ вида NF-24.");
       const [, projectKey, number] = match;
       const { data, error } = await supabase
-        .from("nodes")
+        .schema("graph").from("nodes")
         .select("id, number, type, title, content, status, priority, created_at, updated_at, projects!inner(key)")
         .eq("projects.key", projectKey)
         .eq("number", Number(number))
@@ -215,7 +215,7 @@ async function callTool(supabase: SupabaseClient, name: string, args: Json): Pro
 
       const { data: blockers } = await supabase.rpc("get_node_blockers", { p_node_id: data.id });
       const { data: edges } = await supabase
-        .from("edges")
+        .schema("graph").from("edges")
         .select("relation, source_id, target_id")
         .or(`source_id.eq.${data.id},target_id.eq.${data.id}`);
       return { found: true, task: data, blockers: blockers ?? [], edges: edges ?? [] };
@@ -239,7 +239,7 @@ async function callTool(supabase: SupabaseClient, name: string, args: Json): Pro
     case "list_blocked": {
       const projectId = await resolveProjectId(supabase, args.projectId);
       const { data: edges, error } = await supabase
-        .from("edges")
+        .schema("graph").from("edges")
         .select("source_id, target_id, source:nodes!edges_source_id_fkey(number, title, status, project_id, projects!inner(key)), target:nodes!edges_target_id_fkey(number, title, status, project_id, projects!inner(key))")
         .eq("relation", "blocks");
       if (error) throw new Error(error.message);

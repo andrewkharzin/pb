@@ -20,10 +20,13 @@ export default async function RegisterPage({
   searchParams,
 }: RegisterPageProps) {
   const params = await searchParams;
+  const errorCode = first(params.error);
   const error =
-    first(params.error) === "auth"
+    errorCode === "auth"
       ? "Ссылка подтверждения недействительна или устарела."
-      : undefined;
+      : errorCode === "oauth"
+        ? "Не удалось войти через провайдера. Попробуйте ещё раз или зарегистрируйтесь по email."
+        : undefined;
 
   return (
     <AuthShell

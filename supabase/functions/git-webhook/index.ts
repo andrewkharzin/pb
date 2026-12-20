@@ -94,7 +94,7 @@ Deno.serve((req) =>
     const split = path.lastIndexOf("/");
     const db = adminClient();
     let q = db
-      .from("integrations")
+      .schema("git").from("integrations")
       .select("id,project_id,projects(key)")
       .eq("provider", provider)
       .eq("repo_owner", path.slice(0, split))
@@ -114,7 +114,7 @@ Deno.serve((req) =>
     )
       return json({ error: "Invalid signature" }, 401);
     const { error } = await db
-      .from("git_webhook_deliveries")
+      .schema("git").from("git_webhook_deliveries")
       .insert({
         integration_id: integration.id,
         provider,
@@ -128,7 +128,7 @@ Deno.serve((req) =>
     async function finish(status: string) {
       checked(
         await db
-          .from("git_webhook_deliveries")
+          .schema("git").from("git_webhook_deliveries")
           .update({ status, processed_at: new Date().toISOString() })
           .eq("provider", provider)
           .eq("delivery_id", deliveryId),
@@ -149,7 +149,7 @@ Deno.serve((req) =>
       const nodes = numbers.length
         ? checked(
             await db
-              .from("nodes")
+              .schema("graph").from("nodes")
               .select("id,number")
               .eq("project_id", integration.project_id)
               .in("number", numbers),
@@ -171,7 +171,7 @@ Deno.serve((req) =>
       if (links.size)
         checked(
           await db
-            .from("git_links")
+            .schema("git").from("git_links")
             .upsert([...links.values()], {
               onConflict: "integration_id,external_type,external_id,node_id",
             }),

@@ -3,7 +3,7 @@ project_id = "projectbrain"
 [api]
 enabled = true
 port = 54321
-schemas = ["public", "graphql_public"]
+schemas = ["public", "graphql_public", "identity", "workspace", "graph", "collab", "ai", "git", "portfolio", "audit", "billing"]
 extra_search_path = ["public", "extensions"]
 max_rows = 1000
 
@@ -42,6 +42,19 @@ minimum_password_length = 6
 enable_signup = true
 double_confirm_changes = true
 enable_confirmations = false
+
+# OAuth-провайдеры. Секреты — через env (supabase/.env.local), cli их подставит.
+# Redirect URL: http://127.0.0.1:54321/auth/v1/callback
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET)"
+skip_nonce_check = false
+
+[auth.external.github]
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GITHUB_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GITHUB_CLIENT_SECRET)"
 
 [realtime]
 enabled = true
