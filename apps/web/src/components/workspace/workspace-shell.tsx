@@ -17,6 +17,7 @@ import {
   Map as MapIcon,
   Network,
   PanelLeftIcon,
+  Radio,
   Rocket,
   Search,
   Sparkles,
@@ -111,6 +112,13 @@ const primaryNav = [
     label: "Карта проекта",
     hint: "Атлас и симулятор удара",
     icon: MapIcon,
+    badge: "new",
+  },
+  {
+    href: "/pulse",
+    label: "Пульс",
+    hint: "Нити, решения, круги",
+    icon: Radio,
     badge: "new",
   },
   {

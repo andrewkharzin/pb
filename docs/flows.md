@@ -56,6 +56,10 @@ git # Проектирование потоков (без применения �
 - Политики на `realtime.messages` должны разрешать чтение/запись только участникам организации проекта (через `private.is_org_member` / `has_project_access`).
 - TODO: SQL-миграция с триггерами и политиками `realtime.messages` — отдельный этап.
 
+### Пульс как транспорт
+
+Коммуникационный слой «Пульс» (`docs/design/project-pulse.md`) уже реализован таблицами `collab.*`: нити на любой сущности, решения с резонансом, круги, эстафеты и присутствие. Realtime Broadcast для него использует тот же канал `project:<project_id>`: триггеры на `collab.messages`, `collab.decisions`, `collab.huddles`, `collab.presence` и `collab.handoffs` публикуют изменения после проверки RLS-доступа.
+
 ## 5. Безопасность и секреты
 
 - Edge Functions работают от `service_role` только для служебных операций (запись `ai_runs`, вебхуков, генераций).

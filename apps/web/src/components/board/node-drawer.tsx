@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { MessagesSquare, X } from "lucide-react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { getOpenBlockers, priorityMeta, relationLabels, statusLabels, type DemoEdge, type DemoNode } from "@/lib/demo/data";
@@ -27,11 +28,12 @@ export function NodeDrawer({ node, nodes, subtasks, edges, findings, add, onAdd,
   const links = edges.filter(e => e.sourceId === node.id || e.targetId === node.id);
   const label = (id: string) => nodes.find(t => t.id === id)?.key ?? id;
   const doc = node.content ?? node.summary;
+  const pulseType = node.type === "doc" ? "doc" : node.type === "commit" || node.type === "merge_request" ? "commit" : "task";
   return <dialog ref={dialog} aria-labelledby="node-title" onCancel={onClose}
     onClick={e => { if (e.target === e.currentTarget) onClose(); }}
     className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-xl bg-card p-0 text-foreground backdrop:bg-foreground/25">
     <section className="min-h-full space-y-4 border-l border-border p-5 text-sm wrap-anywhere">
-      <div className="flex items-center justify-between"><Badge>{node.key}</Badge><Button variant="secondary" onClick={onClose} aria-label="Закрыть"><X /></Button></div>
+      <div className="flex flex-wrap items-center justify-between gap-2"><Badge>{node.key}</Badge><div className="flex items-center gap-2"><Button asChild variant="secondary" size="sm"><Link href={`/pulse?anchor=${pulseType}:${node.id}`}><MessagesSquare className="size-3.5" />Обсудить в Пульсе</Link></Button><Button variant="secondary" onClick={onClose} aria-label="Закрыть"><X /></Button></div></div>
       <h2 id="node-title" className="text-xl font-medium tracking-tight">{node.title}</h2>
       <div role="group" aria-label="Разделы задачи" className="flex flex-wrap gap-1">
         {tabs.map((text, i) => <button key={text} aria-pressed={tab === i} onClick={() => select(i)} className="rounded-lg border border-border px-2 py-2 text-xs aria-pressed:bg-surface-2 aria-pressed:text-accent-ink">{text}</button>)}

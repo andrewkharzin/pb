@@ -10,6 +10,7 @@ import {
   Crosshair,
   Flame,
   MapPin,
+  MessagesSquare,
   Network,
   Plus,
   Radar,
@@ -20,6 +21,7 @@ import {
   Waypoints,
   X,
 } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -1058,6 +1060,12 @@ export function ProjectMap({ map, embedded = false }: ProjectMapProps) {
                   </Button>
                 )}
               </div>
+              <Button asChild variant="outline" className="mt-2 w-full">
+                <Link href={`/pulse?anchor=map:${selected.id}`}>
+                  <MessagesSquare className="size-3.5" />
+                  Обсудить в Пульсе
+                </Link>
+              </Button>
 
               {selectedEdges.length > 0 && (
                 <div className="mt-4">

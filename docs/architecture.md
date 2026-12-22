@@ -7,7 +7,7 @@
 | `identity` | пользователи и tenant-доступ | `profiles`, `organizations`, `org_members`, `subdomains` |
 | `workspace` | проекты и доски | `projects`, `boards`, `columns` |
 | `graph` | граф задач | `nodes`, `edges` |
-| `collab` | обсуждения и документы | `comments`, `comment_mentions`, `document_revisions`, `artifacts` |
+| `collab` | обсуждения, документы и пульс | `comments`, `comment_mentions`, `document_revisions`, `artifacts`, `project_members`, `invitations`, `threads`, `messages`, `message_reactions`, `decisions`, `huddles`, `huddle_participants`, `presence`, `handoffs` |
 | `ai` | AI и анализ | `ai_runs`, `prompt_templates`, `agent_configs`, `agent_actions`, `analysis_findings`, `dependency_entries` |
 | `git` | Git-интеграции | `integrations`, `git_links`, `git_webhook_deliveries` |
 | `portfolio` | публичное портфолио | `portfolio_pages`, `portfolio_blocks` |
@@ -179,6 +179,19 @@ ai_runs 1─N nodes / document_revisions / artifacts / comments (ai_run_id)
 - **Экскурсия** проводит по маршрутам и главному выводу; `/map` показывает карту проекта, а без импорта — демо-карту NodiFly (`demoProjectMap`).
 
 Подробности — `docs/design/project-map.md`.
+
+## Пульс проекта
+
+`/pulse` — коммуникационная ткань поверх графа (`collab.project_members`, `invitations`, `threads`, `messages`, `message_reactions`, `decisions`, `huddles`, `huddle_participants`, `presence`, `handoffs`):
+
+- **Нити** привязаны к любой сущности (`anchor_type:anchor_id`: проект, задача, узел карты, инсайт, маршрут, файл, коммит, документ) и открываются deep-link `/pulse?anchor=...`.
+- **Резонанс решений**: активное решение на сущности автоматически показывается на связанных сущностях по связям графа с причиной связи.
+- **Круги** — временное голосование на сущности; при перевесе «за» круг фиксирует решение и системный протокол.
+- **Эстафеты** передают контекст коллеге со статусами `pending/accepted/declined/done`.
+- **Роли и права**: `owner/admin/architect/builder/reviewer/observer` + специальные права `invite/manage_roles/resolve_decisions/call_huddle/handoff/moderate`; приглашения по токену `/pulse?invite=...`.
+- RLS использует `private.pulse_role`, `private.pulse_can`, `private.pulse_can_write`, `private.pulse_can_read`; RPC приглашений — `create_project_invite`, `project_invite_by_token`, `accept_project_invite`.
+
+Подробности — `docs/design/project-pulse.md`.
 
 ## Проектирование потоков
 
