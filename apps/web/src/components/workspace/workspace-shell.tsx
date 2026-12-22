@@ -14,6 +14,7 @@ import {
   LogIn,
   LogOut,
   ChartGantt,
+  Map as MapIcon,
   Network,
   PanelLeftIcon,
   Rocket,
@@ -104,6 +105,13 @@ const primaryNav = [
     label: "Граф",
     hint: "Контекст и связи",
     icon: Network,
+  },
+  {
+    href: "/map",
+    label: "Карта проекта",
+    hint: "Атлас и симулятор удара",
+    icon: MapIcon,
+    badge: "new",
   },
   {
     href: "/timeline",

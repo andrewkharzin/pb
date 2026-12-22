@@ -31,7 +31,8 @@ nodifly/
 │   │   ├── git-import.md
 │   │   ├── ai-agents.md
 │   │   └── auth-oauth.md
-│   └── design/                 # дизайн-план и visual refresh
+│   └── design/                 # дизайн-план, карта проекта и visual refresh
+│       └── project-map.md
 └── supabase/
     ├── config.toml
     ├── .env.example           # серверные секреты Edge Functions и OAuth (supabase/.env.local)

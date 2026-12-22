@@ -1,6 +1,6 @@
 "use client";
 
-import { ChartGantt, Columns3, Network } from "lucide-react";
+import { ChartGantt, Columns3, Map as MapIcon, Network } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 const views = [
   { href: "/board", label: "Доска", icon: Columns3 },
   { href: "/graph", label: "Граф", icon: Network },
+  { href: "/map", label: "Карта", icon: MapIcon },
   { href: "/timeline", label: "Таймлайн", icon: ChartGantt },
 ];
 

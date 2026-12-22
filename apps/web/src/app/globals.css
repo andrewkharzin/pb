@@ -281,6 +281,40 @@ body {
   animation: graph-dash 1.4s linear infinite;
 }
 
+/* ---------- Карта проекта: инженерная сетка и живые связи ---------- */
+.nf-map-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklab, var(--foreground) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--foreground) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+}
+
+.nf-map-edge-flow {
+  animation: graph-dash 1.1s linear infinite;
+}
+
+@keyframes nf-map-ripple {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.nf-map-ripple {
+  animation: nf-map-ripple 1.8s ease-in-out infinite;
+}
+
 /* ============================================================
    Landing — "ink graph" (monochrome nodes, no nebula)
    ============================================================ */
@@ -557,6 +591,8 @@ body {
   .nf-eyebrow::before { box-shadow: none; }
   .auth-grid,
   .graph-edge-flow line,
+  .nf-map-edge-flow,
+  .nf-map-ripple,
   .nf-node,
   .nf-link {
     animation: none;

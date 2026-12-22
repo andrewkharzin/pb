@@ -169,6 +169,17 @@ ai_runs 1─N nodes / document_revisions / artifacts / comments (ai_run_id)
 - Интеграции: `git.integrations` хранит `org_id`, токены — только `*_secret_id` из Supabase Vault.
 - `audit_log`: `org_id` обязателен, `project_id`/`actor_id` — опциональны; клиенты только читают, запись через `service_role`/триггеры.
 
+## Карта проекта после импорта репозитория
+
+Импорт репозитория (`lib/repo/analyze.ts` → `lib/project/blueprint.ts`) строит `ProjectMap` и кладёт её в `plan.inspection.map`:
+
+- **Районы** — области проекта (фронтенд, бэкенд, данные, инфраструктура, тесты, документация), **узлы** — модули, сервисы, хранилища, тесты и точки входа, **связи** — `calls/reads/tests/deploys/documents/depends`.
+- **Симулятор удара** (`blastRadius`) обратным обходом находит зависимые модули, задетые маршруты и щиты-тесты, считает радиус риска 0–100 и советы.
+- **Инсайты** (`analyzeProjectMap`) вычисляют узкие места, хрупкие мосты, горячие точки, щиты и острова без LLM; любой инсайт добавляется в канбан как задача.
+- **Экскурсия** проводит по маршрутам и главному выводу; `/map` показывает карту проекта, а без импорта — демо-карту NodiFly (`demoProjectMap`).
+
+Подробности — `docs/design/project-map.md`.
+
 ## Проектирование потоков
 
 Сценарии интеграций, AI-диспетчера, Portfolio Forge и Realtime Broadcast описаны в `docs/flows.md` (пока без SQL-реализации Realtime/pgflow).

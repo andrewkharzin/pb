@@ -44,7 +44,7 @@ export type Dispatcher = {
 
 export type GeneratedPlan = {
   version: 1 | 2;
-  inspection?: Pick<import("@/lib/project/blueprint").Blueprint, "source" | "findings" | "dependencies" | "reality">;
+  inspection?: Pick<import("@/lib/project/blueprint").Blueprint, "source" | "findings" | "dependencies" | "reality" | "map">;
   idea: string;
   createdAt: number;
   domain: { id: string; label: string; blurb: string };

@@ -3,6 +3,7 @@ import { generatePlan, generatePlanFromRepo, type Dispatcher, type GeneratedPlan
 import { repoProfile, type RepoAnalysis } from "@/lib/repo/analyze";
 import { audit, type ProjectFile } from "./audit";
 import { dependencies } from "./dependencies";
+import { buildProjectMap, type ProjectMap } from "./map";
 
 export type Reality = "works" | "broken" | "debt" | "unknown";
 export type FindingKind = "vulnerability" | "debt" | "weak_dependency" | "dead_code" | "missing_test" | "outdated_dep" | "insecure_config";
@@ -19,6 +20,8 @@ export type Blueprint = {
   source: "idea" | "repo" | "service"; project: { name: string; key: string; description: string };
   tasks: DemoNode[]; edges: DemoEdge[]; findings: Finding[]; dependencies: Dependency[];
   dispatchers: Dispatcher[]; reality: Record<string, Reality>;
+  /** Карта проекта: строится после импорта репозитория. */
+  map?: ProjectMap;
 };
 
 function assemble({ project, tasks, edges, dispatchers }: GeneratedPlan, source: Blueprint["source"]): Blueprint {
@@ -33,6 +36,7 @@ export function fromIdea(idea: string, plan = generatePlan(idea)) {
 export function fromRepo(analysis: RepoAnalysis & { files?: ProjectFile[] }, plan = generatePlanFromRepo(repoProfile(analysis.source, analysis))) {
   const result = assemble(plan, "repo");
   const files = analysis.files ?? [];
+  result.map = buildProjectMap(analysis);
   result.dependencies = dependencies(files);
   result.findings = audit(files, result.dependencies, files.some(f => /(?:package-lock.json|yarn.lock|pnpm-lock.yaml|go.sum|\.lock)$/.test(f.path)));
   for (const t of result.tasks) {
@@ -48,8 +52,8 @@ export function fromRepo(analysis: RepoAnalysis & { files?: ProjectFile[] }, pla
   return result;
 }
 
-export function withInspection(plan: GeneratedPlan, { source, findings, dependencies, reality }: Blueprint): GeneratedPlan {
-  return { ...plan, inspection: { source, findings, dependencies, reality } };
+export function withInspection(plan: GeneratedPlan, { source, findings, dependencies, reality, map }: Blueprint): GeneratedPlan {
+  return { ...plan, inspection: { source, findings, dependencies, reality, map } };
 }
 
 export function subtaskTree(tasks: DemoNode[]) {

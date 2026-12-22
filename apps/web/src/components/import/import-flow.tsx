@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Boxes, Check, Database, FileText, Monitor, Server, ShieldCheck, Smartphone } from "lucide-react";
+import { Boxes, Check, Database, FileText, Map as MapIcon, Monitor, Server, ShieldCheck, Smartphone } from "lucide-react";
 import { openDeployGate } from "@/components/onboarding/deploy-gate";
+import { ProjectMap } from "@/components/map/project-map";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -12,7 +13,7 @@ import { useOnboarding } from "@/lib/onboarding/store";
 import { fromRepo, withInspection } from "@/lib/project/blueprint";
 import { analyzeRepo, parseRepoUrl, repoProfile, type RepoAnalysis } from "@/lib/repo/analyze";
 
-const examples = ["github.com/vercel/next.js", "gitlab.com/gitlab-org/gitlab", "acme/api"];
+const examples = ["nodifly/nodifly", "github.com/vercel/next.js", "gitlab.com/gitlab-org/gitlab", "acme/api"];
 const providers = { github: "GitHub", gitlab: "GitLab", gitea: "Gitea", unknown: "Git" };
 const icons = {
   frontend: Monitor, backend: Server, data: Database, infra: Boxes,
@@ -38,7 +39,7 @@ export function ImportFlow() {
   if (stage.step === "scanning") {
     return (
       <section className={panel} role="status">
-        <h2 className="font-medium tracking-tight">Собираю пример структуры…</h2>
+        <h2 className="font-medium tracking-tight">Строю карту проекта…</h2>
         <ul className="mt-4 space-y-3">
           {stage.analysis.areas.map((area, index) => (
             <li key={area.kind} className="nf-reveal flex items-center gap-2 text-sm motion-reduce:animate-none"
@@ -134,6 +135,25 @@ function Result({ analysis, restart }: { analysis: RepoAnalysis; restart: () => 
           })}
         </div>
       </section>
+      {plan.inspection?.map && (
+        <section className="min-w-0 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="flex items-center gap-2 text-lg font-medium">
+                <MapIcon className="size-5 shrink-0 text-accent-ink" />
+                Живая карта проекта
+              </h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Архитектурный атлас: модули, связи и маршруты. Включите «Симулятор удара», чтобы увидеть, что заденет изменение.
+              </p>
+            </div>
+            <Button asChild variant="secondary" className={buttonWidth}>
+              <Link href="/map">Открыть на весь экран</Link>
+            </Button>
+          </div>
+          <ProjectMap map={plan.inspection.map} embedded />
+        </section>
+      )}
       <BoardPreview plan={plan} />
       <ControlPanel />
     </div>
