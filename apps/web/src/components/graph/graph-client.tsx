@@ -5,11 +5,13 @@ import {
   ArrowRight,
   Check,
   Copy,
+  Crosshair,
   ExternalLink,
   FileText,
   GitBranch,
   GitCommitHorizontal,
   Layers,
+  Network,
   Search,
   ShieldCheck,
   Sparkles,
@@ -18,6 +20,12 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { buildAgentModel } from "@/lib/agents/model";
 import { Badge } from "@/components/ui/badge";
+import {
+  CanvasChrome,
+  CanvasPill,
+} from "@/components/canvas/canvas-chrome";
+import { boundsOf, wire } from "@/components/canvas/geometry";
+import { useCanvasViewport } from "@/components/canvas/use-canvas-viewport";
 import {
   demoEdges,
   demoNodes,
@@ -48,66 +56,54 @@ const allRelations = Object.keys(relationLabels) as DemoEdgeRelation[];
 const NODE_HALF_W = 88;
 const NODE_HALF_H = 31;
 const VIEW_W = 1090;
-const VIEW_H = 640;
+const VIEW_H = 700;
+
+/** Цвет полосы состояния — как «порт» в редакторе узлов. */
+function statusColor(node: DemoNode, isAgent: boolean) {
+  if (isAgent) return "var(--accent-violet)";
+  if (node.type === "bug") return "var(--accent-rose)";
+  if (node.status === "done") return "var(--accent-emerald)";
+  if (node.status === "in_progress") return "var(--accent-amber)";
+  if (node.status === "review") return "var(--accent-violet)";
+  return "var(--accent-cyan)";
+}
 
 const typeLabels = { ...demoTypeLabels, agent: "AI-агент" };
 const agentType = "agent" as DemoNode["type"];
 const agentNodes = buildAgentModel(demoNodes, demoEdges, demoProject).agents.map(
   (agent, index): DemoNode => ({
-    id: `agent-${agent.role}`, key: `AI-${agent.role}`, type: agentType,
-    title: agent.name, summary: `${agent.roleLabel} · ${agent.scopeLabel}`,
-    number: index + 1, position: demoNodes.length + index, status: "in_progress",
-    priority: "medium", progress: agent.autonomy, tags: [agent.scopeLabel],
-    assignee: null, comments: 0, updatedAt: "—",
+    id: `agent-${agent.role}`,
+    key: `AI-${agent.role}`,
+    type: agentType,
+    title: agent.name,
+    summary: `${agent.roleLabel} · ${agent.scopeLabel}`,
+    number: index + 1,
+    position: demoNodes.length + index,
+    status: "in_progress",
+    priority: "medium",
+    progress: agent.autonomy,
+    tags: [agent.scopeLabel],
+    assignee: null,
+    comments: 0,
+    updatedAt: "—",
   }),
 );
 const graphNodes = [...demoNodes, ...agentNodes];
 const demoPositions: typeof graphPositions = {
   ...graphPositions,
-  ...Object.fromEntries(agentNodes.map((node, i) => [node.id, { x: 170 + i * 250, y: 645 }])),
+  ...Object.fromEntries(
+    agentNodes.map((node, i) => [node.id, { x: 170 + i * 250, y: 645 }]),
+  ),
 };
 
-type Point = { x: number; y: number };
-
-function getEdgePoints(source: Point, target: Point) {
-  const dx = target.x - source.x;
-  const dy = target.y - source.y;
-  const tx = dx === 0 ? Number.POSITIVE_INFINITY : NODE_HALF_W / Math.abs(dx);
-  const ty = dy === 0 ? Number.POSITIVE_INFINITY : NODE_HALF_H / Math.abs(dy);
-  const t = Math.min(tx, ty);
-
-  return {
-    x1: source.x + dx * t,
-    y1: source.y + dy * t,
-    x2: target.x - dx * t,
-    y2: target.y - dy * t,
-    mx: (source.x + target.x) / 2,
-    my: (source.y + target.y) / 2,
-  };
-}
-
-function nodePalette(node: DemoNode) {
-  if (node.type === agentType) return { stroke: "var(--foreground)", fill: "var(--card)" };
-  if (node.type === "doc") return { stroke: "var(--muted-foreground)", fill: "var(--card)" };
-  if (node.type === "commit" || node.type === "merge_request")
-    return { stroke: "var(--muted-foreground)", fill: "var(--card)" };
-  if (node.type === "bug") return { stroke: "var(--accent-rose)", fill: "var(--card)" };
-  if (node.status === "done") return { stroke: "var(--accent-emerald)", fill: "var(--card)" };
-  if (node.status === "in_progress")
-    return { stroke: "var(--accent-amber)", fill: "var(--card)" };
-  if (node.status === "review") return { stroke: "var(--foreground)", fill: "var(--card)" };
-  if (node.status === "todo") return { stroke: "var(--muted-foreground)", fill: "var(--card)" };
-  return { stroke: "var(--muted-foreground)", fill: "var(--card)" };
-}
-
 function shortLines(title: string) {
-  if (title.length <= 23) return [title];
+  if (title.length <= 24) return [title];
   const words = title.split(" ");
   const line1: string[] = [];
   const line2: string[] = [];
 
   for (const word of words) {
-    if ([...line1, word].join(" ").length <= 23 && line2.length === 0) {
+    if ([...line1, word].join(" ").length <= 24 && line2.length === 0) {
       line1.push(word);
     } else {
       line2.push(word);
@@ -117,12 +113,8 @@ function shortLines(title: string) {
   const second = line2.join(" ");
   return [
     line1.join(" "),
-    second.length > 25 ? `${second.slice(0, 24)}…` : second,
+    second.length > 26 ? `${second.slice(0, 25)}…` : second,
   ];
-}
-
-function edgeIsVisible(edge: DemoEdge, relations: Set<DemoEdgeRelation>) {
-  return relations.has(edge.relation);
 }
 
 export function GraphClient({ initialKey }: { initialKey?: string }) {
@@ -137,7 +129,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
   const related = (id: string) => getRelatedEdges(id, edges);
 
   const initialNode = initialKey ? findByKey(initialKey) : undefined;
-  const [pickedId, setSelectedId] = useState<string | null>(null);
+  const [pickedId, setPickedId] = useState<string | null>(null);
   const selected = (pickedId && findById(pickedId)) || initialNode || nodes[0];
   const selectedId = selected?.id ?? "";
   const [activeRelations, setActiveRelations] = useState<
@@ -145,6 +137,8 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
   >(new Set(allRelations));
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [isolate, setIsolate] = useState(false);
 
   useEffect(() => {
     if (!copied) return;
@@ -176,10 +170,43 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
   }, [nodes, query]);
 
   const visibleEdges = edges.filter((edge) =>
-    edgeIsVisible(edge, activeRelations),
+    activeRelations.has(edge.relation),
   );
   const blockers = openBlockers(selectedId);
   const relatedEdges = related(selectedId);
+  const blockedCount = nodes.filter(
+    (node) => openBlockers(node.id).length > 0,
+  ).length;
+
+  /**
+   * Полотно не обрезает план: viewBox — объединение базового окна и реальных
+   * координат узлов. Иначе узлы из дальних колонок уходили бы за край.
+   */
+  const contentBounds = useMemo(
+    () => boundsOf(Object.values(positions), NODE_HALF_W, NODE_HALF_H),
+    [positions],
+  );
+  const canvasArea = useMemo(
+    () => ({
+      minX: Math.min(0, contentBounds.minX - 44),
+      minY: Math.min(0, contentBounds.minY - 44),
+      maxX: Math.max(VIEW_W, contentBounds.maxX + 44),
+      maxY: Math.max(VIEW_H - 80, contentBounds.maxY + 44),
+    }),
+    [contentBounds],
+  );
+  const canvasWidth = canvasArea.maxX - canvasArea.minX;
+  const canvasHeight = canvasArea.maxY - canvasArea.minY;
+
+  const viewport = useCanvasViewport({
+    width: canvasWidth,
+    height: canvasHeight,
+  });
+  const fit = viewport.fit;
+  const dataKey = `${nodes.length}:${edges.length}:${plan ? "plan" : "demo"}`;
+  useEffect(() => {
+    fit(contentBounds, 54);
+  }, [fit, contentBounds, dataKey]);
 
   function toggleRelation(relation: DemoEdgeRelation) {
     setActiveRelations((current) => {
@@ -194,18 +221,24 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
   }
 
   function isFocusNode(nodeId: string) {
-    if (searchMatches) {
-      return searchMatches.has(nodeId) || selectedId === nodeId;
-    }
+    if (searchMatches) return searchMatches.has(nodeId) || selectedId === nodeId;
     return nodeId === selectedId || neighbors.has(nodeId);
   }
 
   function isFocusEdge(edge: DemoEdge) {
+    if (searchMatches) {
+      return searchMatches.has(edge.sourceId) || searchMatches.has(edge.targetId);
+    }
     return (
       edge.sourceId === selectedId ||
       edge.targetId === selectedId ||
       (neighbors.has(edge.sourceId) && neighbors.has(edge.targetId))
     );
+  }
+
+  function pick(nodeId: string) {
+    if (viewport.wasPan()) return;
+    setPickedId(nodeId);
   }
 
   async function copyCapsule() {
@@ -241,57 +274,15 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
     <div className="space-y-4">
       <ContextBanner />
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_360px]">
-        <section className="overflow-hidden rounded-xl border border-border bg-card">
-          <div className="flex flex-col gap-3 border-b border-border p-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="relative w-full sm:max-w-xs">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-              <input
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Найти узел: ключ, тег, название…"
-                className="h-9 w-full rounded-lg border border-border bg-surface-2 pl-9 pr-3 text-xs text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-border"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              {allRelations.map((relation) => {
-                const active = activeRelations.has(relation);
-                return (
-                  <button
-                    key={relation}
-                    type="button"
-                    onClick={() => toggleRelation(relation)}
-                    title={`Показать/скрыть связь «${relationLabels[relation]}»`}
-                    className={cn(
-                      "inline-flex items-center rounded-md border px-2 py-1 text-[9px] transition",
-                      active
-                        ? "border-border bg-surface-2 text-foreground/90"
-                        : "border-border bg-transparent text-muted-foreground/50 line-through",
-                    )}
-                  >
-                    <span
-                      className="size-1.5 rounded-full"
-                      style={{
-                        backgroundColor: active
-                          ? relationColors[relation]
-                          : "var(--border)",
-                      }}
-                    />
-                    {relationLabels[relation]}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="space-y-2 p-3 sm:hidden">
+        <section className="min-w-0">
+          <div className="space-y-2 p-0 sm:hidden">
             <div className="nf-no-scrollbar flex gap-2 overflow-x-auto">
               {nodes.map((node) => (
                 <button
                   key={node.id}
                   type="button"
                   aria-pressed={selectedId === node.id}
-                  onClick={() => setSelectedId(node.id)}
+                  onClick={() => setPickedId(node.id)}
                   className={cn(
                     "flex h-9 max-w-48 shrink-0 items-center gap-1.5 rounded-md border px-3 text-xs",
                     selectedId === node.id
@@ -304,204 +295,493 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                 </button>
               ))}
             </div>
-            <p className="text-[11px] text-muted-foreground">Полотно прокручивается →</p>
           </div>
-          <div className="nf-no-scrollbar relative overflow-x-auto">
-            <div className="pointer-events-none absolute inset-0 nf-blueprint opacity-[0.03]" />
+
+          <CanvasChrome
+            viewport={viewport}
+            label="Интерактивный граф контекста проекта"
+            minHeight={420}
+            onFit={() => viewport.fit(contentBounds, 54)}
+            title={
+              <div className="nf-canvas-chip mx-auto inline-flex max-w-full items-center gap-2 rounded-xl px-3 py-1.5 text-[11px]">
+                <span className="size-1.5 shrink-0 rounded-full bg-accent-ink" />
+                <span className="truncate font-medium text-foreground/90">
+                  {plan?.project.name ?? demoProject.name}
+                </span>
+                <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                  {plan?.project.key ?? demoProject.key}
+                </span>
+              </div>
+            }
+            toolbar={
+              <>
+                <label className="nf-canvas-chip relative flex items-center gap-1.5 rounded-xl pl-2.5 pr-2 py-1.5">
+                  <Search className="size-3.5 shrink-0 text-muted-foreground" />
+                  <input
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Узел: ключ, тег, название…"
+                    className="w-32 bg-transparent text-[11px] text-foreground outline-none placeholder:text-muted-foreground/70 sm:w-44"
+                  />
+                </label>
+                {allRelations.map((relation) => {
+                  const active = activeRelations.has(relation);
+                  return (
+                    <CanvasPill
+                      key={relation}
+                      active={active}
+                      title={`Показать/скрыть связь «${relationLabels[relation]}»`}
+                      onClick={() => toggleRelation(relation)}
+                      className={cn(!active && "opacity-55")}
+                    >
+                      <span
+                        className="size-1.5 rounded-full"
+                        style={{
+                          backgroundColor: active
+                            ? relationColors[relation]
+                            : "var(--border)",
+                        }}
+                      />
+                      {relationLabels[relation]}
+                    </CanvasPill>
+                  );
+                })}
+              </>
+            }
+            actions={
+              <CanvasPill
+                active={isolate}
+                title="Оставить только выбранный узел и его окружение"
+                onClick={() => setIsolate((value) => !value)}
+              >
+                <Crosshair className="size-3.5" />
+                <span className="hidden sm:inline">Только фокус</span>
+              </CanvasPill>
+            }
+            legend={
+              <>
+                {allRelations.map((relation) => (
+                  <span
+                    key={relation}
+                    className="inline-flex items-center gap-1.5 text-[10px] text-muted-foreground"
+                  >
+                    <span
+                      className="h-px w-3.5"
+                      style={{ backgroundColor: relationColors[relation] }}
+                    />
+                    {relationLabels[relation]}
+                  </span>
+                ))}
+              </>
+            }
+            hudLeft={[
+              `N ${nodes.length} · E ${visibleEdges.length}`,
+              `FOCUS ${selected?.key ?? "—"}`,
+            ]}
+            hudRight={[`BLOCKED ${blockedCount}`, `S ${viewport.zoomPercent}`]}
+            dock={
+              <div className="nf-canvas-chip flex items-center gap-3 rounded-2xl px-3 py-2.5">
+                <span
+                  className="size-2 shrink-0 rounded-full"
+                  style={{
+                    backgroundColor: selected
+                      ? statusColor(selected, selected.type === agentType)
+                      : "var(--muted-foreground)",
+                  }}
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[11px] font-medium text-foreground">
+                    <span className="font-mono text-muted-foreground">
+                      {selected?.key}
+                    </span>{" "}
+                    {selected?.title}
+                  </p>
+                  <p className="truncate text-[10px] text-muted-foreground">
+                    {selected ? typeLabels[selected.type] : ""} ·{" "}
+                    {selected ? statusLabels[selected.status] : ""} ·{" "}
+                    {relatedEdges.length} связей
+                    {blockers.length > 0
+                      ? ` · ${blockers.length} блокер(ов)`
+                      : ""}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={copyCapsule}
+                  title="Скопировать капсулу контекста"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground transition hover:text-foreground"
+                >
+                  {copied ? (
+                    <Check className="size-3.5 text-accent-emerald" />
+                  ) : (
+                    <Copy className="size-3.5" />
+                  )}
+                </button>
+                <Link
+                  href={`/brain?task=${selected?.key}`}
+                  className="hidden size-8 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground transition hover:bg-primary-hover sm:flex"
+                  title="Разобрать с AI"
+                >
+                  <Sparkles className="size-3.5" />
+                </Link>
+              </div>
+            }
+          >
             <svg
-              viewBox={`0 0 ${VIEW_W} ${plan ? VIEW_H : 700}`}
-              className="h-auto min-h-[520px] w-full min-w-[720px] sm:min-w-[880px]"
+              ref={viewport.svgRef}
+              viewBox={`${canvasArea.minX} ${canvasArea.minY} ${canvasWidth} ${canvasHeight}`}
+              className="block min-h-[420px] w-full"
+              style={{ aspectRatio: `${canvasWidth} / ${canvasHeight}` }}
               role="img"
-              aria-label="Интерактивный граф контекста проекта"
+              aria-label="Полотно графа: узлы контекста и связи между ними"
             >
               <defs>
+                <pattern
+                  id="nf-graph-dots"
+                  width="26"
+                  height="26"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="1.4" cy="1.4" r="1.1" fill="var(--canvas-dot)" />
+                </pattern>
+                <filter
+                  id="nf-graph-shadow"
+                  x="-40%"
+                  y="-60%"
+                  width="180%"
+                  height="240%"
+                >
+                  <feDropShadow
+                    dx="0"
+                    dy="9"
+                    stdDeviation="9"
+                    floodColor="#000000"
+                    floodOpacity="0.5"
+                  />
+                </filter>
+                <filter
+                  id="nf-graph-glow"
+                  x="-60%"
+                  y="-80%"
+                  width="220%"
+                  height="260%"
+                >
+                  <feGaussianBlur stdDeviation="7" result="blur" />
+                </filter>
                 {allRelations.map((relation) => (
                   <marker
                     key={relation}
                     id={`arrow-${relation}`}
                     viewBox="0 0 10 10"
-                    refX="9"
+                    refX="8"
                     refY="5"
-                    markerWidth="7"
-                    markerHeight="7"
+                    markerWidth="6"
+                    markerHeight="6"
                     orient="auto-start-reverse"
                   >
                     <path
-                      d="M 0 1 L 10 5 L 0 9 z"
+                      d="M 0 1.5 L 9 5 L 0 8.5 z"
                       fill={relationColors[relation]}
                     />
                   </marker>
                 ))}
-                <filter id="node-shadow" x="-30%" y="-40%" width="160%" height="180%">
-                  <feDropShadow
-                    dx="0"
-                    dy="8"
-                    stdDeviation="10"
-                    floodColor="var(--foreground)"
-                    floodOpacity="0.45"
-                  />
-                </filter>
               </defs>
 
-              <g>
-                {visibleEdges.map((edge) => {
-                  const source = positions[edge.sourceId];
-                  const target = positions[edge.targetId];
-                  if (!source || !target) return null;
+              <g transform={viewport.transform}>
+                <rect
+                  x={-4000}
+                  y={-4000}
+                  width={8000}
+                  height={8000}
+                  fill="url(#nf-graph-dots)"
+                />
 
-                  const points = getEdgePoints(source, target);
-                  const focused = isFocusEdge(edge);
-                  const color = relationColors[edge.relation];
+                <g>
+                  {visibleEdges.map((edge, index) => {
+                    const source = positions[edge.sourceId];
+                    const target = positions[edge.targetId];
+                    if (!source || !target) return null;
 
-                  return (
-                    <g
-                      key={edge.id}
-                      className={cn(
-                        "transition-opacity",
-                        edge.relation === "blocks" && "graph-edge-flow",
-                      )}
-                      opacity={focused ? 0.95 : 0.16}
-                    >
-                      <line
-                        x1={points.x1}
-                        y1={points.y1}
-                        x2={points.x2}
-                        y2={points.y2}
-                        stroke={color}
-                        strokeWidth={focused ? 2 : 1.2}
-                        strokeDasharray={
-                          edge.relation === "blocks" ? "7 6" : undefined
-                        }
-                        markerEnd={`url(#arrow-${edge.relation})`}
-                      />
-                      {focused && (
-                        <text
-                          x={points.mx}
-                          y={points.my - 6}
-                          textAnchor="middle"
-                          fontSize="9"
-                          fill={color}
-                          className="pointer-events-none select-none"
-                        >
-                          {relationLabels[edge.relation]}
-                        </text>
-                      )}
-                    </g>
-                  );
-                })}
-              </g>
+                    const path = wire(
+                      source,
+                      target,
+                      NODE_HALF_W,
+                      NODE_HALF_H,
+                    );
+                    const focused = isFocusEdge(edge);
+                    const color = relationColors[edge.relation];
 
-              <g>
-                {nodes.map((node, index) => {
-                  const position = positions[node.id];
-                  if (!position) return null;
-
-                  const palette = nodePalette(node);
-                  const active = node.id === selectedId;
-                  const focused = isFocusNode(node.id);
-                  const lines = shortLines(node.title);
-                  const blocked = openBlockers(node.id).length > 0;
-
-                  return (
-                    <g
-                      key={node.id}
-                      transform={`translate(${position.x} ${position.y})`}
-                      onClick={() => setSelectedId(node.id)}
-                      className="nf-graph-node cursor-pointer"
-                      style={{ animationDelay: `${Math.min(index, 10) * 24}ms` }}
-                      opacity={focused ? 1 : 0.22}
-                    >
-                      {active && (
-                        <rect
-                          x={-NODE_HALF_W - 5}
-                          y={-NODE_HALF_H - 5}
-                          width={(NODE_HALF_W + 5) * 2}
-                          height={(NODE_HALF_H + 5) * 2}
-                          rx="17"
+                    return (
+                      <g
+                        key={edge.id}
+                        className="nf-edge"
+                        opacity={isolate && !focused ? 0 : focused ? 1 : 0.16}
+                      >
+                        <path
+                          d={path.path}
                           fill="none"
-                          stroke="var(--accent-ink)"
-                          strokeWidth="1.5"
-                          strokeDasharray="4 4"
-                          opacity="0.8"
+                          stroke={color}
+                          strokeWidth={focused ? 1.9 : 1.15}
+                          strokeLinecap="round"
+                          markerEnd={`url(#arrow-${edge.relation})`}
+                          className={cn(focused && "nf-edge-flow")}
+                          data-fast={focused}
                         />
-                      )}
-                      <rect
-                        x={-NODE_HALF_W}
-                        y={-NODE_HALF_H}
-                        width={NODE_HALF_W * 2}
-                        height={NODE_HALF_H * 2}
-                        rx="13"
-                        fill={palette.fill}
-                        stroke={active ? "var(--accent-ink)" : palette.stroke}
-                        strokeWidth={active ? 2 : 1.2}
-                        filter="url(#node-shadow)"
-                      />
-                      <circle
-                        cx={-NODE_HALF_W + 13}
-                        cy={-NODE_HALF_H + 12}
-                        r="3"
-                        fill={palette.stroke}
-                      />
-                      <text
-                        x={-NODE_HALF_W + 22}
-                        y={-NODE_HALF_H + 15}
-                        fontSize="9"
-                        fontFamily="ui-monospace, monospace"
-                        fill="var(--muted-foreground)"
-                      >
-                        {node.key}
-                      </text>
-                      <text
-                        x={NODE_HALF_W - 10}
-                        y={-NODE_HALF_H + 15}
-                        textAnchor="end"
-                        fontSize="8"
-                        fill={blocked ? "var(--accent-rose)" : "var(--muted-foreground)"}
-                      >
-                        {blocked ? "blocked" : typeLabels[node.type]}
-                      </text>
+                        <circle
+                          cx={path.x1}
+                          cy={path.y1}
+                          r={focused ? 2.9 : 2.1}
+                          fill={color}
+                        />
+                        <circle
+                          cx={path.x2}
+                          cy={path.y2}
+                          r={focused ? 2.9 : 2.1}
+                          fill={color}
+                        />
+                        {focused && (
+                          <>
+                            <circle
+                              r="2.6"
+                              fill={color}
+                              className="pointer-events-none"
+                            >
+                              <animateMotion
+                                dur="2.9s"
+                                begin={`${-(index % 6) * 0.42}s`}
+                                repeatCount="indefinite"
+                                path={path.path}
+                              />
+                            </circle>
+                            <text
+                              x={path.midX}
+                              y={path.midY - 7}
+                              textAnchor="middle"
+                              fontSize="8.5"
+                              fill={color}
+                              className="pointer-events-none select-none"
+                            >
+                              {relationLabels[edge.relation]}
+                            </text>
+                          </>
+                        )}
+                      </g>
+                    );
+                  })}
+                </g>
 
-                      {lines.map((line, index) => (
-                        <text
-                          key={index}
-                          x={-NODE_HALF_W + 11}
-                          y={4 + index * 13}
-                          fontSize="10.5"
-                          fontWeight="500"
-                          fill="var(--foreground)"
-                        >
-                          {line}
-                        </text>
-                      ))}
+                <g>
+                  {nodes.map((node, index) => {
+                    const position = positions[node.id];
+                    if (!position) return null;
 
-                      {node.aiGenerated && (
-                        <text
-                          x={NODE_HALF_W - 10}
-                          y={NODE_HALF_H - 9}
-                          textAnchor="end"
-                          fontSize="7.5"
-                          fill="var(--accent-ink)"
+                    const isAgent = node.type === agentType;
+                    const accent = statusColor(node, isAgent);
+                    const active = node.id === selectedId;
+                    const focused = isFocusNode(node.id);
+                    const lines = shortLines(node.title);
+                    const blocked = openBlockers(node.id).length > 0;
+
+                    return (
+                      <g
+                        key={node.id}
+                        transform={`translate(${position.x} ${position.y})`}
+                      >
+                        <g
+                          className="nf-canvas-node nf-canvas-card-in cursor-pointer outline-none"
+                          data-lift={hoveredId === node.id}
+                          opacity={isolate && !focused ? 0.12 : focused ? 1 : 0.3}
+                          style={{
+                            animationDelay: `${Math.min(index, 12) * 34}ms`,
+                          }}
+                          tabIndex={0}
+                          role="button"
+                          aria-pressed={active}
+                          aria-label={`${node.key}, ${node.title}, ${typeLabels[node.type]}${blocked ? ", заблокировано" : ""}`}
+                          onPointerEnter={() => setHoveredId(node.id)}
+                          onPointerLeave={() =>
+                            setHoveredId((current) =>
+                              current === node.id ? null : current,
+                            )
+                          }
+                          onClick={() => pick(node.id)}
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                              event.preventDefault();
+                              setPickedId(node.id);
+                            }
+                          }}
                         >
-                          ✦ AI
-                        </text>
-                      )}
-                    </g>
-                  );
-                })}
+                          {active && (
+                            <>
+                              <rect
+                                x={-NODE_HALF_W - 7}
+                                y={-NODE_HALF_H - 7}
+                                width={(NODE_HALF_W + 7) * 2}
+                                height={(NODE_HALF_H + 7) * 2}
+                                rx="20"
+                                fill="none"
+                                stroke="var(--accent-ink)"
+                                strokeWidth="1.6"
+                                filter="url(#nf-graph-glow)"
+                                opacity="0.5"
+                              />
+                              <rect
+                                x={-NODE_HALF_W - 5}
+                                y={-NODE_HALF_H - 5}
+                                width={(NODE_HALF_W + 5) * 2}
+                                height={(NODE_HALF_H + 5) * 2}
+                                rx="18"
+                                fill="none"
+                                stroke="var(--accent-ink)"
+                                strokeWidth="1.4"
+                                strokeDasharray="5 5"
+                                className="nf-focus-ring"
+                                opacity="0.9"
+                              />
+                            </>
+                          )}
+
+                          <rect
+                            x={-NODE_HALF_W}
+                            y={-NODE_HALF_H}
+                            width={NODE_HALF_W * 2}
+                            height={NODE_HALF_H * 2}
+                            rx="14"
+                            fill="var(--canvas-card)"
+                            stroke={active ? "var(--accent-ink)" : "var(--border)"}
+                            strokeWidth={active ? 1.6 : 1}
+                            filter="url(#nf-graph-shadow)"
+                          />
+                          <path
+                            d={`M ${-NODE_HALF_W + 14} ${-NODE_HALF_H} H ${
+                              NODE_HALF_W - 14
+                            } A 14 14 0 0 1 ${NODE_HALF_W} ${-NODE_HALF_H + 14} V ${
+                              -NODE_HALF_H + 17
+                            } H ${-NODE_HALF_W} V ${-NODE_HALF_H + 14} A 14 14 0 0 1 ${
+                              -NODE_HALF_W + 14
+                            } ${-NODE_HALF_H} Z`}
+                            fill="var(--canvas-card-head)"
+                          />
+                          <line
+                            x1={-NODE_HALF_W}
+                            x2={NODE_HALF_W}
+                            y1={-NODE_HALF_H + 17}
+                            y2={-NODE_HALF_H + 17}
+                            stroke="var(--border)"
+                            strokeWidth="1"
+                          />
+
+                          <circle
+                            cx={-NODE_HALF_W + 11}
+                            cy={-NODE_HALF_H + 8.5}
+                            r="2.8"
+                            fill={accent}
+                          />
+                          <text
+                            x={-NODE_HALF_W + 18}
+                            y={-NODE_HALF_H + 11.5}
+                            fontSize="8.5"
+                            fontFamily="ui-monospace, monospace"
+                            fill="var(--muted-foreground)"
+                          >
+                            {node.key}
+                          </text>
+                          <text
+                            x={NODE_HALF_W - 9}
+                            y={-NODE_HALF_H + 11.5}
+                            textAnchor="end"
+                            fontSize="7.6"
+                            fontFamily="ui-monospace, monospace"
+                            fill={
+                              blocked ? "var(--accent-rose)" : "var(--muted-foreground)"
+                            }
+                          >
+                            {blocked ? "BLOCKED" : typeLabels[node.type].toUpperCase()}
+                          </text>
+
+                          {lines.map((line, lineIndex) => (
+                            <text
+                              key={lineIndex}
+                              x={-NODE_HALF_W + 11}
+                              y={4 + lineIndex * 13}
+                              fontSize="10.5"
+                              fontWeight="500"
+                              fill="var(--foreground)"
+                            >
+                              {line}
+                            </text>
+                          ))}
+
+                          {node.aiGenerated && (
+                            <text
+                              x={NODE_HALF_W - 9}
+                              y={NODE_HALF_H - 8}
+                              textAnchor="end"
+                              fontSize="7.4"
+                              fill="var(--accent-ink)"
+                            >
+                              ✦ AI
+                            </text>
+                          )}
+
+                          <circle
+                            cx={-NODE_HALF_W - 3}
+                            cy={0}
+                            r={focused ? 3.4 : 2.4}
+                            fill="var(--canvas-card)"
+                            stroke={accent}
+                            strokeWidth="1.4"
+                          />
+                          <circle
+                            cx={NODE_HALF_W + 3}
+                            cy={0}
+                            r={focused ? 3.4 : 2.4}
+                            fill={focused ? accent : "var(--canvas-card)"}
+                            stroke={accent}
+                            strokeWidth="1.4"
+                          />
+                          {focused && (
+                            <>
+                              <circle
+                                cx={-NODE_HALF_W - 3}
+                                cy={0}
+                                r="4"
+                                fill="none"
+                                stroke={accent}
+                                strokeWidth="1"
+                                className="nf-port-live"
+                              />
+                              <circle
+                                cx={NODE_HALF_W + 3}
+                                cy={0}
+                                r="4"
+                                fill="none"
+                                stroke={accent}
+                                strokeWidth="1"
+                                className="nf-port-live"
+                                style={{ animationDelay: "0.4s" }}
+                              />
+                            </>
+                          )}
+                        </g>
+                      </g>
+                    );
+                  })}
+                </g>
               </g>
             </svg>
-          </div>
+          </CanvasChrome>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-2.5 text-[10px] text-muted-foreground">
-            <div className="flex flex-wrap items-center gap-3">
-              <span>{nodes.length} узлов</span>
-              <span>{visibleEdges.length} связей</span>
-              <span className="text-accent-rose">
-                {nodes.filter((node) => openBlockers(node.id).length > 0).length}{" "}
-                заблокировано
-              </span>
-            </div>
-            <span>Кликните узел · связи подсветятся · фильтры работают</span>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] text-muted-foreground">
+            <span>
+              Тянем полотно — двигаем · колесо — масштаб · двойной клик по узлу —
+              фокус
+            </span>
+            <span>
+              {nodes.length} узлов · {visibleEdges.length} связей ·{" "}
+              <span className="text-accent-rose">{blockedCount} заблокировано</span>
+            </span>
           </div>
         </section>
 
@@ -554,7 +834,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                   <button
                     key={blocker.id}
                     type="button"
-                    onClick={() => setSelectedId(blocker.id)}
+                    onClick={() => setPickedId(blocker.id)}
                     className="flex w-full items-center justify-between gap-2 rounded-lg bg-surface-2 px-2.5 py-2 text-left text-[10px] text-foreground/90 transition hover:bg-surface-hover hover:text-foreground"
                   >
                     <span className="min-w-0 truncate">
@@ -591,8 +871,8 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
                     <button
                       key={edge.id}
                       type="button"
-                      onClick={() => setSelectedId(other.id)}
-                      className="flex w-full items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5 py-2 text-left transition hover:border-border hover:bg-surface-hover"
+                      onClick={() => setPickedId(other.id)}
+                      className="flex w-full items-center gap-2 rounded-lg border border-border bg-surface-2 px-2.5 py-2 text-left transition hover:bg-surface-hover"
                     >
                       <span
                         className="size-1.5 shrink-0 rounded-full"
@@ -646,7 +926,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
             <button
               type="button"
               onClick={copyCapsule}
-              className="inline-flex h-9 w-full items-center justify-center sm:w-auto gap-2 rounded-lg border border-border bg-surface-2 text-xs text-foreground transition hover:border-border hover:bg-surface-2"
+              className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg border border-border bg-surface-2 text-xs text-foreground transition hover:bg-surface-hover sm:w-auto"
             >
               {copied ? (
                 <>
@@ -662,7 +942,7 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
             </button>
             <Link
               href={`/brain?task=${selected.key}`}
-              className="inline-flex h-9 w-full items-center justify-center sm:w-auto gap-2 rounded-lg bg-primary text-xs font-medium text-primary-foreground transition hover:bg-primary-hover"
+              className="inline-flex h-9 w-full items-center justify-center gap-2 rounded-lg bg-primary text-xs font-medium text-primary-foreground transition hover:bg-primary-hover sm:w-auto"
             >
               <Sparkles className="size-3.5" />
               Разобрать с AI
@@ -674,6 +954,11 @@ export function GraphClient({ initialKey }: { initialKey?: string }) {
             <ShieldCheck className="mt-0.5 size-3.5 shrink-0 text-accent-emerald" />
             Граф читается из одного источника: nodes + edges. AI не может
             сослаться на узел чужого проекта.
+          </div>
+
+          <div className="mt-4 flex items-center gap-1.5 text-[10px] text-muted-foreground">
+            <Network className="size-3" />
+            Порты слева — входы, справа — выходы. Толщина связи растёт в фокусе.
           </div>
         </aside>
       </div>

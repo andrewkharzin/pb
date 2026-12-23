@@ -26,6 +26,9 @@ import { useEffect, useMemo, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { CanvasChrome, CanvasPill } from "@/components/canvas/canvas-chrome";
+import { boundsOf, wire } from "@/components/canvas/geometry";
+import { useCanvasViewport } from "@/components/canvas/use-canvas-viewport";
 import type { DemoNode } from "@/lib/demo/data";
 import { useOnboarding } from "@/lib/onboarding/store";
 import {
@@ -42,7 +45,7 @@ import {
   type MapTone,
   type ProjectMap,
 } from "@/lib/project/map";
-import { layoutProjectMap, type MapNodeLayout } from "@/lib/project/map-layout";
+import { MAP_NODE_H, MAP_NODE_W, layoutProjectMap } from "@/lib/project/map-layout";
 import { cn } from "@/lib/utils";
 
 type ProjectMapProps = {
@@ -104,34 +107,6 @@ function truncate(text: string, max: number) {
   return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
-function edgeGeometry(source: MapNodeLayout, target: MapNodeLayout) {
-  const dx = target.x - source.x;
-  const dy = target.y - source.y;
-  const length = Math.hypot(dx, dy);
-  if (length === 0) return null;
-
-  const tx = dx === 0 ? Number.POSITIVE_INFINITY : (source.width / 2 + 4) / Math.abs(dx);
-  const ty = dy === 0 ? Number.POSITIVE_INFINITY : (source.height / 2 + 4) / Math.abs(dy);
-  const t = Math.min(tx, ty);
-  const x1 = source.x + dx * t;
-  const y1 = source.y + dy * t;
-  const x2 = target.x - dx * t;
-  const y2 = target.y - dy * t;
-  const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2;
-  const curve = Math.min(46, length * 0.12);
-  const nx = -dy / length;
-  const ny = dx / length;
-  const cx = mx + nx * curve;
-  const cy = my + ny * curve;
-
-  return {
-    path: `M ${x1} ${y1} Q ${cx} ${cy} ${x2} ${y2}`,
-    labelX: mx + nx * curve * 0.55,
-    labelY: my + ny * curve * 0.55 - 5,
-  };
-}
-
 export function ProjectMap({ map, embedded = false }: ProjectMapProps) {
   const { plan, boardTasks, saveTasks } = useOnboarding();
   const [selectedId, setSelectedId] = useState<string | null>(
@@ -163,6 +138,24 @@ export function ProjectMap({ map, embedded = false }: ProjectMapProps) {
   }, [map]);
 
   const layout = useMemo(() => layoutProjectMap(map), [map]);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const viewport = useCanvasViewport({
+    width: layout.width,
+    height: layout.height,
+  });
+  const canvasBounds = useMemo(
+    () =>
+      boundsOf(
+        Object.values(layout.nodes).map((node) => ({ x: node.x, y: node.y })),
+        MAP_NODE_W / 2,
+        MAP_NODE_H / 2,
+      ),
+    [layout],
+  );
+  const fit = viewport.fit;
+  useEffect(() => {
+    fit(canvasBounds);
+  }, [fit, canvasBounds]);
   const selected = map.nodes.find((node) => node.id === selectedId) ?? null;
   const blast = useMemo(
     () =>
@@ -361,6 +354,101 @@ export function ProjectMap({ map, embedded = false }: ProjectMapProps) {
     (node) => node.health === "fragile" || node.health === "broken",
   ).length;
 
+  const dock = tourStep ? (
+    <div className="nf-canvas-chip flex items-center gap-3 rounded-2xl px-3 py-2.5">
+      <Compass className="size-4 shrink-0 text-accent-ink" />
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+          Экскурсия · {(tourIndex ?? 0) + 1}/{tourSteps.length}
+        </p>
+        <p className="truncate text-[11px] font-medium text-foreground">
+          {tourStep.title}
+        </p>
+      </div>
+      <div className="flex shrink-0 items-center gap-1">
+        <button
+          type="button"
+          aria-label="Предыдущий шаг"
+          onClick={() => goTour(Math.max(0, (tourIndex ?? 0) - 1))}
+          disabled={tourIndex === 0}
+          className="flex size-8 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground transition hover:text-foreground disabled:opacity-40"
+        >
+          <ChevronLeft className="size-3.5" />
+        </button>
+        <button
+          type="button"
+          aria-label="Следующий шаг"
+          onClick={() =>
+            goTour(Math.min(tourSteps.length - 1, (tourIndex ?? 0) + 1))
+          }
+          disabled={tourIndex === tourSteps.length - 1}
+          className="flex size-8 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground transition hover:text-foreground disabled:opacity-40"
+        >
+          <ChevronRight className="size-3.5" />
+        </button>
+        <button
+          type="button"
+          aria-label="Закрыть экскурсию"
+          onClick={() => goTour(null)}
+          className="flex size-8 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground transition hover:text-foreground"
+        >
+          <X className="size-3.5" />
+        </button>
+      </div>
+    </div>
+  ) : selected ? (
+    <div className="nf-canvas-chip flex items-center gap-3 rounded-2xl px-3 py-2.5">
+      <span
+        className="size-2 shrink-0 rounded-full"
+        style={{ backgroundColor: healthColor[selected.health] }}
+      />
+      <div className="min-w-0 flex-1">
+        <p className="truncate text-[11px] font-medium text-foreground">
+          {selected.label}
+        </p>
+        <p className="truncate font-mono text-[10px] text-muted-foreground">
+          {nodeKindLabels[selected.kind]} · риск {selected.risk} ·{" "}
+          {healthLabels[selected.health]} · {selectedEdges.length} связей
+        </p>
+      </div>
+      <div className="flex shrink-0 items-center gap-1">
+        <button
+          type="button"
+          title="Симулятор удара"
+          aria-pressed={mode === "impact"}
+          onClick={toggleImpact}
+          className={cn(
+            "flex size-8 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground transition hover:text-foreground",
+            mode === "impact" && "border-foreground/25 text-foreground",
+          )}
+        >
+          <Crosshair className="size-3.5" />
+        </button>
+        {selectedRoutes[0] && (
+          <button
+            type="button"
+            title={`Маршрут «${selectedRoutes[0].name}»`}
+            onClick={() => pickRoute(selectedRoutes[0])}
+            className="hidden size-8 items-center justify-center rounded-xl border border-border bg-surface-2 text-muted-foreground transition hover:text-foreground sm:flex"
+          >
+            <RouteIcon className="size-3.5" />
+          </button>
+        )}
+        <Link
+          href={`/pulse?anchor=map:${selected.id}`}
+          title="Обсудить в Пульсе"
+          className="hidden size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground transition hover:bg-primary-hover sm:flex"
+        >
+          <MessagesSquare className="size-3.5" />
+        </Link>
+      </div>
+    </div>
+  ) : (
+    <div className="nf-canvas-chip rounded-2xl px-3 py-2.5 text-[11px] text-muted-foreground">
+      Нажмите узел на карте — покажем риск, связи и маршруты.
+    </div>
+  );
+
   return (
     <div className={cn("min-w-0 space-y-4", embedded && "space-y-3")}>
       {toast && (
@@ -374,456 +462,499 @@ export function ProjectMap({ map, embedded = false }: ProjectMapProps) {
       )}
 
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
-        <section className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
-          <div className="space-y-3 border-b border-border p-3">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="relative w-full sm:max-w-56">
-                <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-                <input
-                  value={query}
-                  onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Найти модуль, путь, тег…"
-                  aria-label="Найти узел на карте"
-                  className="h-8 w-full rounded-lg border border-border bg-surface-2 pl-8 pr-3 text-xs text-foreground outline-none transition placeholder:text-muted-foreground/70 focus:border-border"
-                />
+        <section className="min-w-0">
+          <CanvasChrome
+            viewport={viewport}
+            label={`Карта проекта ${map.project.name}`}
+            minHeight={460}
+            onFit={() => viewport.fit(canvasBounds)}
+            title={
+              <div className="nf-canvas-chip mx-auto inline-flex max-w-full items-center gap-2 rounded-xl px-3 py-1.5 text-[11px]">
+                <span className="size-1.5 shrink-0 rounded-full bg-accent-ink" />
+                <span className="truncate font-medium text-foreground/90">
+                  {map.project.name}
+                </span>
+                <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                  {map.project.key}
+                </span>
               </div>
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Button
-                  size="sm"
-                  variant={mode === "impact" ? "default" : "secondary"}
+            }
+            toolbar={
+              <>
+                <label className="nf-canvas-chip relative flex items-center gap-1.5 rounded-xl py-1.5 pl-2.5 pr-2">
+                  <Search className="size-3.5 shrink-0 text-muted-foreground" />
+                  <input
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Модуль, путь, тег…"
+                    aria-label="Найти узел на карте"
+                    className="w-28 bg-transparent text-[11px] text-foreground outline-none placeholder:text-muted-foreground/70 sm:w-40"
+                  />
+                </label>
+                <CanvasPill
+                  active={mode === "impact"}
                   onClick={toggleImpact}
-                  aria-pressed={mode === "impact"}
+                  title="Симулятор удара: что заденет изменение"
                 >
                   <Crosshair className="size-3.5" />
-                  Симулятор удара
-                </Button>
-                <Button
-                  size="sm"
-                  variant={tourIndex !== null ? "default" : "secondary"}
+                  Симулятор
+                </CanvasPill>
+                <CanvasPill
+                  active={tourIndex !== null}
                   onClick={() => goTour(tourIndex !== null ? null : 0)}
-                  aria-pressed={tourIndex !== null}
                 >
                   <Compass className="size-3.5" />
                   Экскурсия
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => setShowEdges((value) => !value)}
-                  aria-pressed={showEdges}
-                >
+                </CanvasPill>
+                <CanvasPill active={showEdges} onClick={() => setShowEdges((value) => !value)}>
                   Связи
-                </Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => setRiskOnly((value) => !value)}
-                  aria-pressed={riskOnly}
-                >
+                </CanvasPill>
+                <CanvasPill active={riskOnly} onClick={() => setRiskOnly((value) => !value)}>
                   Риск ≥ 48
-                </Button>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              <span className="mr-1 inline-flex items-center gap-1 text-[10px] uppercase tracking-[0.16em] text-muted-foreground/70">
-                <RouteIcon className="size-3" />
-                Маршруты
-              </span>
-              {map.routes.map((route) => {
-                const active = activeRouteId === route.id;
-                return (
+                </CanvasPill>
+                <span aria-hidden className="mx-0.5 hidden h-5 w-px bg-border sm:block" />
+                {map.routes.map((route) => {
+                  const active = activeRouteId === route.id;
+                  return (
+                    <CanvasPill
+                      key={route.id}
+                      active={active}
+                      onClick={() => pickRoute(route)}
+                      title={route.description}
+                    >
+                      <span
+                        className="size-1.5 rounded-full"
+                        style={{ backgroundColor: toneColor[route.tone] }}
+                      />
+                      {route.name}
+                    </CanvasPill>
+                  );
+                })}
+                {activeRouteId && (
                   <button
-                    key={route.id}
                     type="button"
-                    onClick={() => pickRoute(route)}
-                    aria-pressed={active}
-                    title={route.description}
-                    className={cn(
-                      "inline-flex items-center gap-1.5 rounded-md border px-2 py-1 text-[10px] transition",
-                      active
-                        ? "border-foreground/20 bg-surface-2 text-foreground"
-                        : "border-border bg-transparent text-muted-foreground hover:text-foreground",
-                    )}
+                    onClick={() => {
+                      setActiveRouteId(null);
+                      setTourIndex(null);
+                    }}
+                    className="rounded-lg px-1.5 py-1 text-[10px] text-muted-foreground underline-offset-2 hover:underline"
                   >
-                    <span
-                      className="size-1.5 rounded-full"
-                      style={{ backgroundColor: toneColor[route.tone] }}
-                    />
-                    {route.name}
+                    сбросить
                   </button>
-                );
-              })}
-              {activeRouteId && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setActiveRouteId(null);
-                    setTourIndex(null);
-                  }}
-                  className="rounded-md px-2 py-1 text-[10px] text-muted-foreground underline-offset-2 hover:underline"
-                >
-                  сбросить
-                </button>
-              )}
-            </div>
-
-            {tourStep && (
-              <div className="flex flex-col gap-3 rounded-xl border border-border bg-surface-2 p-3 sm:flex-row sm:items-center sm:justify-between">
-                <div className="min-w-0">
-                  <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    <Compass className="size-3.5 text-accent-ink" />
-                    Экскурсия · {(tourIndex ?? 0) + 1}/{tourSteps.length}
-                  </p>
-                  <p className="mt-1 text-sm font-medium text-foreground">
-                    {tourStep.title}
-                  </p>
-                  <p className="mt-1 text-[11px] leading-5 text-muted-foreground">
-                    {tourStep.detail}
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-1.5">
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    aria-label="Предыдущий шаг"
-                    onClick={() => goTour(Math.max(0, (tourIndex ?? 0) - 1))}
-                    disabled={tourIndex === 0}
-                  >
-                    <ChevronLeft className="size-3.5" />
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    aria-label="Следующий шаг"
-                    onClick={() =>
-                      goTour(Math.min(tourSteps.length - 1, (tourIndex ?? 0) + 1))
-                    }
-                    disabled={tourIndex === tourSteps.length - 1}
-                  >
-                    <ChevronRight className="size-3.5" />
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    aria-label="Закрыть экскурсию"
-                    onClick={() => goTour(null)}
-                  >
-                    <X className="size-3.5" />
-                  </Button>
-                </div>
+                )}
+              </>
+            }
+            actions={
+              <div className="nf-canvas-chip flex items-center gap-2 rounded-xl px-2.5 py-1.5 font-mono text-[10px] text-muted-foreground">
+                <span>{map.nodes.length} узлов</span>
+                <span className="h-3 w-px bg-border" />
+                <span className={cn(riskyCount > 0 && "text-accent-rose")}>
+                  {riskyCount} в риске
+                </span>
               </div>
-            )}
-          </div>
-
-          <div className="nf-map-grid nf-no-scrollbar relative overflow-x-auto">
-            <div className="pointer-events-none absolute inset-0 nf-blueprint opacity-[0.03]" />
+            }
+            legend={
+              <>
+                {(Object.keys(edgeKindLabels) as MapEdgeKind[]).map((kind) => (
+                  <span key={kind} className="inline-flex items-center gap-1.5 text-[10px] text-muted-foreground">
+                    <span
+                      className="h-px w-3.5"
+                      style={{ backgroundColor: edgeColor[kind] }}
+                    />
+                    {edgeKindLabels[kind]}
+                  </span>
+                ))}
+              </>
+            }
+            hudLeft={[
+              `N ${map.nodes.length} · E ${map.edges.length}`,
+              `FOCUS ${selected ? truncate(selected.label, 22) : "—"}`,
+            ]}
+            hudRight={[`ROUTES ${map.routes.length}`, `S ${viewport.zoomPercent}`]}
+            dock={dock}
+          >
             <svg
+              ref={viewport.svgRef}
               viewBox={`0 0 ${layout.width} ${layout.height}`}
-              className="relative h-auto w-full"
-              style={{ minWidth: Math.min(layout.width, 1100) }}
+              className="block min-h-[440px] w-full"
+              style={{ aspectRatio: `${layout.width} / ${layout.height}` }}
               role="group"
               aria-label={`Карта проекта ${map.project.name}`}
             >
               <title>Карта проекта {map.project.name}</title>
               <defs>
+                <pattern
+                  id="nf-map-dots"
+                  width="26"
+                  height="26"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="1.4" cy="1.4" r="1.1" fill="var(--canvas-dot)" />
+                </pattern>
                 {(Object.keys(edgeColor) as MapEdgeKind[]).map((kind) => (
                   <marker
                     key={kind}
                     id={`map-arrow-${kind}`}
                     viewBox="0 0 10 10"
-                    refX="9"
+                    refX="8"
                     refY="5"
-                    markerWidth="7"
-                    markerHeight="7"
+                    markerWidth="6"
+                    markerHeight="6"
                     orient="auto-start-reverse"
                   >
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill={edgeColor[kind]} />
+                    <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill={edgeColor[kind]} />
                   </marker>
                 ))}
                 <filter
                   id="map-node-shadow"
-                  x="-30%"
-                  y="-40%"
-                  width="160%"
-                  height="190%"
+                  x="-40%"
+                  y="-70%"
+                  width="180%"
+                  height="260%"
                 >
                   <feDropShadow
                     dx="0"
-                    dy="5"
-                    stdDeviation="5"
-                    floodColor="var(--foreground)"
-                    floodOpacity="0.22"
+                    dy="8"
+                    stdDeviation="8"
+                    floodColor="#000000"
+                    floodOpacity="0.46"
                   />
+                </filter>
+                <filter
+                  id="map-node-glow"
+                  x="-60%"
+                  y="-90%"
+                  width="220%"
+                  height="280%"
+                >
+                  <feGaussianBlur stdDeviation="6" />
                 </filter>
               </defs>
 
-              <g>
-                {map.districts.map((district) => {
-                  const box = layout.districts[district.id];
-                  if (!box) return null;
-                  const districtNodes = map.nodes.filter(
-                    (node) => node.districtId === district.id,
-                  );
-                  const maxRisk = Math.max(
-                    0,
-                    ...districtNodes.map((node) => node.risk),
-                  );
-                  const active = selected?.districtId === district.id;
-                  return (
-                    <g key={district.id}>
-                      <title>{district.summary}</title>
-                      <rect
-                        x={box.x}
-                        y={box.y}
-                        width={box.width}
-                        height={box.height}
-                        rx="16"
-                        fill="var(--surface-2)"
-                        fillOpacity={active ? 0.78 : 0.42}
-                        stroke="var(--border)"
-                        strokeWidth="1"
-                      />
-                      <line
-                        x1={box.x + 14}
-                        x2={box.x + box.width - 14}
-                        y1={box.y + 38}
-                        y2={box.y + 38}
-                        stroke="var(--border)"
-                        strokeWidth="1"
-                      />
-                      <circle
-                        cx={box.x + 22}
-                        cy={box.y + 23}
-                        r="4"
-                        fill={toneColor[district.tone]}
-                      />
-                      <text
-                        x={box.x + 32}
-                        y={box.y + 26}
-                        fontSize="11"
-                        fontWeight="600"
-                        fill="var(--foreground)"
-                      >
-                        {district.label}
-                      </text>
-                      <text
-                        x={box.x + box.width - 14}
-                        y={box.y + 26}
-                        textAnchor="end"
-                        fontSize="8"
-                        fontFamily="ui-monospace, monospace"
-                        fill="var(--muted-foreground)"
-                      >
-                        {box.nodeIds.length} · риск {maxRisk}
-                      </text>
-                    </g>
-                  );
-                })}
-              </g>
+              <g transform={viewport.transform}>
+                <rect
+                  x={-4000}
+                  y={-4000}
+                  width={8000}
+                  height={8000}
+                  fill="url(#nf-map-dots)"
+                />
 
-              <g>
-                {map.edges.map((edge) => {
-                  const source = layout.nodes[edge.sourceId];
-                  const target = layout.nodes[edge.targetId];
-                  if (!source || !target) return null;
-                  const geometry = edgeGeometry(source, target);
-                  if (!geometry) return null;
-                  const focused = isEdgeFocused(edge);
-                  const color = edgeColor[edge.kind];
-                  const flowing =
-                    focused && (activeRoute !== null || tourStep !== null);
-                  return (
-                    <g
-                      key={edge.id}
-                      opacity={!showEdges ? 0 : focused ? 0.95 : 0.12}
-                    >
-                      <path
-                        d={geometry.path}
-                        fill="none"
-                        stroke={color}
-                        strokeWidth={focused ? 1.9 : 1.1}
-                        strokeDasharray={
-                          edge.kind === "depends"
-                            ? "4 4"
-                            : edge.kind === "tests"
-                              ? "2 3"
-                              : edge.kind === "documents"
-                                ? "1 4"
-                                : undefined
-                        }
-                        markerEnd={`url(#map-arrow-${edge.kind})`}
-                        className={cn(flowing && "nf-map-edge-flow")}
-                      />
-                      {focused &&
-                        (activeRoute !== null ||
-                          tourStep !== null ||
-                          mode === "impact") && (
-                          <text
-                            x={geometry.labelX}
-                            y={geometry.labelY}
-                            textAnchor="middle"
-                            fontSize="7.5"
-                            fill={color}
-                            className="pointer-events-none select-none"
-                          >
-                            {edge.label ?? edgeKindLabels[edge.kind]}
-                          </text>
-                        )}
-                    </g>
-                  );
-                })}
-              </g>
-
-              <g>
-                {map.nodes.map((node, index) => {
-                  const position = layout.nodes[node.id];
-                  if (!position) return null;
-                  const active = node.id === selectedId;
-                  const dimmed = isNodeDimmed(node);
-                  const health = healthColor[node.health];
-                  const affected = affectedSet.has(node.id);
-                  const shield =
-                    blast?.shields.some((item) => item.id === node.id) ?? false;
-                  const stroke = active
-                    ? "var(--accent-ink)"
-                    : affected
-                      ? "var(--accent-rose)"
-                      : shield
-                        ? "var(--accent-emerald)"
-                        : health;
-
-                  return (
-                    <g
-                      key={node.id}
-                      transform={`translate(${position.x} ${position.y})`}
-                      onClick={() => chooseNode(node.id)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          chooseNode(node.id);
-                        }
-                      }}
-                      tabIndex={0}
-                      role="button"
-                      aria-pressed={active}
-                      aria-label={`${node.label}, ${nodeKindLabels[node.kind]}, риск ${node.risk}`}
-                      className="nf-graph-node cursor-pointer outline-none"
-                      opacity={dimmed ? 0.2 : 1}
-                      style={{
-                        animationDelay: `${Math.min(index, 12) * 18}ms`,
-                      }}
-                    >
-                      {active && (
+                <g>
+                  {map.districts.map((district) => {
+                    const box = layout.districts[district.id];
+                    if (!box) return null;
+                    const districtNodes = map.nodes.filter(
+                      (node) => node.districtId === district.id,
+                    );
+                    const maxRisk = Math.max(
+                      0,
+                      ...districtNodes.map((node) => node.risk),
+                    );
+                    const active = selected?.districtId === district.id;
+                    const tone = toneColor[district.tone];
+                    return (
+                      <g key={district.id} className="nf-canvas-node">
+                        <title>{district.summary}</title>
                         <rect
-                          x={-position.width / 2 - 4}
-                          y={-position.height / 2 - 4}
-                          width={position.width + 8}
-                          height={position.height + 8}
-                          rx="15"
-                          fill="none"
-                          stroke="var(--accent-ink)"
-                          strokeWidth="1.4"
-                          strokeDasharray="4 4"
-                          opacity="0.8"
-                        />
-                      )}
-                      {(affected || shield) && (
-                        <rect
-                          x={-position.width / 2 - 3}
-                          y={-position.height / 2 - 3}
-                          width={position.width + 6}
-                          height={position.height + 6}
-                          rx="14"
-                          fill={
-                            shield
-                              ? "var(--accent-emerald)"
-                              : "var(--accent-rose)"
-                          }
-                          fillOpacity="0.06"
-                          stroke={
-                            shield
-                              ? "var(--accent-emerald)"
-                              : "var(--accent-rose)"
-                          }
+                          x={box.x}
+                          y={box.y}
+                          width={box.width}
+                          height={box.height}
+                          rx="18"
+                          fill="var(--surface-2)"
+                          fillOpacity={active ? 0.55 : 0.3}
+                          stroke={active ? tone : "var(--border)"}
+                          strokeOpacity={active ? 0.5 : 1}
                           strokeWidth="1"
-                          strokeDasharray="3 3"
-                          className={affected ? "nf-map-ripple" : undefined}
                         />
-                      )}
-                      <rect
-                        x={-position.width / 2}
-                        y={-position.height / 2}
-                        width={position.width}
-                        height={position.height}
-                        rx="12"
-                        fill="var(--card)"
-                        stroke={stroke}
-                        strokeWidth={active ? 1.8 : 1.1}
-                        filter="url(#map-node-shadow)"
-                      />
-                      <circle
-                        cx={-position.width / 2 + 12}
-                        cy={-11}
-                        r="3"
-                        fill={health}
-                      />
-                      <text
-                        x={-position.width / 2 + 20}
-                        y={-8}
-                        fontSize="7.2"
-                        fontFamily="ui-monospace, monospace"
-                        letterSpacing="0.04em"
-                        fill="var(--muted-foreground)"
+                        <path
+                          d={`M ${box.x} ${box.y + 38} H ${box.x + box.width}`}
+                          stroke="var(--border)"
+                          strokeWidth="1"
+                          strokeDasharray="3 4"
+                        />
+                        <circle cx={box.x + 20} cy={box.y + 21} r="3.4" fill={tone} />
+                        {active && (
+                          <circle
+                            cx={box.x + 20}
+                            cy={box.y + 21}
+                            r="6"
+                            fill="none"
+                            stroke={tone}
+                            strokeWidth="1"
+                            className="nf-port-live"
+                          />
+                        )}
+                        <text
+                          x={box.x + 30}
+                          y={box.y + 24}
+                          fontSize="11"
+                          fontWeight="600"
+                          fill="var(--foreground)"
+                        >
+                          {district.label}
+                        </text>
+                        <text
+                          x={box.x + box.width - 14}
+                          y={box.y + 24}
+                          textAnchor="end"
+                          fontSize="8"
+                          fontFamily="ui-monospace, monospace"
+                          fill={maxRisk >= 64 ? "var(--accent-rose)" : "var(--muted-foreground)"}
+                        >
+                          {box.nodeIds.length} · риск {maxRisk}
+                        </text>
+                      </g>
+                    );
+                  })}
+                </g>
+
+                <g>
+                  {map.edges.map((edge, index) => {
+                    const source = layout.nodes[edge.sourceId];
+                    const target = layout.nodes[edge.targetId];
+                    if (!source || !target) return null;
+                    const path = wire(
+                      { x: source.x, y: source.y },
+                      { x: target.x, y: target.y },
+                      source.width / 2,
+                      source.height / 2,
+                    );
+                    const focused = isEdgeFocused(edge);
+                    const color = edgeColor[edge.kind];
+                    const dimmed = !showEdges || (focusSet !== null && !focused);
+                    return (
+                      <g
+                        key={edge.id}
+                        className="nf-edge"
+                        opacity={dimmed ? 0.08 : focused ? 1 : 0.3}
                       >
-                        {nodeKindLabels[node.kind].toUpperCase()}
-                      </text>
-                      <text
-                        x={position.width / 2 - 10}
-                        y={-8}
-                        textAnchor="end"
-                        fontSize="7.5"
-                        fontFamily="ui-monospace, monospace"
-                        fill={health}
+                        <path
+                          d={path.path}
+                          fill="none"
+                          stroke={color}
+                          strokeWidth={focused ? 1.9 : 1.1}
+                          strokeLinecap="round"
+                          markerEnd={`url(#map-arrow-${edge.kind})`}
+                          className={cn(focused && "nf-edge-flow")}
+                          data-fast={focused}
+                        />
+                        <circle cx={path.x1} cy={path.y1} r={focused ? 2.8 : 2} fill={color} />
+                        <circle cx={path.x2} cy={path.y2} r={focused ? 2.8 : 2} fill={color} />
+                        {focused && (
+                          <>
+                            <circle r="2.5" fill={color} className="pointer-events-none">
+                              <animateMotion
+                                dur="2.7s"
+                                begin={`${-(index % 6) * 0.4}s`}
+                                repeatCount="indefinite"
+                                path={path.path}
+                              />
+                            </circle>
+                            <text
+                              x={path.midX}
+                              y={path.midY - 6}
+                              textAnchor="middle"
+                              fontSize="7.5"
+                              fill={color}
+                              className="pointer-events-none select-none"
+                            >
+                              {edge.label ?? edgeKindLabels[edge.kind]}
+                            </text>
+                          </>
+                        )}
+                      </g>
+                    );
+                  })}
+                </g>
+
+                <g>
+                  {map.nodes.map((node, index) => {
+                    const position = layout.nodes[node.id];
+                    if (!position) return null;
+                    const active = node.id === selectedId;
+                    const dimmed = isNodeDimmed(node);
+                    const health = healthColor[node.health];
+                    const affected = affectedSet.has(node.id);
+                    const shield =
+                      blast?.shields.some((item) => item.id === node.id) ?? false;
+                    const stroke = active
+                      ? "var(--accent-ink)"
+                      : affected
+                        ? "var(--accent-rose)"
+                        : shield
+                          ? "var(--accent-emerald)"
+                          : health;
+                    const halfW = position.width / 2;
+                    const halfH = position.height / 2;
+
+                    return (
+                      <g
+                        key={node.id}
+                        transform={`translate(${position.x} ${position.y})`}
                       >
-                        {node.risk}
-                      </text>
-                      <text
-                        x={-position.width / 2 + 10}
-                        y={12}
-                        fontSize="11"
-                        fontWeight="500"
-                        fill="var(--foreground)"
-                      >
-                        {truncate(node.label, 25)}
-                      </text>
-                    </g>
-                  );
-                })}
+                        <g
+                          className="nf-canvas-node nf-canvas-card-in cursor-pointer outline-none"
+                          data-lift={hoveredId === node.id}
+                          opacity={dimmed ? 0.16 : 1}
+                          style={{ animationDelay: `${Math.min(index, 12) * 30}ms` }}
+                          tabIndex={0}
+                          role="button"
+                          aria-pressed={active}
+                          aria-label={`${node.label}, ${nodeKindLabels[node.kind]}, риск ${node.risk}`}
+                          onPointerEnter={() => setHoveredId(node.id)}
+                          onPointerLeave={() =>
+                            setHoveredId((current) =>
+                              current === node.id ? null : current,
+                            )
+                          }
+                          onClick={() => {
+                            if (viewport.wasPan()) return;
+                            chooseNode(node.id);
+                          }}
+                          onKeyDown={(event) => {
+                            if (event.key === "Enter" || event.key === " ") {
+                              event.preventDefault();
+                              chooseNode(node.id);
+                            }
+                          }}
+                        >
+                          {(affected || shield) && (
+                            <rect
+                              x={-halfW - 5}
+                              y={-halfH - 5}
+                              width={position.width + 10}
+                              height={position.height + 10}
+                              rx="16"
+                              fill={shield ? "var(--accent-emerald)" : "var(--accent-rose)"}
+                              fillOpacity="0.07"
+                              stroke={shield ? "var(--accent-emerald)" : "var(--accent-rose)"}
+                              strokeWidth="1"
+                              strokeDasharray="3 3"
+                              className={affected ? "nf-map-ripple" : undefined}
+                            />
+                          )}
+                          {active && (
+                            <>
+                              <rect
+                                x={-halfW - 7}
+                                y={-halfH - 7}
+                                width={position.width + 14}
+                                height={position.height + 14}
+                                rx="18"
+                                fill="none"
+                                stroke="var(--accent-ink)"
+                                strokeWidth="1.6"
+                                filter="url(#map-node-glow)"
+                                opacity="0.45"
+                              />
+                              <rect
+                                x={-halfW - 5}
+                                y={-halfH - 5}
+                                width={position.width + 10}
+                                height={position.height + 10}
+                                rx="16"
+                                fill="none"
+                                stroke="var(--accent-ink)"
+                                strokeWidth="1.3"
+                                strokeDasharray="5 5"
+                                className="nf-focus-ring"
+                                opacity="0.9"
+                              />
+                            </>
+                          )}
+                          <rect
+                            x={-halfW}
+                            y={-halfH}
+                            width={position.width}
+                            height={position.height}
+                            rx="13"
+                            fill="var(--canvas-card)"
+                            stroke={stroke}
+                            strokeWidth={active ? 1.7 : 1}
+                            filter="url(#map-node-shadow)"
+                          />
+                          <path
+                            d={`M ${-halfW + 13} ${-halfH} H ${halfW - 13} A 13 13 0 0 1 ${halfW} ${
+                              -halfH + 13
+                            } V ${-halfH + 16} H ${-halfW} V ${-halfH + 13} A 13 13 0 0 1 ${
+                              -halfW + 13
+                            } ${-halfH} Z`}
+                            fill="var(--canvas-card-head)"
+                          />
+                          <line
+                            x1={-halfW}
+                            x2={halfW}
+                            y1={-halfH + 16}
+                            y2={-halfH + 16}
+                            stroke="var(--border)"
+                            strokeWidth="1"
+                          />
+                          <circle cx={-halfW + 11} cy={-halfH + 8} r="2.6" fill={health} />
+                          <text
+                            x={-halfW + 17}
+                            y={-halfH + 10.8}
+                            fontSize="7.2"
+                            fontFamily="ui-monospace, monospace"
+                            letterSpacing="0.04em"
+                            fill="var(--muted-foreground)"
+                          >
+                            {nodeKindLabels[node.kind].toUpperCase()}
+                          </text>
+                          <text
+                            x={halfW - 9}
+                            y={-halfH + 10.8}
+                            textAnchor="end"
+                            fontSize="7.5"
+                            fontFamily="ui-monospace, monospace"
+                            fill={health}
+                          >
+                            {affected ? "· blast" : `risk ${node.risk}`}
+                          </text>
+                          <text
+                            x={-halfW + 10}
+                            y={13}
+                            fontSize="11"
+                            fontWeight="500"
+                            fill="var(--foreground)"
+                          >
+                            {truncate(node.label, 25)}
+                          </text>
+                          <circle
+                            cx={-halfW - 3}
+                            cy={0}
+                            r={active ? 3.2 : 2.3}
+                            fill="var(--canvas-card)"
+                            stroke={stroke}
+                            strokeWidth="1.3"
+                          />
+                          <circle
+                            cx={halfW + 3}
+                            cy={0}
+                            r={active ? 3.2 : 2.3}
+                            fill={active ? stroke : "var(--canvas-card)"}
+                            stroke={stroke}
+                            strokeWidth="1.3"
+                          />
+                        </g>
+                      </g>
+                    );
+                  })}
+                </g>
               </g>
             </svg>
-          </div>
+          </CanvasChrome>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-2.5 text-[10px] text-muted-foreground">
-            <div className="flex flex-wrap items-center gap-3">
-              <span>{map.nodes.length} узлов</span>
-              <span>{map.edges.length} связей</span>
-              <span>{map.routes.length} маршрутов</span>
-              <span className="text-accent-rose">
-                {riskyCount} в зоне риска
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-2">
-              {(Object.keys(edgeKindLabels) as MapEdgeKind[]).map((kind) => (
-                <span key={kind} className="inline-flex items-center gap-1">
-                  <span
-                    className="h-px w-3"
-                    style={{ backgroundColor: edgeColor[kind] }}
-                  />
-                  {edgeKindLabels[kind]}
-                </span>
-              ))}
-            </div>
+          <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-1 text-[10px] text-muted-foreground">
+            <span>
+              Тянем полотно — двигаем · колесо — масштаб · маршруты и удар
+              подсвечивают путь
+            </span>
+            <span>
+              {map.nodes.length} узлов · {map.edges.length} связей ·{" "}
+              {map.routes.length} маршрутов
+            </span>
           </div>
         </section>
 
